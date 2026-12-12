@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr">
+    <head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="nekodrop 用自带无线网卡在 Windows 原生收发 AirDrop，Wi-Fi 照常上网，不需 USB 网卡或 Mac。Intel AX201 实测双向 53 MB/s。还打通安卓互传、小米互传、Quick Share、华为分享、LocalSend。三周2986星，仅支持 Intel/联发科/瑞昱部分型号。">
+<title>Windows 也能收发 AirDrop 了：一块自带网卡，打通苹果、安卓、小米、华为、LocalSend 六种互传</title>
+
+<link rel='canonical' href='https://softon.top/software/nekodrop-windows-airdrop-native/'>
+
+<link rel="stylesheet" href="/scss/style.min.7bd43d5609ec0d58c7297a8516c4de7f50411e61297476547230ad78c727e328.css"><meta property='og:title' content="Windows 也能收发 AirDrop 了：一块自带网卡，打通苹果、安卓、小米、华为、LocalSend 六种互传">
+<meta property='og:description' content="nekodrop 用自带无线网卡在 Windows 原生收发 AirDrop，Wi-Fi 照常上网，不需 USB 网卡或 Mac。Intel AX201 实测双向 53 MB/s。还打通安卓互传、小米互传、Quick Share、华为分享、LocalSend。三周2986星，仅支持 Intel/联发科/瑞昱部分型号。">
+<meta property='og:url' content='https://softon.top/software/nekodrop-windows-airdrop-native/'>
+<meta property='og:site_name' content='softon.top'>
+<meta property='og:type' content='article'><meta property='article:section' content='Software' /><meta property='article:tag' content='AirDrop' /><meta property='article:tag' content='Windows' /><meta property='article:tag' content='AWDL' /><meta property='article:tag' content='file-transfer' /><meta property='article:tag' content='nekodrop' /><meta property='article:published_time' content='2026-12-09T00:00:00&#43;00:00'/><meta property='article:modified_time' content='2026-12-09T00:00:00&#43;00:00'/>
+<meta name="twitter:title" content="Windows 也能收发 AirDrop 了：一块自带网卡，打通苹果、安卓、小米、华为、LocalSend 六种互传">
+<meta name="twitter:description" content="nekodrop 用自带无线网卡在 Windows 原生收发 AirDrop，Wi-Fi 照常上网，不需 USB 网卡或 Mac。Intel AX201 实测双向 53 MB/s。还打通安卓互传、小米互传、Quick Share、华为分享、LocalSend。三周2986星，仅支持 Intel/联发科/瑞昱部分型号。"><link rel="stylesheet" href="/css/custom.min.9e314d7b687bd5169cb141809fcb10f0199174e2debe09f7e4a9b7612da42a20.css" integrity="sha256-njFNe2h71RacsUGAn8sQ8BmRdOLevgn35Km3YS2kKiA=">
+
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7d178d65133f4c608043f716f6d7c313"}'></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "\"Windows 也能收发 AirDrop 了：一块自带网卡，打通苹果、安卓、小米、华为、LocalSend 六种互传\"",
+  "description": "\"nekodrop 用自带无线网卡在 Windows 原生收发 AirDrop，Wi-Fi 照常上网，不需 USB 网卡或 Mac。Intel AX201 实测双向 53 MB/s。还打通安卓互传、小米互传、Quick Share、华为分享、LocalSend。三周2986星，仅支持 Intel/联发科/瑞昱部分型号。\"",
+  "url": "\"https://softon.top/software/nekodrop-windows-airdrop-native/\"",
+  "datePublished": "2026-12-09T00:00:00Z",
+  "dateModified": "2026-12-09T00:00:00Z",
+  "inLanguage": "\"zh-CN\"",
+  "author": {
+    "@type": "Person",
+    "name": "\"softon\"",
+    "url": "\"https://softon.top\""
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "\"softon.top\"",
+    "url": "\"https://softon.top\""
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "\"https://softon.top/software/nekodrop-windows-airdrop-native/\""
+  },
+  "keywords": "\"AirDrop, Windows, AWDL, file-transfer, nekodrop\"",
+  "articleSection": "\"software\""
+}
+</script><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "\"https://softon.top\""
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "\"software\"",
+      "item": "https:\/\/softon.top/software/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "\"Windows 也能收发 AirDrop 了：一块自带网卡，打通苹果、安卓、小米、华为、LocalSend 六种互传\"",
+      "item": "\"https://softon.top/software/nekodrop-windows-airdrop-native/\""
+    }
+  ]
+}
+</script>
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            if(!localStorage.getItem(colorSchemeKey)){
+                localStorage.setItem(colorSchemeKey, "auto");
+            }
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+            
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="切换菜单">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header>
+        
+        
+        <div class="site-meta">
+            <h1 class="site-name"><a href="/">softon.top</a></h1>
+            <h2 class="site-description"></h2>
+        </div>
+    </header><ol class="menu" id="main-menu">
+        
+        
+        
+        <li >
+            <a href='/' >
+                
+                
+                
+                <span>首页</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/ai/' >
+                
+                
+                
+                <span>AI观察</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/software/' >
+                
+                
+                
+                <span>软件推荐</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/tutorials/' >
+                
+                
+                
+                <span>实践手记</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/about/' >
+                
+                
+                
+                <span>关于</span>
+            </a>
+        </li>
+        
+        <li class="menu-bottom-section">
+            <ol class="menu">
+
+                
+                    <li id="dark-mode-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="8" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="16" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <span>暗色模式</span>
+                    </li>
+                
+            </ol>
+        </li>
+    </ol>
+</aside>
+
+    <aside class="sidebar right-sidebar sticky">
+        
+            
+                
+    <section class="widget archives">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-list"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l11 0" /><path d="M9 12l11 0" /><path d="M9 18l11 0" /><path d="M5 6l0 .01" /><path d="M5 12l0 .01" /><path d="M5 18l0 .01" /></svg>
+        </div>
+        <h2 class="widget-title section-title">文章大纲</h2>
+        
+        <div class="widget--toc">
+            <nav class="toc-nav" id="TableOfContents">
+                
+  <ul>
+    <li><a href="#airdrop-为什么能在-windows-上原生跑">AirDrop 为什么能在 Windows 上&quot;原生&quot;跑？</a></li>
+    <li><a href="#实测速度到底能打多少">实测速度到底能打多少？</a></li>
+    <li><a href="#一个软件打通六种互传协议">一个软件打通六种互传协议</a></li>
+    <li><a href="#你的网卡能用吗这是最大的坑">你的网卡能用吗？这是最大的坑</a></li>
+    <li><a href="#上手只要四步">上手只要四步</a></li>
+    <li><a href="#安全风险必须先说清楚">安全风险，必须先说清楚</a></li>
+    <li><a href="#我为什么推荐它以及为什么先别急">我为什么推荐它（以及为什么先别急）</a></li>
+    <li><a href="#常见问题">常见问题</a></li>
+    <li><a href="#相关阅读">相关阅读</a></li>
+  </ul>
+
+            </nav>
+        </div>
+    </section>
+
+            
+        
+            
+                
+            
+        
+            
+                
+            
+        
+            
+                <section class="widget tagCloud">
+    <div class="widget-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-tag" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11 3L20 12a1.5 1.5 0 0 1 0 2L14 20a1.5 1.5 0 0 1 -2 0L3 11v-4a4 4 0 0 1 4 -4h4" />
+  <circle cx="9" cy="9" r="2" />
+</svg>
+
+
+
+    </div>
+    <h2 class="widget-title section-title">标签云</h2>
+
+    <div class="tagCloud-tags">
+        
+            <a href="/tags/ai-agent/">
+                AI-Agent
+            </a>
+        
+            <a href="/tags/claude-code/">
+                Claude-Code
+            </a>
+        
+            <a href="/tags/windows/">
+                Windows
+            </a>
+        
+            <a href="/tags/openclaw/">
+                OpenClaw
+            </a>
+        
+            <a href="/tags/%E5%BC%80%E6%BA%90/">
+                开源
+            </a>
+        
+            <a href="/tags/mcp/">
+                MCP
+            </a>
+        
+            <a href="/tags/%E5%BC%80%E6%BA%90%E5%B7%A5%E5%85%B7/">
+                开源工具
+            </a>
+        
+            <a href="/tags/ai%E7%BC%96%E7%A8%8B/">
+                AI编程
+            </a>
+        
+            <a href="/tags/codex/">
+                Codex
+            </a>
+        
+            <a href="/tags/homelab/">
+                Homelab
+            </a>
+        
+    </div>
+</section>
+
+            
+        
+    </aside>
+
+
+            <main class="main full-width">
+    <article class="main-article">
+    <div class="article-details">
+    
+    <header class="article-category">
+        
+            
+            
+            
+            <a href="/categories/software/" style="background-color: hsl(37, 60%, 84%); color: hsl(37, 60%, 15%);">
+                软件推荐
+            </a>
+        
+    </header>
+    
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            <a href="/software/nekodrop-windows-airdrop-native/">Windows 也能收发 AirDrop 了：一块自带网卡，打通苹果、安卓、小米、华为、LocalSend 六种互传</a>
+        </h2>
+        
+    </div>
+
+    
+    
+    
+    
+    <footer class="article-time" style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+        
+            <div style="display: flex; align-items: center; gap: 4px;">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                <time class="article-time--published" datetime='2026-12-09T00:00:00Z'>
+                    2026-12-09，星期三</time>
+            </div>
+        
+
+        <div style="display: flex; align-items: center; gap: 4px;">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+                <span>阅读时长：10分钟</span>
+            </div>
+        
+
+        <div class="twikoo-visitor-wrapper" 
+             style="display: none; align-items: center; gap: 4px;"
+             data-article-url="https://softon.top/software/nekodrop-windows-airdrop-native/">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+    <path d="M2 12s3 -7 10 -7s10 7 10 7s-3 7 -10 7s-10 -7 -10 -7" />
+    <circle cx="12" cy="12" r="2" />
+</svg>
+
+            <span>阅读人数：<span id="twikoo_visitors">0</span></span>
+        </div>
+    </footer>
+    
+
+    
+</div>
+
+
+    
+    <aside class="article-toc">
+        <details>
+            <summary>
+                <div class="article-toc-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-right"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg>
+                    <span>文章大纲</span>
+                </div>
+            </summary>
+            <nav class="toc-nav">
+                
+  <ul>
+    <li><a href="#airdrop-为什么能在-windows-上原生跑">AirDrop 为什么能在 Windows 上&quot;原生&quot;跑？</a></li>
+    <li><a href="#实测速度到底能打多少">实测速度到底能打多少？</a></li>
+    <li><a href="#一个软件打通六种互传协议">一个软件打通六种互传协议</a></li>
+    <li><a href="#你的网卡能用吗这是最大的坑">你的网卡能用吗？这是最大的坑</a></li>
+    <li><a href="#上手只要四步">上手只要四步</a></li>
+    <li><a href="#安全风险必须先说清楚">安全风险，必须先说清楚</a></li>
+    <li><a href="#我为什么推荐它以及为什么先别急">我为什么推荐它（以及为什么先别急）</a></li>
+    <li><a href="#常见问题">常见问题</a></li>
+    <li><a href="#相关阅读">相关阅读</a></li>
+  </ul>
+
+            </nav>
+        </details>
+    </aside>
+    
+
+    <section class="article-content">
+    
+    
+    <p>憋了十几年的一个憋屈问题：iPhone 拍完照片，怎么最快扔到 Windows 电脑上？</p>
+<p>微信传文件助手压画质、邮箱发附件慢吞吞、数据线插上去 iTunes 式同步想砸键盘——而 Mac 用户早就用 AirDrop 隔空一甩，文件就过去了。Windows 用户只能干瞪眼。</p>
+<p>2026 年 11 月，一个叫 nekodrop 的开源项目说：这事我来。<strong>不装 USB 网卡、不关安全启动、不开 Linux 虚拟机、不用 Mac</strong>，直接用你笔记本自带的无线网卡，在 Windows 上原生收发 AirDrop。</p>
+<p>我拆开它的 README、兼容性列表和实测数据，想给你讲清楚：它到底怎么做到的、速度有多快、以及——<strong>你的网卡大概率用不了</strong>。</p>
+<blockquote>
+<p><strong>TL;DR</strong></p>
+<ul>
+<li>nekodrop 用自带无线网卡在 Windows 原生收发 AirDrop，Wi-Fi 照常上网，不需要额外硬件。</li>
+<li>Intel AX201 实测双向 53 MB/s，846 MB 文件约 16 秒传完，0 丢包。</li>
+<li>不止 AirDrop：还打通安卓互传联盟、小米互传、Quick Share、华为分享、LocalSend，以及把 Windows 当中继桥。</li>
+<li>纯用户态接管网卡，不用关 Secure Boot，出问题一键交还原厂 Wi-Fi。</li>
+<li>硬性门槛：只支持 Intel / 联发科 / 瑞昱部分 PCIe·CNVi 型号，高通、博通、USB 网卡全不支持。</li>
+<li>三周 2986 星，GPL-2.0，最新更新 v2.9.0（2026-12-08）。</li>
+</ul>
+</blockquote>
+<h2 id="airdrop-为什么能在-windows-上原生跑">AirDrop 为什么能在 Windows 上&quot;原生&quot;跑？
+</h2><p>先破除一个误解：AirDrop 不是苹果的&quot;黑科技&quot;，它跑在一个公开的无线协议 <strong>AWDL</strong>（Apple Wireless Direct Link）上。AWDL 本质是在 Wi-Fi 网卡上<strong>虚拟出第二个接口</strong>，让两台设备在保持正常 Wi-Fi 连接的同时，用另一条临时通道直连互传。</p>
+<p>nekodrop 干的事，就是在 Windows 上把 AWDL 这条通道点亮。难点在于：Windows 原厂 Wi-Fi 驱动不暴露 AWDL 需要的底层寄存器操作。它的解法是<strong>纯用户态代理</strong>——用 UMDF 寄存器代理驱动 + 4 套独立的用户态无线电后端（Intel / 联发科 / 瑞昱各一套），临时接管网卡，传完再把网卡<strong>完整交还</strong>给 Windows 原厂驱动。</p>
+<p>这套设计的最大好处是<strong>不碰内核</strong>：不用关闭 Secure Boot，不用开 Windows 测试模式，出问题点一下&quot;restore Windows Wi-Fi&quot;，网卡立刻回到原厂状态。</p>
+<blockquote>
+<p>官方 README 原话：不需要 USB 网卡，不需要关闭安全启动，不需要 Linux 虚拟机，也不需要 Mac。</p>
+</blockquote>
+<h2 id="实测速度到底能打多少">实测速度到底能打多少？
+</h2><p>README 给了 Intel AX201 + Windows 11 + 高吞吐模式（HE80 + MTU 1500）的实测表：</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>方向</th>
+					<th>速度</th>
+					<th>测试条件</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>电脑 → iPhone</td>
+					<td><strong>53.00 MB/s</strong>（50.55 MiB/s）</td>
+					<td>846 MB 用 15.97 秒，Block Ack 确认率 99.85%，0 丢包</td>
+			</tr>
+			<tr>
+					<td>iPhone → 电脑</td>
+					<td>净 <strong>53.28 MB/s</strong> · 端到端 49.66 MB/s</td>
+					<td>846 MB 净收 15.84 秒 / 总计 17.00 秒，0 丢包</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>其他已验证数据：</p>
+<ul>
+<li>Intel AX211（v2.4.1+）：社区实测约 20–58 MB/s（此前版本只有 0.3–4 MB/s）。</li>
+<li>Realtek RTL8852CE 按需模式：约 24.5 MB/s。</li>
+<li>MediaTek MT7902：双向 A-MPDU 接收约 15 MB/s。</li>
+<li>Intel 并发模式开数据面加速后，多线程 Wi-Fi 下行实测 156–200 Mbps。</li>
+</ul>
+<p><strong>53 MB/s 是什么概念？</strong> 约 424 Mbps，逼近千兆有线网络的实际吞吐。846 MB 的文件 16 秒传完，比很多 USB 2.0 U 盘还快。</p>
+<p>⚠️ 注意：这些都是<strong>官方/社区实测</strong>，你的实际速度取决于网卡型号、路由器、距离和干扰。别拿它当承诺值。</p>
+<h2 id="一个软件打通六种互传协议">一个软件打通六种互传协议
+</h2><p>nekodrop 的野心不止 AirDrop。它把主流互传协议全塞进了一个雷达视图：</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>协议</th>
+					<th>对端</th>
+					<th>是否免装 App</th>
+					<th>状态</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>Apple AirDrop</strong>（原生 AWDL）</td>
+					<td>iPhone · iPad · Mac</td>
+					<td>✅ 原生免装</td>
+					<td>实测双向 53 MB/s</td>
+			</tr>
+			<tr>
+					<td><strong>安卓互传联盟</strong>（MTA v2）</td>
+					<td>OPPO/一加/真我；vivo/荣耀待测</td>
+					<td>✅ 原生免装</td>
+					<td>实验性</td>
+			</tr>
+			<tr>
+					<td><strong>小米互传</strong>（澎湃 OS/MIUI）</td>
+					<td>小米、Redmi</td>
+					<td>✅ 手机自带</td>
+					<td>实验性，首次扫码登录</td>
+			</tr>
+			<tr>
+					<td><strong>Google Quick Share</strong></td>
+					<td>Pixel、三星等</td>
+					<td>✅ 原生免装</td>
+					<td>实验性，默认关闭</td>
+			</tr>
+			<tr>
+					<td><strong>华为分享</strong></td>
+					<td>华为、鸿蒙</td>
+					<td>✅ 原生免装</td>
+					<td>实验性，默认关闭</td>
+			</tr>
+			<tr>
+					<td><strong>LocalSend v2</strong></td>
+					<td>全平台</td>
+					<td>需对端装 LocalSend</td>
+					<td>实验性，默认关闭</td>
+			</tr>
+			<tr>
+					<td><strong>跨生态规则中继</strong></td>
+					<td>AirDrop ⇄ 安卓 ⇄ LocalSend</td>
+					<td>—</td>
+					<td>Windows 当中转站</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>最实用的是 AirDrop 那条：iPhone 不装任何 App，直接出现在苹果的隔空投送列表里，跟真 Mac 一样。</p>
+<p>跨生态中继则把 Windows 变成一座<strong>零配置桥</strong>：你可以设规则，让 AirDrop 收到的文件自动转给安卓或 LocalSend 设备，反向也行。多设备党狂喜。</p>
+<h2 id="你的网卡能用吗这是最大的坑">你的网卡能用吗？这是最大的坑
+</h2><p>nekodrop 把网卡分成五档（Diamond / Platinum / Gold / Silver / Bronze），<strong>没列进兼容列表的型号一律不支持 AWDL</strong>。</p>
+<p><strong>Diamond 档</strong>（同时连 Wi-Fi + 双向 AirDrop 稳定，收发均 20 MB/s+）：</p>
+<ul>
+<li>Intel <strong>AX201</strong>（常见 Qu/QuZ CNVi）· <strong>AX211</strong></li>
+<li>MediaTek <strong>MT7925</strong> / AMD RZ717</li>
+</ul>
+<p><strong>Platinum 档</strong>（并发稳定可用）：</p>
+<ul>
+<li>Intel AX200 · AX210 · AX203 · AX411/Killer AX1690 · 9560 · 9462</li>
+<li>MediaTek <strong>MT7902</strong></li>
+</ul>
+<p><strong>Gold 档</strong>（按需模式稳定）：</p>
+<ul>
+<li>MediaTek MT7922 / AMD RZ616</li>
+<li>Realtek RTL8852CE · RTL8922AE（实测 22–33 MB/s）</li>
+</ul>
+<p><strong>明确不支持</strong>：高通、博通、Intel BE211、老款 Intel 9260/9560（8–9 代平台）、<strong>所有 USB 网卡</strong>。</p>
+<p>怎么查自己的网卡？设备管理器 → 网络适配器 → 属性 → 详细信息 → <strong>硬件 ID</strong>，复制第一条完整 PCI ID，对照仓库的<a class="link" href="https://github.com/zheznanohana/nekodrop/blob/main/docs/COMPATIBILITY.zh-CN.md"  target="_blank" rel="noopener"
+    >网卡兼容性文档</a>。</p>
+<blockquote>
+<p>如果你网卡不在列表里，仓库还附带了一个 <code>add-wifi-card</code> 技能和一个 <code>wifi-card-adapter</code> agent，可以评估并帮你适配新网卡——当然，这是硬核玩家的玩法。</p>
+</blockquote>
+<h2 id="上手只要四步">上手只要四步
+</h2><ol>
+<li>确认环境：Windows 10 2004+ / Windows 11 x64、受支持的网卡、打开蓝牙。</li>
+<li>从 GitHub Releases 下载 <code>nekodrop-&lt;版本&gt;-setup.exe</code> 并运行（安装包暂无商业代码签名，SmartScreen 弹提示点&quot;更多信息 → 仍要运行&quot;）。</li>
+<li>点系统托盘的紫色小猫，打开<strong>允许接收</strong>；iPhone 隔空投送设为<strong>所有人（10 分钟）</strong>。</li>
+<li>想用安卓/小米/Quick Share/华为/LocalSend，去<strong>设置 → 互传与中继</strong>按需开启。</li>
+</ol>
+<p>出问题：开始菜单 → <strong>nekodrop - restore Windows Wi-Fi</strong>，网卡立刻交还 Windows。</p>
+<h2 id="安全风险必须先说清楚">安全风险，必须先说清楚
+</h2><p>这是一个<strong>临时接管无线网卡驱动</strong>的实验性软件，风险不小：</p>
+<ul>
+<li>官方 README 自己写了警告：<strong>强烈建议安装前创建 Windows 系统还原点</strong>，并备份重要数据。</li>
+<li>安装包<strong>没有商业代码签名</strong>，SmartScreen 会拦。</li>
+<li>搜索结果里的 <strong><code>neko-drop.com</code> 是冒牌病毒/木马网站</strong>，其分发的 67 MB <code>NekoDrop.v0.1.1.zip</code> 是恶意投毒包——<strong>唯一官方渠道是 GitHub Releases</strong>。</li>
+<li>项目与 Apple、Microsoft、Google、华为、小米等<strong>无任何隶属或官方认可关系</strong>，纯社区互操作研究。</li>
+</ul>
+<p>我的建议：<strong>先在备用机上试，别在主力工作机上直接装</strong>。</p>
+<h2 id="我为什么推荐它以及为什么先别急">我为什么推荐它（以及为什么先别急）
+</h2><p><strong>推荐理由</strong>：</p>
+<ul>
+<li>填的是真痛点——Windows ↔ iPhone 传文件这事，憋了十几年没有好解法。</li>
+<li>技术路线干净：纯用户态、不碰内核、可一键回退，比那些要关 Secure Boot 的方案靠谱得多。</li>
+<li>53 MB/s 的实测数据能打，且兼容性列表诚实分档，不吹&quot;全支持&quot;。</li>
+</ul>
+<p><strong>先别急的理由</strong>：</p>
+<ul>
+<li>项目 2026-11-17 才建仓，最新版 v2.9.0 是 12-08 发的，<strong>三周大的项目</strong>，迭代极快（近几天单日提交就上百）。</li>
+<li>除 AirDrop 外，安卓/小米/Quick Share/华为/LocalSend <strong>全是实验性</strong>，默认关闭。</li>
+<li>网卡门槛高，你的卡很可能不在列表里。</li>
+</ul>
+<p>一句话：<strong>AX201/AX211 或 MT7925/MT7902 用户，现在就值得试；其他用户，收藏等适配。</strong></p>
+<h2 id="常见问题">常见问题
+</h2><p><strong>Q1: 装了会影响我正常上网吗？</strong></p>
+<p>A: Intel 与联发科部分型号支持并发模式，一张卡同时连 Wi-Fi 上网 + 收发 AirDrop；Realtek 多数是按需接管（传文件时临时切走）。默认沿用原网卡 MAC 地址，路由器 DHCP 固定 IP、MAC 过滤照常生效。</p>
+<p><strong>Q2: 需要关 Secure Boot 或测试模式吗？</strong></p>
+<p>A: 不需要。nekodrop 是纯用户态方案，基于 UMDF 寄存器代理驱动，不碰内核。</p>
+<p><strong>Q3: 我的 USB 无线网卡能用吗？</strong></p>
+<p>A: 不能。只支持笔记本/主板自带的 PCIe / CNVi 无线网卡，USB 网卡明确在&quot;不支持&quot;列表。</p>
+<p><strong>Q4: 高通、博通的网卡呢？</strong></p>
+<p>A: 不支持。无上游开源用户态驱动路径，项目列在 Unsupported 档。</p>
+<p><strong>Q5: 安全吗？会不会是病毒？</strong></p>
+<p>A: 项目开源（GPL-2.0）、代码可审计。但注意：只从 GitHub Releases 下载，<strong><code>neko-drop.com</code> 是冒牌投毒站，千万别下</strong>。安装包无商业签名，SmartScreen 会拦属正常。</p>
+<p><strong>Q6: iPhone 需要装 App 吗？</strong></p>
+<p>A: 不需要。nekodrop 让 Windows 直接出现在苹果原生的隔空投送列表里，iPhone 端零改动。</p>
+<p><strong>Q7: 传输速度真的有 53 MB/s 吗？</strong></p>
+<p>A: 那是 Intel AX201 + 高吞吐模式的官方/社区实测。你的实际速度取决于网卡型号、频段、路由器和干扰，Realtek 按需模式约 24.5 MB/s，联发科 MT7902 约 15 MB/s，差距很大。</p>
+<h2 id="相关阅读">相关阅读
+</h2><ul>
+<li><a class="link" href="/software/localsend-1-18-0-cli-file-transfer-cross-platform/" >隔了一年半，LocalSend 1.18.0 终于放大招：命令行版来了</a></li>
+<li><a class="link" href="/software/powertoys-0101-window-hopper-macos-alt-tab-same-app/" >Windows 抄 macOS 抄了 5 年，PowerToys 0.101 这次终于抄到了精髓</a></li>
+<li><a class="link" href="/software/wsm-windows-subsystem-macos-run-mac-apps/" >Windows 也能跑 macOS 应用了：WSM 把苹果应用变成 Windows 窗口</a></li>
+</ul>
+
+</section>
+
+
+    <footer class="article-footer">
+    
+    <section class="article-tags">
+        
+            <a href="/tags/airdrop/">AirDrop</a>
+        
+            <a href="/tags/windows/">Windows</a>
+        
+            <a href="/tags/awdl/">AWDL</a>
+        
+            <a href="/tags/file-transfer/">File-Transfer</a>
+        
+            <a href="/tags/nekodrop/">Nekodrop</a>
+        
+    </section>
+
+
+    </footer>
+
+
+    
+</article>
+
+    
+
+    
+
+<aside class="related-content--wrapper">
+    <h2 class="section-title">相关文章</h2>
+    <div class="related-content">
+        <div class="flex article-list--tile">
+            
+                
+<article class="">
+    <a href="/software/wsm-windows-subsystem-macos-run-mac-apps/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">Windows 上直接开 Safari：WSM 把 macOS 应用搬上桌，我拆了下它的底牌和坑</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/software/winget-mcp-server-ai-install-windows-software/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">WinGet 官方 MCP Server 上线：让 AI 帮你装软件，到底能信到什么程度</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/software/altrun-windows-launcher-pinyin-everything-quick-switch/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">ALTRun：不到 1MB 的启动器，凭什么把 Everything、Listary、剪贴板历史塞进一个窗口</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/software/snow-shot-community-driven-open-source-screenshot-tool/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">Snow Shot：社区驱动的开源截图工具，没有会员没有 Pro，插件系统让核心保持 6MB</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/software/tubatools-windows-hardware-diagnostic-toolbox/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">Windows 装机别乱下工具了：tubatools 把硬件检测、装系统、清垃圾、跑分装进一个箱子</h2>
+        </div>
+    </a>
+</article>
+            
+        </div>
+    </div>
+</aside>
+
+     
+    
+        
+    <script src="//cdn.jsdelivr.net/npm/twikoo@1.6.44/dist/twikoo.all.min.js"></script>
+<div id="tcomment"></div>
+<style>
+    .twikoo {
+        background-color: var(--card-background);
+        border-radius: var(--card-border-radius);
+        box-shadow: var(--shadow-l1);
+        padding: var(--card-padding);
+    }
+    :root[data-scheme="dark"] {
+        --twikoo-body-text-color-main: rgba(255, 255, 255, 0.9);
+        --twikoo-body-text-color: rgba(255, 255, 255, 0.7);
+    }
+    .twikoo .el-input-group__prepend,
+    .twikoo .tk-action-icon,
+    .twikoo .tk-submit-action-icon,
+    .twikoo .tk-time,
+    .twikoo .tk-comments-no,
+    .twikoo .tk-comments-count {
+        color: var(--twikoo-body-text-color);
+    }
+    .twikoo .el-input__inner,
+    .twikoo .el-textarea__inner,
+    .twikoo .tk-preview-container,
+    .twikoo .tk-content,
+    .twikoo .tk-nick,
+    .twikoo .tk-send,
+    .twikoo .tk-comments-no,
+    .twikoo .el-input__count,
+    .twikoo .tk-submit-action-icon {
+        color: var(--twikoo-body-text-color-main)!important;
+    }
+    .twikoo .el-button{
+        color: var(--twikoo-body-text-color)!important;
+    }
+    .twikoo .el-input__count {
+        color: var(--twikoo-body-text-color) !important;
+    }
+    .OwO .OwO-body {
+        background-color: var(--body-background) !important;
+        color: var(--body-text-color) !important;
+    }
+</style><script>
+    document.addEventListener('DOMContentLoaded', function() {
+        
+        const pagePermalink = 'https:\/\/softon.top\/software\/nekodrop-windows-airdrop-native\/'; 
+        const pageTitle = 'Windows 也能收发 AirDrop 了：一块自带网卡，打通苹果、安卓、小米、华为、LocalSend 六种互传';
+
+        
+        twikoo.init({
+            envId: 'https:\/\/comment.softon.top',       
+            el: '#tcomment',lang: 'zh-CN',url: pagePermalink,          
+            title: pageTitle,
+            requiredFields: ['nick', 'mail']
+        });
+
+        
+        function initVisitorCount() {
+            
+            const visitorWrapper = document.querySelector('.twikoo-visitor-wrapper');
+            const countTag = visitorWrapper ? visitorWrapper.querySelector('#twikoo_visitors') : null;
+
+            
+            if (visitorWrapper && countTag) {
+                
+                visitorWrapper.style.display = 'flex';
+
+                
+                twikoo.getVisitorCount({ url: pagePermalink })
+                .then(count => {
+                    countTag.textContent = count || 0;
+                    
+                    twikoo.reportVisitor({ url: pagePermalink }).catch(err => {});
+                })
+                .catch(err => {
+                    console.log('Twikoo获取阅读数失败:', err);
+                    countTag.textContent = '0'; 
+                });
+            } else {
+                console.log('未匹配到阅读人数容器：');
+                console.log('文章URL:', pagePermalink);
+                console.log('页面中实际的data-article-url:', document.querySelector('.twikoo-visitor-wrapper')?.dataset.articleUrl);
+            }
+        }
+
+        
+        initVisitorCount();
+        setTimeout(initVisitorCount, 1000);
+    });
+</script>
+
+    
+
+    <footer class="site-footer">
+    <div class="container">
+        
+        <p>
+            © 2026 softon.top 
+        </p>
+
+        <p>
+            本站已稳定运行 345 天 11 小时 · 169 篇文章
+        </p>
+
+        
+        <p>
+            使用 <a href="https://gohugo.io/" target="_blank">Hugo</a> 构建  主题 <a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank">Stack</a> 由 Jimmy 设计 由 softon 魔改
+        </p>
+
+        
+        <p>
+            最近构建时间：2026-12-12 19:45:15 CST
+            <svg class="check-icon" width="16.8" height="16.8" viewBox="0 0 24 24" fill="none" stroke="#27ae60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 0.5rem; vertical-align: middle;">
+                <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+        </p>
+    </div>
+</footer>
+
+    
+
+
+
+<script type="module">
+    import gallery from '\/ts\/gallery.js';
+
+    const articleContent = document.querySelector('.article-content');
+    const shouldLoad = articleContent && (articleContent.querySelectorAll('figure').length > 0 || articleContent.querySelectorAll('img.gallery-image').length > 0);
+    
+    if (shouldLoad) {
+        gallery(articleContent);
+
+        const PhotoSwipeLightbox = (await import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe-lightbox.esm.min.js")).default;
+        const styleHref = "https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.css";
+
+        const styleTag = document.createElement('link');
+        styleTag.rel = 'stylesheet';
+        styleTag.href = styleHref;
+        document.head.appendChild(styleTag);
+
+        const lightbox = new PhotoSwipeLightbox({
+            gallerySelector: '.article-content',
+            childSelector: 'figure a.image-link',
+            pswpModule: () => import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.esm.min.js")
+        });
+        lightbox.init();
+    }
+</script>
+    
+
+            </main>
+        </div>
+        <script type="text/javascript" src="/ts/main.a9874b886ba5885c3b90eaadb84133e4536b0d9f0b3da4a2452850a81eb64f64.js" defer></script>
+<script>
+    (function () {
+        const customFont = document.createElement('link');
+        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
+
+        customFont.type = "text/css";
+        customFont.rel = "stylesheet";
+
+        document.head.appendChild(customFont);
+    }());
+</script>
+
+    </body>
+</html>

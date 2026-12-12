@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr">
+    <head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="WSM 三天揽 3400+ Star，把 macOS 应用搬上 Windows 桌面。基于官方 README 与 Issue 反馈，拆清底座（QEMU/OpenCore/reims-vgpu）、真实性能（冷启动 47-49 秒、延迟 46ms）与三个坑：92%/96% 卡装、仅 Intel 应用、无许可证。附安装判断。">
+<title>Windows 上直接开 Safari：WSM 把 macOS 应用搬上桌，我拆了下它的底牌和坑</title>
+
+<link rel='canonical' href='https://softon.top/software/wsm-windows-subsystem-macos-run-mac-apps/'>
+
+<link rel="stylesheet" href="/scss/style.min.7bd43d5609ec0d58c7297a8516c4de7f50411e61297476547230ad78c727e328.css"><meta property='og:title' content="Windows 上直接开 Safari：WSM 把 macOS 应用搬上桌，我拆了下它的底牌和坑">
+<meta property='og:description' content="WSM 三天揽 3400+ Star，把 macOS 应用搬上 Windows 桌面。基于官方 README 与 Issue 反馈，拆清底座（QEMU/OpenCore/reims-vgpu）、真实性能（冷启动 47-49 秒、延迟 46ms）与三个坑：92%/96% 卡装、仅 Intel 应用、无许可证。附安装判断。">
+<meta property='og:url' content='https://softon.top/software/wsm-windows-subsystem-macos-run-mac-apps/'>
+<meta property='og:site_name' content='softon.top'>
+<meta property='og:type' content='article'><meta property='article:section' content='Software' /><meta property='article:tag' content='WSM' /><meta property='article:tag' content='Windows' /><meta property='article:tag' content='macOS' /><meta property='article:tag' content='QEMU' /><meta property='article:tag' content='virtualization' /><meta property='article:tag' content='OpenCore' /><meta property='article:published_time' content='2026-12-05T00:00:00&#43;00:00'/><meta property='article:modified_time' content='2026-12-05T00:00:00&#43;00:00'/>
+<meta name="twitter:title" content="Windows 上直接开 Safari：WSM 把 macOS 应用搬上桌，我拆了下它的底牌和坑">
+<meta name="twitter:description" content="WSM 三天揽 3400+ Star，把 macOS 应用搬上 Windows 桌面。基于官方 README 与 Issue 反馈，拆清底座（QEMU/OpenCore/reims-vgpu）、真实性能（冷启动 47-49 秒、延迟 46ms）与三个坑：92%/96% 卡装、仅 Intel 应用、无许可证。附安装判断。"><link rel="stylesheet" href="/css/custom.min.9e314d7b687bd5169cb141809fcb10f0199174e2debe09f7e4a9b7612da42a20.css" integrity="sha256-njFNe2h71RacsUGAn8sQ8BmRdOLevgn35Km3YS2kKiA=">
+
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7d178d65133f4c608043f716f6d7c313"}'></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "\"Windows 上直接开 Safari：WSM 把 macOS 应用搬上桌，我拆了下它的底牌和坑\"",
+  "description": "\"WSM 三天揽 3400+ Star，把 macOS 应用搬上 Windows 桌面。基于官方 README 与 Issue 反馈，拆清底座（QEMU/OpenCore/reims-vgpu）、真实性能（冷启动 47-49 秒、延迟 46ms）与三个坑：92%/96% 卡装、仅 Intel 应用、无许可证。附安装判断。\"",
+  "url": "\"https://softon.top/software/wsm-windows-subsystem-macos-run-mac-apps/\"",
+  "datePublished": "2026-12-05T00:00:00Z",
+  "dateModified": "2026-12-05T00:00:00Z",
+  "inLanguage": "\"zh-CN\"",
+  "author": {
+    "@type": "Person",
+    "name": "\"softon\"",
+    "url": "\"https://softon.top\""
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "\"softon.top\"",
+    "url": "\"https://softon.top\""
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "\"https://softon.top/software/wsm-windows-subsystem-macos-run-mac-apps/\""
+  },
+  "keywords": "\"WSM, Windows, macOS, QEMU, virtualization, OpenCore\"",
+  "articleSection": "\"software\""
+}
+</script><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "\"https://softon.top\""
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "\"software\"",
+      "item": "https:\/\/softon.top/software/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "\"Windows 上直接开 Safari：WSM 把 macOS 应用搬上桌，我拆了下它的底牌和坑\"",
+      "item": "\"https://softon.top/software/wsm-windows-subsystem-macos-run-mac-apps/\""
+    }
+  ]
+}
+</script>
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            if(!localStorage.getItem(colorSchemeKey)){
+                localStorage.setItem(colorSchemeKey, "auto");
+            }
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+            
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="切换菜单">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header>
+        
+        
+        <div class="site-meta">
+            <h1 class="site-name"><a href="/">softon.top</a></h1>
+            <h2 class="site-description"></h2>
+        </div>
+    </header><ol class="menu" id="main-menu">
+        
+        
+        
+        <li >
+            <a href='/' >
+                
+                
+                
+                <span>首页</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/ai/' >
+                
+                
+                
+                <span>AI观察</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/software/' >
+                
+                
+                
+                <span>软件推荐</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/tutorials/' >
+                
+                
+                
+                <span>实践手记</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/about/' >
+                
+                
+                
+                <span>关于</span>
+            </a>
+        </li>
+        
+        <li class="menu-bottom-section">
+            <ol class="menu">
+
+                
+                    <li id="dark-mode-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="8" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="16" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <span>暗色模式</span>
+                    </li>
+                
+            </ol>
+        </li>
+    </ol>
+</aside>
+
+    <aside class="sidebar right-sidebar sticky">
+        
+            
+                
+    <section class="widget archives">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-list"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l11 0" /><path d="M9 12l11 0" /><path d="M9 18l11 0" /><path d="M5 6l0 .01" /><path d="M5 12l0 .01" /><path d="M5 18l0 .01" /></svg>
+        </div>
+        <h2 class="widget-title section-title">文章大纲</h2>
+        
+        <div class="widget--toc">
+            <nav class="toc-nav" id="TableOfContents">
+                
+  <ul>
+    <li><a href="#它到底是个什么东西">它到底是个什么东西？</a></li>
+    <li><a href="#真实性能数字好看但有前提">真实性能：数字好看，但有前提</a></li>
+    <li><a href="#三个你一定会撞上的坑">三个你一定会撞上的坑</a>
+      <ul>
+        <li><a href="#坑一安装卡在-92-和-96是常态不是个例">坑一：安装卡在 92% 和 96%，是常态不是个例</a></li>
+        <li><a href="#坑二它是-intel-macosapple-silicon-应用直接劝退">坑二：它是 Intel macOS，Apple Silicon 应用直接劝退</a></li>
+        <li><a href="#坑三没有许可证源码下载可自由使用">坑三：没有许可证，源码下载≠可自由使用</a></li>
+      </ul>
+    </li>
+    <li><a href="#那它还值得装吗">那它还值得装吗？</a></li>
+    <li><a href="#常见问题">常见问题</a></li>
+    <li><a href="#相关阅读">相关阅读</a></li>
+  </ul>
+
+            </nav>
+        </div>
+    </section>
+
+            
+        
+            
+                
+            
+        
+            
+                
+            
+        
+            
+                <section class="widget tagCloud">
+    <div class="widget-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-tag" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11 3L20 12a1.5 1.5 0 0 1 0 2L14 20a1.5 1.5 0 0 1 -2 0L3 11v-4a4 4 0 0 1 4 -4h4" />
+  <circle cx="9" cy="9" r="2" />
+</svg>
+
+
+
+    </div>
+    <h2 class="widget-title section-title">标签云</h2>
+
+    <div class="tagCloud-tags">
+        
+            <a href="/tags/ai-agent/">
+                AI-Agent
+            </a>
+        
+            <a href="/tags/claude-code/">
+                Claude-Code
+            </a>
+        
+            <a href="/tags/windows/">
+                Windows
+            </a>
+        
+            <a href="/tags/openclaw/">
+                OpenClaw
+            </a>
+        
+            <a href="/tags/%E5%BC%80%E6%BA%90/">
+                开源
+            </a>
+        
+            <a href="/tags/mcp/">
+                MCP
+            </a>
+        
+            <a href="/tags/%E5%BC%80%E6%BA%90%E5%B7%A5%E5%85%B7/">
+                开源工具
+            </a>
+        
+            <a href="/tags/ai%E7%BC%96%E7%A8%8B/">
+                AI编程
+            </a>
+        
+            <a href="/tags/codex/">
+                Codex
+            </a>
+        
+            <a href="/tags/homelab/">
+                Homelab
+            </a>
+        
+    </div>
+</section>
+
+            
+        
+    </aside>
+
+
+            <main class="main full-width">
+    <article class="main-article">
+    <div class="article-details">
+    
+    <header class="article-category">
+        
+            
+            
+            
+            <a href="/categories/software/" style="background-color: hsl(37, 60%, 84%); color: hsl(37, 60%, 15%);">
+                软件推荐
+            </a>
+        
+    </header>
+    
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            <a href="/software/wsm-windows-subsystem-macos-run-mac-apps/">Windows 上直接开 Safari：WSM 把 macOS 应用搬上桌，我拆了下它的底牌和坑</a>
+        </h2>
+        
+    </div>
+
+    
+    
+    
+    
+    <footer class="article-time" style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+        
+            <div style="display: flex; align-items: center; gap: 4px;">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                <time class="article-time--published" datetime='2026-12-05T00:00:00Z'>
+                    2026-12-05，星期六</time>
+            </div>
+        
+
+        <div style="display: flex; align-items: center; gap: 4px;">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+                <span>阅读时长：11分钟</span>
+            </div>
+        
+
+        <div class="twikoo-visitor-wrapper" 
+             style="display: none; align-items: center; gap: 4px;"
+             data-article-url="https://softon.top/software/wsm-windows-subsystem-macos-run-mac-apps/">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+    <path d="M2 12s3 -7 10 -7s10 7 10 7s-3 7 -10 7s-10 -7 -10 -7" />
+    <circle cx="12" cy="12" r="2" />
+</svg>
+
+            <span>阅读人数：<span id="twikoo_visitors">0</span></span>
+        </div>
+    </footer>
+    
+
+    
+</div>
+
+
+    
+    <aside class="article-toc">
+        <details>
+            <summary>
+                <div class="article-toc-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-right"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg>
+                    <span>文章大纲</span>
+                </div>
+            </summary>
+            <nav class="toc-nav">
+                
+  <ul>
+    <li><a href="#它到底是个什么东西">它到底是个什么东西？</a></li>
+    <li><a href="#真实性能数字好看但有前提">真实性能：数字好看，但有前提</a></li>
+    <li><a href="#三个你一定会撞上的坑">三个你一定会撞上的坑</a>
+      <ul>
+        <li><a href="#坑一安装卡在-92-和-96是常态不是个例">坑一：安装卡在 92% 和 96%，是常态不是个例</a></li>
+        <li><a href="#坑二它是-intel-macosapple-silicon-应用直接劝退">坑二：它是 Intel macOS，Apple Silicon 应用直接劝退</a></li>
+        <li><a href="#坑三没有许可证源码下载可自由使用">坑三：没有许可证，源码下载≠可自由使用</a></li>
+      </ul>
+    </li>
+    <li><a href="#那它还值得装吗">那它还值得装吗？</a></li>
+    <li><a href="#常见问题">常见问题</a></li>
+    <li><a href="#相关阅读">相关阅读</a></li>
+  </ul>
+
+            </nav>
+        </details>
+    </aside>
+    
+
+    <section class="article-content">
+    
+    
+    <p>周末刷到一个名字很眼熟的项目：<strong>WSM（Windows Subsystem for macOS）</strong>。名字蹭 WSL 和 WSA，干的却是反过来的事——在 Windows 后台跑一整个 macOS，再把 Safari、终端这些 Mac 应用一个窗口一个窗口地「贴」到 Windows 桌面上。</p>
+<p>发布三天，GitHub 3400+ Star，Issue 区一半人在问「怎么装不上」，另一半人在说「装上了，但卡」。</p>
+<p>我把它当成一个典型案例来拆：<strong>听起来很美的融合体验，背后到底靠什么撑着，代价是什么。</strong></p>
+<p><strong>TL;DR</strong></p>
+<ul>
+<li>WSM 0.2.4 本质是「QEMU 虚拟机 + 窗口搬运工」，不是模拟层：底层跑完整 macOS Tahoe（Intel x86_64），靠 <code>reims-vgpu</code> 虚拟显卡把 Metal 透给 guest。</li>
+<li>官方给的实测数字（SSD 环境）：冷启动 47-49 秒、空闲恢复开应用约 2.5 秒、热启动应用到首帧 1.4-2.4 秒、键盘输入到画面响应中位数约 46ms。</li>
+<li>三个最大的坑：安装流程在 92%/96% 两处反复卡死（0.2.3 → 0.2.4 才专门修）；guest 是 Intel macOS，<strong>只支持 Apple Silicon 的应用直接跑不了</strong>；仓库<strong>没有开源许可证</strong>，源码可下载≠可自由使用。</li>
+<li>它跟 Parallels Desktop 的「融合模式」不是一回事：Parallels 是商业产品，WSM 是个人项目，稳定性差一个量级，但免费、可白嫖。</li>
+<li>结论：<strong>值得折腾，别当生产力主力</strong>。想体验「Windows 里开 Mac 应用」这个新鲜感，它现在能给你；想替代一台真 Mac，还差得远。</li>
+</ul>
+<h2 id="它到底是个什么东西">它到底是个什么东西？
+</h2><p>先纠正一个容易误解的名字。WSM 不是「让 Windows 能跑 .app 文件」的兼容层——它背后是一整台<strong>虚拟化的 macOS</strong>。</p>
+<p>用官方 README 里的架构图翻译成人话：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Windows 桌面 &amp; WSM Manager
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>Host service &amp; window compositor      ← 窗口合成，把 Mac 窗口「贴」到 Windows
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>Virtualized macOS runtime &amp; guest services   ← QEMU 虚拟机里跑的真 macOS
+</span></span><span style="display:flex;"><span>        ↓
+</span></span><span style="display:flex;"><span>macOS applications                    ← Safari、终端、CotEditor……
+</span></span></code></pre></div><p>所以它做的事分两层：</p>
+<ol>
+<li><strong>后台</strong>：起一台 macOS 虚拟机（QEMU + OpenCore + EDK2），用 <code>reims-vgpu</code> 提供虚拟 GPU，让 macOS 以为自己有 Metal 可用。</li>
+<li><strong>前台</strong>：宿主侧的 compositor 追踪 macOS 的窗口，把每个窗口的内容和输入转发到 Windows 侧的独立窗口里，再挂到任务栏、开始菜单上。</li>
+</ol>
+<blockquote>
+<p>一句话：<strong>它是「窗口搬运工」，不是「指令翻译器」。</strong> 这也是为什么它跟 Wine、CrossOver 那类方案路线完全不同——那些是翻译 API，WSM 是直接搬真系统。</p>
+</blockquote>
+<h2 id="真实性能数字好看但有前提">真实性能：数字好看，但有前提
+</h2><p>README 里给了张表，我原样搬过来（官方标注：Windows 11 + SSD 环境下的示例数据，非保证值）：</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>测量项</th>
+					<th>结果</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>冷启动到可用</td>
+					<td>47-49 秒</td>
+			</tr>
+			<tr>
+					<td>从空闲恢复并打开应用</td>
+					<td>约 2.5 秒</td>
+			</tr>
+			<tr>
+					<td>热启动应用到首帧</td>
+					<td>约 1.4-2.4 秒</td>
+			</tr>
+			<tr>
+					<td>压缩后运行时磁盘</td>
+					<td>18.7 GB</td>
+			</tr>
+			<tr>
+					<td>键盘输入到画面响应</td>
+					<td>约 46ms 中位数</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>这几个数字怎么读？</p>
+<ul>
+<li><strong>冷启动 47-49 秒</strong>：第一次开要等，官方也明说「机械硬盘会更慢很多」。这个不是应用启动慢，是整台 macOS 虚拟机在启动。</li>
+<li><strong>空闲恢复 2.5 秒</strong>：这是它的一个设计亮点——不用时暂停虚拟机，要用时再唤醒，比每次冷启动强。</li>
+<li><strong>热启动 1.4-2.4 秒</strong>：这个已经接近「本地应用」的体感了，是它最舒服的区间。</li>
+<li><strong>46ms 输入延迟</strong>：官方自己都在 Release Notes 里承认「下拉菜单、滚动、键鼠输入仍偶尔能感觉到延迟」。46ms 是「一次测试的中位数」，不是稳定体感。作为对比，本地应用的输入延迟通常在 10ms 以内，人眼对 40ms 级别的延迟是会有感觉的。</li>
+</ul>
+<p>我个人的判断是：<strong>它把「Mac 应用」的启动速度做成了「虚拟机应用」的水平，没做成「原生应用」的水平。</strong> 这已经是这类方案目前能做到的相当不错的位置了，但别期待它像本机软件一样跟手。</p>
+<h2 id="三个你一定会撞上的坑">三个你一定会撞上的坑
+</h2><h3 id="坑一安装卡在-92-和-96是常态不是个例">坑一：安装卡在 92% 和 96%，是常态不是个例
+</h3><p>这是我读 Issue 区最直接的感受。0.2.3 时代，大量用户报告安装进度条卡在 <strong>92%</strong>（国家选择页）和 <strong>96%</strong>（欢迎页），只能手动点一下才能继续。</p>
+<p>一位用户的原话很传神：</p>
+<blockquote>
+<p>「92% 那里等了 30-40 分钟才到 96%。」</p>
+</blockquote>
+<p>开发者的回应是「今天会修」，然后 0.2.4 的 Release Notes 里专门写了一大段：</p>
+<ul>
+<li>把 macOS 安装器先<strong>暂存到目标卷</strong>，避开安装窗口期的超长拷贝；</li>
+<li>修 96% 卡死、加快 92% 安装；</li>
+<li>改进安装器屏幕识别、国家/语言处理、首次登录检测（含最后的 Welcome 页）。</li>
+</ul>
+<p>所以 0.2.4 是<strong>修安装流程</strong>的版本，不是「安装已经稳了」的版本。官方自己仍然在 README 顶部挂着一段醒目提示：<strong>「Still in development — 尚未完全稳定，不是成品」</strong>，并点名「下拉菜单、滚动、键鼠输入仍偶尔延迟」。</p>
+<h3 id="坑二它是-intel-macosapple-silicon-应用直接劝退">坑二：它是 Intel macOS，Apple Silicon 应用直接劝退
+</h3><p>这点最容易踩。WSM 的 guest 是 <strong>x86_64（Intel）版 macOS Tahoe</strong>，所以：</p>
+<ul>
+<li>✅ 通用二进制（Universal）和纯 x86_64 应用：原生跑，无额外开销。</li>
+<li>❌ <strong>仅支持 Apple Silicon（arm64-only）的应用：直接跑不了</strong>，macOS 会弹「此应用不支持此 Mac」。</li>
+</ul>
+<p>有用户测了 Telegram Dictator（arm64-only），就是这个结果。WSM 现在有一个 <code>wsm-arm64</code> 模块，走的是 <code>rebar</code> / <code>maclator</code> 这类 ARM64 解释器 + x86-64 JIT 的翻译路线，属于「尽力而为」，不是开箱即用。</p>
+<p><strong>装之前先想清楚你要跑的 Mac 应用是不是只有 arm64 版。</strong> 这是硬门槛。</p>
+<h3 id="坑三没有许可证源码下载可自由使用">坑三：没有许可证，源码下载≠可自由使用
+</h3><p>我查了仓库 meta：<strong>license 字段是 None</strong>。Release 里确实提供了 <code>WSM-0.2.4-source.zip</code>（25.9 MB），但<strong>没有 LICENSE 文件</strong>。</p>
+<p>这意味着什么？按照默认版权规则，别人不能自由地重新分发、修改、商用这份代码。它更接近「公开源码供审阅」，不是「开源项目」。</p>
+<p>对普通用户没影响，但如果你打算基于它做二次开发、打包分发，或者公司想内部用，<strong>这是个真实的法律不确定性</strong>，得先找作者确认。</p>
+<h2 id="那它还值得装吗">那它还值得装吗？
+</h2><p>值得，但要看你的预期。</p>
+<p><strong>适合装的人：</strong></p>
+<ul>
+<li>好奇「Windows 里跑 macOS 应用」到底什么体感，想亲手试；</li>
+<li>偶尔需要某个只有 macOS 版的小工具（且是 Universal / x86_64 版）；</li>
+<li>有 SSD、6GB 以上空闲内存、支持 Vulkan 的显卡，能接受 20GB 上下的磁盘占用。</li>
+</ul>
+<p><strong>别装的人：</strong></p>
+<ul>
+<li>想拿它当 Mac 的替代生产力工具——延迟和兼容性会教育你；</li>
+<li>只有机械硬盘——冷启动会慢到怀疑人生；</li>
+<li>要用 Final Cut Pro、Xcode 这类大型或 arm64-only 软件——官方 Roadmap 里 Xcode 还写着「work toward」，也就是<strong>还没有</strong>。</li>
+</ul>
+<p>顺带说一句硬件门槛，官方要求：Windows 10 21H2+ 或 Windows 11（x64）、硬件虚拟化开启 + Windows Hypervisor Platform、6GB 内存、支持 Vulkan 的 GPU、SSD。安装包本身只有 64MB，但<strong>会再从苹果服务器下载约 20GB 的 macOS 安装文件</strong>，官方建议至少留 60GB 空间（含临时文件）。</p>
+<h2 id="常见问题">常见问题
+</h2><p><strong>Q1: WSM 是虚拟机吗？</strong></p>
+<p>A: 是。官方 FAQ 直接承认「uses a virtualized macOS runtime behind the scenes」，目标只是把单个应用整合进 Windows 工作流，而不是让你在一个独立桌面里工作。</p>
+<p><strong>Q2: 所有 Mac 应用都能跑吗？</strong></p>
+<p>A: 不能。兼容性取决于应用、架构和依赖。只有 Apple Silicon 版的应用会直接失败；部分应用或系统集成「可能还不能用」（官方原话）。</p>
+<p><strong>Q3: 它能访问 Windows 文件吗？</strong></p>
+<p>A: 能。WSM 通过 <code>~/Windows</code> 把 Windows 磁盘暴露进 macOS，应用首次访问共享卷时会弹权限申请。</p>
+<p><strong>Q4: 为什么第一次启动特别慢？</strong></p>
+<p>A: 冷启动要拉起整台 macOS 虚拟机，官方给的是 47-49 秒。运行时已启动或从空闲恢复会快得多（约 2.5 秒）。SSD 是硬建议。</p>
+<p><strong>Q5: WSM 和 Parallels Desktop 的融合模式有什么区别？</strong></p>
+<p>A: 思路相似（都把 Mac 应用窗口贴到 Windows），但 Parallels 是成熟商业产品，WSM 是个人项目、明确「未稳定」。WSM 的优势是免费、白嫖、可自己折腾；劣势是稳定性差一个量级。</p>
+<p><strong>Q6: 它跟 WSL / WSA 是一回事吗？</strong></p>
+<p>A: 不是。WSL 是微软官方的 Linux 子系统，WSA 是安卓子系统，都是微软产品；WSM 是第三方个人项目，名字是致敬，底层实现（QEMU + OpenCore）也完全不同。</p>
+<p><strong>Q7: 现在装哪个版本？</strong></p>
+<p>A: 0.2.4（2026-12-04 发布）。0.2.3 的安装卡死问题在 0.2.4 有专门修复，别用旧版。但要有心理准备：它仍是「early stage」，官方建议先去 Issue 区搜一下自己的问题再装。</p>
+<h2 id="相关阅读">相关阅读
+</h2><ul>
+<li><a class="link" href="/software/winpodx-linux-run-windows-apps-container-freerdp-analysis/" >Linux 不装完整 Windows，能不能直接开 Excel？WinPodX 的答案没那么轻松</a></li>
+<li><a class="link" href="/software/zed-rust-editor-vs-vscode-2026/" >Zed vs VS Code 2026：Rust 编辑器凭什么快 2 倍、省 16 倍内存？</a></li>
+<li><a class="link" href="/software/tailscale-tailcat-ephemeral-direct-connection/" >Tailcat：不用账号、不用注册，两台机器 30 秒直连</a></li>
+<li><a class="link" href="/tutorials/%E4%BB%8E%E8%BD%AF%E8%B7%AF%E7%94%B1%E5%88%B0-hugo%E6%88%91%E7%9A%84%E5%AE%B6%E5%BA%AD%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%90%AD%E5%BB%BA%E5%85%A8%E8%AE%B0%E5%BD%95/" >从软路由到 Hugo：我的家庭服务器搭建全记录</a></li>
+</ul>
+
+</section>
+
+
+    <footer class="article-footer">
+    
+    <section class="article-tags">
+        
+            <a href="/tags/wsm/">WSM</a>
+        
+            <a href="/tags/windows/">Windows</a>
+        
+            <a href="/tags/macos/">MacOS</a>
+        
+            <a href="/tags/qemu/">QEMU</a>
+        
+            <a href="/tags/virtualization/">Virtualization</a>
+        
+            <a href="/tags/opencore/">OpenCore</a>
+        
+    </section>
+
+
+    </footer>
+
+
+    
+</article>
+
+    
+
+    
+
+<aside class="related-content--wrapper">
+    <h2 class="section-title">相关文章</h2>
+    <div class="related-content">
+        <div class="flex article-list--tile">
+            
+                
+<article class="">
+    <a href="/software/powertoys-0101-window-hopper-macos-alt-tab-same-app/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">Windows 抄 macOS 抄了 5 年，PowerToys 0.101 这次终于抄到了精髓</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/software/mangodisk-free-open-source-cleanmymac-alternative/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">CleanMyMac 199 刀能干的事，这个开源 MangoDisk 免费全给你（macOS &#43; Windows 双平台）</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/software/winget-mcp-server-ai-install-windows-software/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">WinGet 官方 MCP Server 上线：让 AI 帮你装软件，到底能信到什么程度</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/software/altrun-windows-launcher-pinyin-everything-quick-switch/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">ALTRun：不到 1MB 的启动器，凭什么把 Everything、Listary、剪贴板历史塞进一个窗口</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/tutorials/removemacai-macos27-cleanup-tutorial/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">RemoveMacAI 教程：一键关闭 macOS 27 Apple 智能，释放 12GB 磁盘空间</h2>
+        </div>
+    </a>
+</article>
+            
+        </div>
+    </div>
+</aside>
+
+     
+    
+        
+    <script src="//cdn.jsdelivr.net/npm/twikoo@1.6.44/dist/twikoo.all.min.js"></script>
+<div id="tcomment"></div>
+<style>
+    .twikoo {
+        background-color: var(--card-background);
+        border-radius: var(--card-border-radius);
+        box-shadow: var(--shadow-l1);
+        padding: var(--card-padding);
+    }
+    :root[data-scheme="dark"] {
+        --twikoo-body-text-color-main: rgba(255, 255, 255, 0.9);
+        --twikoo-body-text-color: rgba(255, 255, 255, 0.7);
+    }
+    .twikoo .el-input-group__prepend,
+    .twikoo .tk-action-icon,
+    .twikoo .tk-submit-action-icon,
+    .twikoo .tk-time,
+    .twikoo .tk-comments-no,
+    .twikoo .tk-comments-count {
+        color: var(--twikoo-body-text-color);
+    }
+    .twikoo .el-input__inner,
+    .twikoo .el-textarea__inner,
+    .twikoo .tk-preview-container,
+    .twikoo .tk-content,
+    .twikoo .tk-nick,
+    .twikoo .tk-send,
+    .twikoo .tk-comments-no,
+    .twikoo .el-input__count,
+    .twikoo .tk-submit-action-icon {
+        color: var(--twikoo-body-text-color-main)!important;
+    }
+    .twikoo .el-button{
+        color: var(--twikoo-body-text-color)!important;
+    }
+    .twikoo .el-input__count {
+        color: var(--twikoo-body-text-color) !important;
+    }
+    .OwO .OwO-body {
+        background-color: var(--body-background) !important;
+        color: var(--body-text-color) !important;
+    }
+</style><script>
+    document.addEventListener('DOMContentLoaded', function() {
+        
+        const pagePermalink = 'https:\/\/softon.top\/software\/wsm-windows-subsystem-macos-run-mac-apps\/'; 
+        const pageTitle = 'Windows 上直接开 Safari：WSM 把 macOS 应用搬上桌，我拆了下它的底牌和坑';
+
+        
+        twikoo.init({
+            envId: 'https:\/\/comment.softon.top',       
+            el: '#tcomment',lang: 'zh-CN',url: pagePermalink,          
+            title: pageTitle,
+            requiredFields: ['nick', 'mail']
+        });
+
+        
+        function initVisitorCount() {
+            
+            const visitorWrapper = document.querySelector('.twikoo-visitor-wrapper');
+            const countTag = visitorWrapper ? visitorWrapper.querySelector('#twikoo_visitors') : null;
+
+            
+            if (visitorWrapper && countTag) {
+                
+                visitorWrapper.style.display = 'flex';
+
+                
+                twikoo.getVisitorCount({ url: pagePermalink })
+                .then(count => {
+                    countTag.textContent = count || 0;
+                    
+                    twikoo.reportVisitor({ url: pagePermalink }).catch(err => {});
+                })
+                .catch(err => {
+                    console.log('Twikoo获取阅读数失败:', err);
+                    countTag.textContent = '0'; 
+                });
+            } else {
+                console.log('未匹配到阅读人数容器：');
+                console.log('文章URL:', pagePermalink);
+                console.log('页面中实际的data-article-url:', document.querySelector('.twikoo-visitor-wrapper')?.dataset.articleUrl);
+            }
+        }
+
+        
+        initVisitorCount();
+        setTimeout(initVisitorCount, 1000);
+    });
+</script>
+
+    
+
+    <footer class="site-footer">
+    <div class="container">
+        
+        <p>
+            © 2026 softon.top 
+        </p>
+
+        <p>
+            本站已稳定运行 345 天 11 小时 · 169 篇文章
+        </p>
+
+        
+        <p>
+            使用 <a href="https://gohugo.io/" target="_blank">Hugo</a> 构建  主题 <a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank">Stack</a> 由 Jimmy 设计 由 softon 魔改
+        </p>
+
+        
+        <p>
+            最近构建时间：2026-12-12 19:45:15 CST
+            <svg class="check-icon" width="16.8" height="16.8" viewBox="0 0 24 24" fill="none" stroke="#27ae60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 0.5rem; vertical-align: middle;">
+                <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+        </p>
+    </div>
+</footer>
+
+    
+
+
+
+<script type="module">
+    import gallery from '\/ts\/gallery.js';
+
+    const articleContent = document.querySelector('.article-content');
+    const shouldLoad = articleContent && (articleContent.querySelectorAll('figure').length > 0 || articleContent.querySelectorAll('img.gallery-image').length > 0);
+    
+    if (shouldLoad) {
+        gallery(articleContent);
+
+        const PhotoSwipeLightbox = (await import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe-lightbox.esm.min.js")).default;
+        const styleHref = "https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.css";
+
+        const styleTag = document.createElement('link');
+        styleTag.rel = 'stylesheet';
+        styleTag.href = styleHref;
+        document.head.appendChild(styleTag);
+
+        const lightbox = new PhotoSwipeLightbox({
+            gallerySelector: '.article-content',
+            childSelector: 'figure a.image-link',
+            pswpModule: () => import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.esm.min.js")
+        });
+        lightbox.init();
+    }
+</script>
+    
+
+            </main>
+        </div>
+        <script type="text/javascript" src="/ts/main.a9874b886ba5885c3b90eaadb84133e4536b0d9f0b3da4a2452850a81eb64f64.js" defer></script>
+<script>
+    (function () {
+        const customFont = document.createElement('link');
+        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
+
+        customFont.type = "text/css";
+        customFont.rel = "stylesheet";
+
+        document.head.appendChild(customFont);
+    }());
+</script>
+
+    </body>
+</html>

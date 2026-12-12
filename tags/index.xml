@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Tags on softon.top</title>
+		<link>https://softon.top/tags/</link>
+		<description>Recent content in Tags on softon.top</description>
+		<generator>Hugo</generator>
+		<language>zh-CN</language>
+		
+		
+		
+		
+			<lastBuildDate>Sat, 12 Dec 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="https://softon.top/tags/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>AI-Agent</title>
+				<link>https://softon.top/tags/ai-agent/</link>
+				<pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://softon.top/tags/ai-agent/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Email-Client</title>
+				<link>https://softon.top/tags/email-client/</link>
+				<pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://softon.top/tags/email-client/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Gmail</title>
+				<link>https://softon.top/tags/gmail/</link>
+				<pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://softon.top/tags/gmail/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>MacOS</title>
+				<link>https://softon.top/tags/macos/</link>
+				<pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://softon.top/tags/macos/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>MCP</title>
+				<link>https://softon.top/tags/mcp/</link>
+				<pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://softon.top/tags/mcp/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Minimail</title>
+				<link>https://softon.top/tags/minimail/</link>
+				<pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://softon.top/tags/minimail/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Privacy</title>
+				<link>https://softon.top/tags/privacy/</link>
+				<pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://softon.top/tags/privacy/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Self-Hosted</title>
+				<link>https://softon.top/tags/self-hosted/</link>
+				<pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://softon.top/tags/self-hosted/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Gpui</title>
+				<link>https://softon.top/tags/gpui/</link>
+				<pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://softon.top/tags/gpui/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Open-Source</title>
+				<link>https://softon.top/tags/open-source/</link>
+				<pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://softon.top/tags/open-source/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Rust</title>
+				<link>https://softon.top/tags/rust/</link>
+				<pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://softon.top/tags/rust/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Task-Manager</title>
+				<link>https://softon.top/tags/task-manager/</link>
+				<pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://softon.top/tags/task-manager/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Windows</title>
+				<link>https://softon.top/tags/windows/</link>
+				<pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://softon.top/tags/windows/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>AirDrop</title>
+				<link>https://softon.top/tags/airdrop/</link>
+				<pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://softon.top/tags/airdrop/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>AWDL</title>
+				<link>https://softon.top/tags/awdl/</link>
+				<pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://softon.top/tags/awdl/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>File-Transfer</title>
+				<link>https://softon.top/tags/file-transfer/</link>
+				<pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://softon.top/tags/file-transfer/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Nekodrop</title>
+				<link>https://softon.top/tags/nekodrop/</link>
+				<pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://softon.top/tags/nekodrop/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Claude-Code</title>
+				<link>https://softon.top/tags/claude-code/</link>
+				<pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://softon.top/tags/claude-code/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Game-Dev</title>
+				<link>https://softon.top/tags/game-dev/</link>
+				<pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://softon.top/tags/game-dev/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Multi-Agent</title>
+				<link>https://softon.top/tags/multi-agent/</link>
+				<pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://softon.top/tags/multi-agent/</guid>
+				<description></description>
+			</item>
+	</channel>
+</rss>

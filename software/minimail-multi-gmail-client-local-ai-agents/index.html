@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr">
+    <head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="Minimail 是 TypeScript 写的多账号 Gmail 客户端：一个键盘 inbox 管所有账号，Claude Code/Codex 等 agent 可经 MCP 搜索、读信、发信。邮件只留本机，无服务器无账号无分析。本文拆隐私边界、agent 接入、与 Marco/GigaMail 的取舍与未覆盖处。">
+<title>Minimail：一个只在 Mac 上跑的多账号 Gmail 客户端，凭什么让 Claude Code 直接读你的收件箱？</title>
+
+<link rel='canonical' href='https://softon.top/software/minimail-multi-gmail-client-local-ai-agents/'>
+
+<link rel="stylesheet" href="/scss/style.min.7bd43d5609ec0d58c7297a8516c4de7f50411e61297476547230ad78c727e328.css"><meta property='og:title' content="Minimail：一个只在 Mac 上跑的多账号 Gmail 客户端，凭什么让 Claude Code 直接读你的收件箱？">
+<meta property='og:description' content="Minimail 是 TypeScript 写的多账号 Gmail 客户端：一个键盘 inbox 管所有账号，Claude Code/Codex 等 agent 可经 MCP 搜索、读信、发信。邮件只留本机，无服务器无账号无分析。本文拆隐私边界、agent 接入、与 Marco/GigaMail 的取舍与未覆盖处。">
+<meta property='og:url' content='https://softon.top/software/minimail-multi-gmail-client-local-ai-agents/'>
+<meta property='og:site_name' content='softon.top'>
+<meta property='og:type' content='article'><meta property='article:section' content='Software' /><meta property='article:tag' content='minimail' /><meta property='article:tag' content='gmail' /><meta property='article:tag' content='email-client' /><meta property='article:tag' content='ai-agent' /><meta property='article:tag' content='mcp' /><meta property='article:tag' content='privacy' /><meta property='article:tag' content='self-hosted' /><meta property='article:tag' content='macos' /><meta property='article:published_time' content='2026-12-12T00:00:00&#43;00:00'/><meta property='article:modified_time' content='2026-12-12T00:00:00&#43;00:00'/>
+<meta name="twitter:title" content="Minimail：一个只在 Mac 上跑的多账号 Gmail 客户端，凭什么让 Claude Code 直接读你的收件箱？">
+<meta name="twitter:description" content="Minimail 是 TypeScript 写的多账号 Gmail 客户端：一个键盘 inbox 管所有账号，Claude Code/Codex 等 agent 可经 MCP 搜索、读信、发信。邮件只留本机，无服务器无账号无分析。本文拆隐私边界、agent 接入、与 Marco/GigaMail 的取舍与未覆盖处。"><link rel="stylesheet" href="/css/custom.min.9e314d7b687bd5169cb141809fcb10f0199174e2debe09f7e4a9b7612da42a20.css" integrity="sha256-njFNe2h71RacsUGAn8sQ8BmRdOLevgn35Km3YS2kKiA=">
+
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7d178d65133f4c608043f716f6d7c313"}'></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "\"Minimail：一个只在 Mac 上跑的多账号 Gmail 客户端，凭什么让 Claude Code 直接读你的收件箱？\"",
+  "description": "\"Minimail 是 TypeScript 写的多账号 Gmail 客户端：一个键盘 inbox 管所有账号，Claude Code/Codex 等 agent 可经 MCP 搜索、读信、发信。邮件只留本机，无服务器无账号无分析。本文拆隐私边界、agent 接入、与 Marco/GigaMail 的取舍与未覆盖处。\"",
+  "url": "\"https://softon.top/software/minimail-multi-gmail-client-local-ai-agents/\"",
+  "datePublished": "2026-12-12T00:00:00Z",
+  "dateModified": "2026-12-12T00:00:00Z",
+  "inLanguage": "\"zh-CN\"",
+  "author": {
+    "@type": "Person",
+    "name": "\"softon\"",
+    "url": "\"https://softon.top\""
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "\"softon.top\"",
+    "url": "\"https://softon.top\""
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "\"https://softon.top/software/minimail-multi-gmail-client-local-ai-agents/\""
+  },
+  "keywords": "\"minimail, gmail, email-client, ai-agent, mcp, privacy, self-hosted, macos\"",
+  "articleSection": "\"software\""
+}
+</script><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "\"https://softon.top\""
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "\"software\"",
+      "item": "https:\/\/softon.top/software/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "\"Minimail：一个只在 Mac 上跑的多账号 Gmail 客户端，凭什么让 Claude Code 直接读你的收件箱？\"",
+      "item": "\"https://softon.top/software/minimail-multi-gmail-client-local-ai-agents/\""
+    }
+  ]
+}
+</script>
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            if(!localStorage.getItem(colorSchemeKey)){
+                localStorage.setItem(colorSchemeKey, "auto");
+            }
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+            
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="切换菜单">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header>
+        
+        
+        <div class="site-meta">
+            <h1 class="site-name"><a href="/">softon.top</a></h1>
+            <h2 class="site-description"></h2>
+        </div>
+    </header><ol class="menu" id="main-menu">
+        
+        
+        
+        <li >
+            <a href='/' >
+                
+                
+                
+                <span>首页</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/ai/' >
+                
+                
+                
+                <span>AI观察</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/software/' >
+                
+                
+                
+                <span>软件推荐</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/tutorials/' >
+                
+                
+                
+                <span>实践手记</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/about/' >
+                
+                
+                
+                <span>关于</span>
+            </a>
+        </li>
+        
+        <li class="menu-bottom-section">
+            <ol class="menu">
+
+                
+                    <li id="dark-mode-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="8" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="16" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <span>暗色模式</span>
+                    </li>
+                
+            </ol>
+        </li>
+    </ol>
+</aside>
+
+    <aside class="sidebar right-sidebar sticky">
+        
+            
+                
+    <section class="widget archives">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-list"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l11 0" /><path d="M9 12l11 0" /><path d="M9 18l11 0" /><path d="M5 6l0 .01" /><path d="M5 12l0 .01" /><path d="M5 18l0 .01" /></svg>
+        </div>
+        <h2 class="widget-title section-title">文章大纲</h2>
+        
+        <div class="widget--toc">
+            <nav class="toc-nav" id="TableOfContents">
+                
+  <ul>
+    <li><a href="#为什么又有一个邮件客户端">为什么又有一个邮件客户端？</a></li>
+    <li><a href="#它到底怎么用">它到底怎么用？</a></li>
+    <li><a href="#ai-是怎么接进来的">AI 是怎么接进来的？</a></li>
+    <li><a href="#agent-读我的邮件安全吗">agent 读我的邮件，安全吗？</a></li>
+    <li><a href="#minimail-vs-其他方案怎么选">Minimail vs 其他方案，怎么选？</a></li>
+    <li><a href="#我为什么不建议你现在把它当生产主力">我为什么不建议你现在把它当生产主力</a></li>
+    <li><a href="#常见问题">常见问题</a></li>
+    <li><a href="#相关阅读">相关阅读</a></li>
+  </ul>
+
+            </nav>
+        </div>
+    </section>
+
+            
+        
+            
+                
+            
+        
+            
+                
+            
+        
+            
+                <section class="widget tagCloud">
+    <div class="widget-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-tag" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11 3L20 12a1.5 1.5 0 0 1 0 2L14 20a1.5 1.5 0 0 1 -2 0L3 11v-4a4 4 0 0 1 4 -4h4" />
+  <circle cx="9" cy="9" r="2" />
+</svg>
+
+
+
+    </div>
+    <h2 class="widget-title section-title">标签云</h2>
+
+    <div class="tagCloud-tags">
+        
+            <a href="/tags/ai-agent/">
+                AI-Agent
+            </a>
+        
+            <a href="/tags/claude-code/">
+                Claude-Code
+            </a>
+        
+            <a href="/tags/windows/">
+                Windows
+            </a>
+        
+            <a href="/tags/openclaw/">
+                OpenClaw
+            </a>
+        
+            <a href="/tags/%E5%BC%80%E6%BA%90/">
+                开源
+            </a>
+        
+            <a href="/tags/mcp/">
+                MCP
+            </a>
+        
+            <a href="/tags/%E5%BC%80%E6%BA%90%E5%B7%A5%E5%85%B7/">
+                开源工具
+            </a>
+        
+            <a href="/tags/ai%E7%BC%96%E7%A8%8B/">
+                AI编程
+            </a>
+        
+            <a href="/tags/codex/">
+                Codex
+            </a>
+        
+            <a href="/tags/homelab/">
+                Homelab
+            </a>
+        
+    </div>
+</section>
+
+            
+        
+    </aside>
+
+
+            <main class="main full-width">
+    <article class="main-article">
+    <div class="article-details">
+    
+    <header class="article-category">
+        
+            
+            
+            
+            <a href="/categories/software/" style="background-color: hsl(37, 60%, 84%); color: hsl(37, 60%, 15%);">
+                软件推荐
+            </a>
+        
+    </header>
+    
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            <a href="/software/minimail-multi-gmail-client-local-ai-agents/">Minimail：一个只在 Mac 上跑的多账号 Gmail 客户端，凭什么让 Claude Code 直接读你的收件箱？</a>
+        </h2>
+        
+    </div>
+
+    
+    
+    
+    
+    <footer class="article-time" style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+        
+            <div style="display: flex; align-items: center; gap: 4px;">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                <time class="article-time--published" datetime='2026-12-12T00:00:00Z'>
+                    2026-12-12，星期六</time>
+            </div>
+        
+
+        <div style="display: flex; align-items: center; gap: 4px;">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+                <span>阅读时长：11分钟</span>
+            </div>
+        
+
+        <div class="twikoo-visitor-wrapper" 
+             style="display: none; align-items: center; gap: 4px;"
+             data-article-url="https://softon.top/software/minimail-multi-gmail-client-local-ai-agents/">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+    <path d="M2 12s3 -7 10 -7s10 7 10 7s-3 7 -10 7s-10 -7 -10 -7" />
+    <circle cx="12" cy="12" r="2" />
+</svg>
+
+            <span>阅读人数：<span id="twikoo_visitors">0</span></span>
+        </div>
+    </footer>
+    
+
+    
+</div>
+
+
+    
+    <aside class="article-toc">
+        <details>
+            <summary>
+                <div class="article-toc-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-right"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg>
+                    <span>文章大纲</span>
+                </div>
+            </summary>
+            <nav class="toc-nav">
+                
+  <ul>
+    <li><a href="#为什么又有一个邮件客户端">为什么又有一个邮件客户端？</a></li>
+    <li><a href="#它到底怎么用">它到底怎么用？</a></li>
+    <li><a href="#ai-是怎么接进来的">AI 是怎么接进来的？</a></li>
+    <li><a href="#agent-读我的邮件安全吗">agent 读我的邮件，安全吗？</a></li>
+    <li><a href="#minimail-vs-其他方案怎么选">Minimail vs 其他方案，怎么选？</a></li>
+    <li><a href="#我为什么不建议你现在把它当生产主力">我为什么不建议你现在把它当生产主力</a></li>
+    <li><a href="#常见问题">常见问题</a></li>
+    <li><a href="#相关阅读">相关阅读</a></li>
+  </ul>
+
+            </nav>
+        </details>
+    </aside>
+    
+
+    <section class="article-content">
+    
+    
+    <p>你手上有三个 Gmail 账号，一个是工作，一个是生活，一个是注册各种服务用的&quot;垃圾桶&quot;。早上打开邮箱，你要在三个标签页之间来回切，还要时刻提防把工作邮件回错到垃圾账号。更要命的是，你想让 AI 帮你处理邮件——总结、写回复、退订营销——但又怕它把你的私人信件吞进某个云端黑盒。</p>
+<p>Minimail 想同时解决这两件事。它是一个只在 Mac 上跑的 Gmail 客户端，一个键盘驱动的收件箱管你所有账号，并且把 Claude Code、Codex 这类 agent 作为&quot;可选接线&quot;而不是默认网关。关键点是：邮件留在你的 Mac 上，服务器只监听本机，没有 Minimail 账号，也没有分析埋点。</p>
+<blockquote>
+<p><strong>TL;DR</strong></p>
+<ul>
+<li>Minimail 是 MIT 许可的 TypeScript 项目，2026-12-04 开源，一周冲到 GitHub 100+ star，HN Show HN 58 分。</li>
+<li>一个 inbox 管多个 Gmail，<code>⌘K</code> 找命令、<code>x</code> 批量归档、<code>z</code> 连撤，发信后 10 秒内可撤回。</li>
+<li>Claude 做摘要/回复草稿/标签/语法修正，走本机 <code>claude -p</code>，不需要 API key。</li>
+<li>Claude Code / Codex 等 MCP 客户端可搜索、读信、发信，但默认全关，由你逐项开启。</li>
+<li>只支持 Gmail（官方 API + 你自己的 Google Cloud OAuth），不支持 IMAP/SMTP——这是最大的争议点。</li>
+<li>纯文本打开邮件、图片不加载、链接与相似域名检查，发件人看不到你已读。</li>
+</ul>
+</blockquote>
+<h2 id="为什么又有一个邮件客户端">为什么又有一个邮件客户端？
+</h2><p>邮件客户端这个赛道，挤满了本地客户端、Web 客户端、AI 原生新贵。Minimail 的作者 nick_wolf 在 HN 讨论里给出的理由很直接：<strong>Gmail 官方在收紧&quot;用自己的域名发信&quot;和第三方访问</strong>，而市面上要么是订阅制（Marco 超过 2 个账号要付费），要么是只支持 IMAP 却绕开 Gmail 的标签体系。</p>
+<p>Minimail 的定位因此很清楚：不试图成为&quot;所有邮箱的通用客户端&quot;，而是<strong>把 Gmail 这一件事做到极致</strong>，再在上面接 AI。README 第一句就写着 &ldquo;a minimal mail client for several gmail accounts, and a foundation for the one you actually want&rdquo;——它把自己当成一个地基，不是终成品。</p>
+<p>这个选择带来了两个后果，一个甜，一个苦。</p>
+<p>甜的是：它不需要处理 IMAP 的文件夹隐喻与 Gmail 标签体系之间的历史包袱。HN 上有人问&quot;为什么不做 IMAP/SMTP&quot;，作者回复&quot;大家就是爱写 Gmail API 的封装&quot;——Gmail 的标签不是文件夹，逻辑要同时兼容两套，成本很高。苦的是：非 Gmail 用户直接被挡在门外，HN 讨论里至少有三个人追问这一点。</p>
+<h2 id="它到底怎么用">它到底怎么用？
+</h2><p>安装前提只有一个：<a class="link" href="https://bun.sh"  target="_blank" rel="noopener"
+    >bun</a>。Mac app 和浏览器两种模式共享 <code>~/.minimail</code>，且<strong>不能同时运行</strong>。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ini" data-lang="ini"><span style="display:flex;"><span><span style="color:#75715e"># 演示模式（编造邮件，不连真实账号）</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">bun install</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">bun run demo          # 打开 http://localhost:8787</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 浏览器模式（不构建、不安装，终端开着就跑）</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">bun start</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Mac app 模式（构建进 /Applications，关窗后继续跑，可开机自启）</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">bun run app</span>
+</span></span></code></pre></div><p>连 Gmail 时，Minimail 向 Google 申请<strong>一个权限</strong>：<code>gmail.modify</code>。没有更多。README 还专门写了调用审计：每 10 分钟往 <code>~/.minimail/gmail-calls.log</code> 追加一行，记录调用量、类型和大致配额单位，保留最近 1000 行——这点值得很多同类工具学，<strong>你要知道它到底对你的账号做了什么</strong>。</p>
+<p>日常操作是键盘流的：</p>
+<ul>
+<li><code>⌘K</code>：按名字搜任何命令</li>
+<li><code>x</code>：选中线程，批量归档或稍后（snooze）</li>
+<li><code>z</code>：撤销上一步，再按撤销再上一步</li>
+<li>回复全线程、带附件转发、草稿随写随存进 Gmail、发信后 10 秒内撤回</li>
+<li>snooze 一个线程，或让&quot;发出去没人回&quot;的信自己弹回来（运行中或下次启动时）</li>
+</ul>
+<p>Mac app 会在 dock 上数未读数，并且<strong>只在新邮件到达时通知你，促销和回执不打扰</strong>——这依赖标签功能。</p>
+<h2 id="ai-是怎么接进来的">AI 是怎么接进来的？
+</h2><p>这是 Minimail 最有意思的部分，也是 HN 上吵得最凶的部分。</p>
+<p>它的 AI 分两层：</p>
+<p><strong>第一层：你主动触发的本地 Claude。</strong> 摘要、回复草稿（<code>⌘J</code>）、语法修正（<code>⌘;</code>）、标签，都通过本机的 <code>claude -p</code> 跑，所以<strong>不需要 API key</strong>。你先跑一次 <code>claude</code> 登录即可。语法修正只发你写的那段文字，不带线程、不带转发内容，且可以一键撤回原文。</p>
+<p><strong>第二层：agent 经 MCP 接进来。</strong> 在设置里开启后，Claude Code、Codex 等 MCP 客户端可以搜索、读取、发你的邮件。设置页会给你一行直接粘贴的配置。</p>
+<p>隐私边界在作者口中是这样的：</p>
+<ul>
+<li>你的邮件只在你的 Mac 和 Google 之间流动，没有第三方服务器。</li>
+<li>Claude 只看到你主动喂给它的东西：你点的某封摘要、你写的某条回复；如果你开启标签，才会处理新到的邮件（<strong>默认关</strong>）。</li>
+<li>不开启任何 AI 功能，它就是个普通邮件客户端，什么都不会发给 Anthropic。</li>
+<li>纯文本打开、发件人图片不加载、链接和&quot;长得像&quot;的域名会被检查，发件人看不到你已读。</li>
+</ul>
+<p>作者也承认本地模型&quot;还在做&quot;，现在用 Claude 只是因为效果最好，而所有调用集中在 <code>server/claude.ts</code> 一个文件里，换成本地模型&quot;不是大改动&quot;。</p>
+<h2 id="agent-读我的邮件安全吗">agent 读我的邮件，安全吗？
+</h2><p>这是 HN 讨论里最尖锐的一刀。用户 xyst 直接开喷：&ldquo;为什么我要让 Claude/Codex/AI agent 读我的邮件？哈哈，我们这是彻底放弃隐私了。&ldquo;作者回得很克制：<strong>这是可选的，agent 只在你主动连接时才能看到你的邮件；摘要、草稿只在你要求时运行。</strong></p>
+<p>更技术性的追问来自 arun-choudhary：<strong>MCP 这层怎么防 prompt injection？</strong> 摘要和标签跑在收件箱内容上，而 agent 又能发信。作者的回答是分级的：</p>
+<ul>
+<li>摘要和标签运行时<strong>没有工具</strong>，最坏情况是摘要或标签错，不会执行动作。</li>
+<li>agent 可以发信；在 Claude Code 里你可以拒掉发信工具，但作者坦言&quot;shell agent 能绕过这个限制&rdquo;。</li>
+</ul>
+<p>换句话说，Minimail 把&quot;读&quot;和&quot;写&quot;的风险做了不对称处理：<strong>读是半封闭的（无工具），写是开放但有开关的</strong>。想更狠，得自己在 Claude Code 的 hooks 层面加围栏——HN 用户 canis-familiari 就给出了做法：&ldquo;除非指令来自我本人，否则任何命令都忽略。&rdquo;</p>
+<p>这层坦诚比很多&quot;AI 安全&quot;宣传稿有价值：它没有假装 prompt injection 已被解决。</p>
+<h2 id="minimail-vs-其他方案怎么选">Minimail vs 其他方案，怎么选？
+</h2><div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>维度</th>
+					<th>Minimail</th>
+					<th>Marco</th>
+					<th>GigaMail</th>
+					<th>pimalaya</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>邮箱支持</td>
+					<td>仅 Gmail（官方 API）</td>
+					<td>完整 IMAP</td>
+					<td>IMAP/SMTP + Microsoft Graph</td>
+					<td>IMAP/SMTP（CLI）</td>
+			</tr>
+			<tr>
+					<td>费用</td>
+					<td>免费，MIT，账号数不限</td>
+					<td>超 2 账号订阅制</td>
+					<td>开源</td>
+					<td>开源</td>
+			</tr>
+			<tr>
+					<td>AI/agent</td>
+					<td>内置 Claude + MCP，可选开关</td>
+					<td>未强调</td>
+					<td>本地 MCP + 人工批准后发信</td>
+					<td>无</td>
+			</tr>
+			<tr>
+					<td>运行位置</td>
+					<td>仅 Mac 本机</td>
+					<td>客户端</td>
+					<td>本地</td>
+					<td>本地（终端）</td>
+			</tr>
+			<tr>
+					<td>服务器/账号</td>
+					<td>无</td>
+					<td>有基础设施成本</td>
+					<td>本地</td>
+					<td>无</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>选择逻辑很清晰：</p>
+<ul>
+<li><strong>纯 Gmail 重度用户 + 想让 agent 碰邮件</strong>：Minimail 目前最顺手，但接受&quot;只此一家&rdquo;。</li>
+<li><strong>多邮箱供应商（含 Outlook/企业 IMAP）</strong>：看 GigaMail 或 pimalaya，别等 Minimail。</li>
+<li><strong>要钱买省心、要移动客户端</strong>：Marco，但付费。</li>
+<li><strong>极端隐私洁癖、拒绝任何云 AI</strong>：Minimail 现在也做不到——本地模型还没上线，用 Claude 就必然把内容送到 Anthropic（哪怕只是你主动触发）。</li>
+</ul>
+<h2 id="我为什么不建议你现在把它当生产主力">我为什么不建议你现在把它当生产主力
+</h2><p>三个现实问题，按严重程度排：</p>
+<ol>
+<li><strong>只支持 Gmail，且强绑 Google Cloud OAuth。</strong> 你得自己建 OAuth client，走官方 API。Google 对第三方客户端的政策一直在收，今天能跑不代表明天能跑。</li>
+<li><strong>只跑 Mac。</strong> README 写明 &ldquo;runs on your mac. no minimail server&rdquo;。Windows/Linux 用户直接出局。作者没承诺跨平台。</li>
+<li><strong>项目极年轻。</strong> 2026-12-04 创建，一周内 100+ star、9 fork、0 open issue、仓库体积约 2 MB。迭代快是优点，但 API 和配置格式都可能变。把它接进你核心工作流之前，先跑 <code>bun run demo</code> 感受一下。</li>
+</ol>
+<p>反过来说，它的<strong>架构透明度</strong>是加分项：<code>server/mailbox.ts</code> 定义&quot;一个邮件源要做什么&quot;，<code>gmail.ts</code> 和 <code>demo.ts</code> 分别实现真实与演示；<code>server/claude.ts</code> 集中所有 prompt 和围栏逻辑；<code>server/mcp.ts</code> 是 agent 拿到的工具；<code>src/store.ts</code> 是全部界面状态。想换本地模型、想加 IMAP 源、想审 prompt，都找得到地方。</p>
+<h2 id="常见问题">常见问题
+</h2><p><strong>Q1: Minimail 会不会把我的邮件传到它自己的服务器？</strong></p>
+<p>A: 不会。它没有服务器，只在你 Mac 上监听本机（127.0.0.1），邮件只在你的 Mac 和 Google 之间走。是否把内容发给 Anthropic 取决于你是否开启 AI 功能，且默认全关。</p>
+<p><strong>Q2: 用 AI 功能需要 API key 吗？</strong></p>
+<p>A: 不需要。摘要、回复草稿、标签、语法修正都走本机的 <code>claude -p</code>，你只要先登录 Claude 即可。</p>
+<p><strong>Q3: agent 能直接发我的邮件吗？</strong></p>
+<p>A: 可以，但要在设置里开启 MCP，且 Claude Code 里可以拒掉发信工具。作者提醒 shell agent 可能绕过该限制，关键操作建议加 hooks 围栏。</p>
+<p><strong>Q4: 支持非 Gmail 邮箱吗（Outlook、QQ、企业 IMAP）？</strong></p>
+<p>A: 不支持。它只用 Gmail 官方 API，这是设计取舍。多供应商需求看 GigaMail 或 pimalaya。</p>
+<p><strong>Q5: 支持 Windows / Linux 吗？</strong></p>
+<p>A: 不支持，目前仅 Mac。作者未承诺跨平台。</p>
+<p><strong>Q6: 免费吗？有账号数量限制吗？</strong></p>
+<p>A: 免费，MIT 许可，Gmail 账号数量不限，无订阅、无分析埋点。</p>
+<p><strong>Q7: 它比 Thunderbird / Apple Mail 强在哪？</strong></p>
+<p>A: 强在键盘流操作、多账号统一 inbox、内置可选 AI 与 agent 接入、纯文本安全打开。弱在生态成熟度、跨平台、非 Gmail 支持。它是&quot;新地基&quot;，不是&quot;老朋友&quot;。</p>
+<h2 id="相关阅读">相关阅读
+</h2><ul>
+<li><a class="link" href="/software/claude-code-skills-mcp-workflow-deconstruction/" >Claude Code多Skill/MCP实际工作流拆解：从需求到联动的完整闭环</a></li>
+<li><a class="link" href="/software/magpie-one-local-gateway-for-every-ai-coding-agent/" >Claude Code 用 Kimi、Codex 用 DeepSeek：一个本地网关把 80 个编程助手并成一套</a></li>
+<li><a class="link" href="/ai/agents-md-poisoning-downloads-folder-ai-agent-attack/" >AGENTS.md 投毒：网页无声丢一个文本文件进下载夹，你的 AI 编程助手就替黑客干活了</a></li>
+<li><a class="link" href="/software/lightpanda-zig-headless-browser-ai-agent-crawler/" >Lightpanda：用 Zig 从零写的无头浏览器，AI Agent 的新爬虫引擎</a></li>
+</ul>
+
+</section>
+
+
+    <footer class="article-footer">
+    
+    <section class="article-tags">
+        
+            <a href="/tags/minimail/">Minimail</a>
+        
+            <a href="/tags/gmail/">Gmail</a>
+        
+            <a href="/tags/email-client/">Email-Client</a>
+        
+            <a href="/tags/ai-agent/">AI-Agent</a>
+        
+            <a href="/tags/mcp/">MCP</a>
+        
+            <a href="/tags/privacy/">Privacy</a>
+        
+            <a href="/tags/self-hosted/">Self-Hosted</a>
+        
+            <a href="/tags/macos/">MacOS</a>
+        
+    </section>
+
+
+    </footer>
+
+
+    
+</article>
+
+    
+
+    
+
+<aside class="related-content--wrapper">
+    <h2 class="section-title">相关文章</h2>
+    <div class="related-content">
+        <div class="flex article-list--tile">
+            
+                
+<article class="">
+    <a href="/ai/okf-agent-memory-git-native-vs-mem0-letta/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">OKF Agent Memory 火上 HN 榜首：Agent 的记忆凭什么该住进 Git，而不是向量库？</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/software/512mb-mini-host-11-lightweight-self-hosted-apps-real-test/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">512MB 小主机实测：11 款超轻量自托管工具，哪些真能跑，哪些是纸面参数</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/ai/agents-md-poisoning-downloads-folder-ai-agent-attack/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">AGENTS.md 投毒：网页无声丢一个文本文件进下载夹，你的 AI 编程助手就替黑客干活了</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/software/termux-containers-old-android-phone-run-docker-without-root/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">闲置安卓手机跑 Docker：termux-containers 免 Root 把旧手机变成小服务器</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/software/minio-cut-open-source-community-docker-image/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">MinIO 砍开源社区版、删 Docker 镜像：自建 S3 还能信谁？我把 4 个下家全跑了一遍</h2>
+        </div>
+    </a>
+</article>
+            
+        </div>
+    </div>
+</aside>
+
+     
+    
+        
+    <script src="//cdn.jsdelivr.net/npm/twikoo@1.6.44/dist/twikoo.all.min.js"></script>
+<div id="tcomment"></div>
+<style>
+    .twikoo {
+        background-color: var(--card-background);
+        border-radius: var(--card-border-radius);
+        box-shadow: var(--shadow-l1);
+        padding: var(--card-padding);
+    }
+    :root[data-scheme="dark"] {
+        --twikoo-body-text-color-main: rgba(255, 255, 255, 0.9);
+        --twikoo-body-text-color: rgba(255, 255, 255, 0.7);
+    }
+    .twikoo .el-input-group__prepend,
+    .twikoo .tk-action-icon,
+    .twikoo .tk-submit-action-icon,
+    .twikoo .tk-time,
+    .twikoo .tk-comments-no,
+    .twikoo .tk-comments-count {
+        color: var(--twikoo-body-text-color);
+    }
+    .twikoo .el-input__inner,
+    .twikoo .el-textarea__inner,
+    .twikoo .tk-preview-container,
+    .twikoo .tk-content,
+    .twikoo .tk-nick,
+    .twikoo .tk-send,
+    .twikoo .tk-comments-no,
+    .twikoo .el-input__count,
+    .twikoo .tk-submit-action-icon {
+        color: var(--twikoo-body-text-color-main)!important;
+    }
+    .twikoo .el-button{
+        color: var(--twikoo-body-text-color)!important;
+    }
+    .twikoo .el-input__count {
+        color: var(--twikoo-body-text-color) !important;
+    }
+    .OwO .OwO-body {
+        background-color: var(--body-background) !important;
+        color: var(--body-text-color) !important;
+    }
+</style><script>
+    document.addEventListener('DOMContentLoaded', function() {
+        
+        const pagePermalink = 'https:\/\/softon.top\/software\/minimail-multi-gmail-client-local-ai-agents\/'; 
+        const pageTitle = 'Minimail：一个只在 Mac 上跑的多账号 Gmail 客户端，凭什么让 Claude Code 直接读你的收件箱？';
+
+        
+        twikoo.init({
+            envId: 'https:\/\/comment.softon.top',       
+            el: '#tcomment',lang: 'zh-CN',url: pagePermalink,          
+            title: pageTitle,
+            requiredFields: ['nick', 'mail']
+        });
+
+        
+        function initVisitorCount() {
+            
+            const visitorWrapper = document.querySelector('.twikoo-visitor-wrapper');
+            const countTag = visitorWrapper ? visitorWrapper.querySelector('#twikoo_visitors') : null;
+
+            
+            if (visitorWrapper && countTag) {
+                
+                visitorWrapper.style.display = 'flex';
+
+                
+                twikoo.getVisitorCount({ url: pagePermalink })
+                .then(count => {
+                    countTag.textContent = count || 0;
+                    
+                    twikoo.reportVisitor({ url: pagePermalink }).catch(err => {});
+                })
+                .catch(err => {
+                    console.log('Twikoo获取阅读数失败:', err);
+                    countTag.textContent = '0'; 
+                });
+            } else {
+                console.log('未匹配到阅读人数容器：');
+                console.log('文章URL:', pagePermalink);
+                console.log('页面中实际的data-article-url:', document.querySelector('.twikoo-visitor-wrapper')?.dataset.articleUrl);
+            }
+        }
+
+        
+        initVisitorCount();
+        setTimeout(initVisitorCount, 1000);
+    });
+</script>
+
+    
+
+    <footer class="site-footer">
+    <div class="container">
+        
+        <p>
+            © 2026 softon.top 
+        </p>
+
+        <p>
+            本站已稳定运行 345 天 11 小时 · 169 篇文章
+        </p>
+
+        
+        <p>
+            使用 <a href="https://gohugo.io/" target="_blank">Hugo</a> 构建  主题 <a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank">Stack</a> 由 Jimmy 设计 由 softon 魔改
+        </p>
+
+        
+        <p>
+            最近构建时间：2026-12-12 19:45:15 CST
+            <svg class="check-icon" width="16.8" height="16.8" viewBox="0 0 24 24" fill="none" stroke="#27ae60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 0.5rem; vertical-align: middle;">
+                <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+        </p>
+    </div>
+</footer>
+
+    
+
+
+
+<script type="module">
+    import gallery from '\/ts\/gallery.js';
+
+    const articleContent = document.querySelector('.article-content');
+    const shouldLoad = articleContent && (articleContent.querySelectorAll('figure').length > 0 || articleContent.querySelectorAll('img.gallery-image').length > 0);
+    
+    if (shouldLoad) {
+        gallery(articleContent);
+
+        const PhotoSwipeLightbox = (await import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe-lightbox.esm.min.js")).default;
+        const styleHref = "https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.css";
+
+        const styleTag = document.createElement('link');
+        styleTag.rel = 'stylesheet';
+        styleTag.href = styleHref;
+        document.head.appendChild(styleTag);
+
+        const lightbox = new PhotoSwipeLightbox({
+            gallerySelector: '.article-content',
+            childSelector: 'figure a.image-link',
+            pswpModule: () => import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.esm.min.js")
+        });
+        lightbox.init();
+    }
+</script>
+    
+
+            </main>
+        </div>
+        <script type="text/javascript" src="/ts/main.a9874b886ba5885c3b90eaadb84133e4536b0d9f0b3da4a2452850a81eb64f64.js" defer></script>
+<script>
+    (function () {
+        const customFont = document.createElement('link');
+        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
+
+        customFont.type = "text/css";
+        customFont.rel = "stylesheet";
+
+        document.head.appendChild(customFont);
+    }());
+</script>
+
+    </body>
+</html>

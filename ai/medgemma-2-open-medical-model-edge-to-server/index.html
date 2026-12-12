@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr">
+    <head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="谷歌 12 月 3 日发布 MedGemma 2，基于 Gemma 4，首次加入原生医疗 tool calling 与 grounding，分 4B 边缘版和 26B MoE 服务器版。拆两档硬件账本、四个官方 benchmark 增量、本地离线部署链路，以及 HAI-DEF 许可里'不可直接用于诊断'的硬边界。">
+<title>MedGemma 2 发布：谷歌把医疗模型做到手机能跑，但有一行小字你不能不看</title>
+
+<link rel='canonical' href='https://softon.top/ai/medgemma-2-open-medical-model-edge-to-server/'>
+
+<link rel="stylesheet" href="/scss/style.min.7bd43d5609ec0d58c7297a8516c4de7f50411e61297476547230ad78c727e328.css"><meta property='og:title' content="MedGemma 2 发布：谷歌把医疗模型做到手机能跑，但有一行小字你不能不看">
+<meta property='og:description' content="谷歌 12 月 3 日发布 MedGemma 2，基于 Gemma 4，首次加入原生医疗 tool calling 与 grounding，分 4B 边缘版和 26B MoE 服务器版。拆两档硬件账本、四个官方 benchmark 增量、本地离线部署链路，以及 HAI-DEF 许可里'不可直接用于诊断'的硬边界。">
+<meta property='og:url' content='https://softon.top/ai/medgemma-2-open-medical-model-edge-to-server/'>
+<meta property='og:site_name' content='softon.top'>
+<meta property='og:type' content='article'><meta property='article:section' content='Ai' /><meta property='article:tag' content='MedGemma' /><meta property='article:tag' content='Google' /><meta property='article:tag' content='Gemma' /><meta property='article:tag' content='medical-ai' /><meta property='article:tag' content='open-model' /><meta property='article:tag' content='edge' /><meta property='article:tag' content='tool-calling' /><meta property='article:published_time' content='2026-12-04T00:00:00&#43;00:00'/><meta property='article:modified_time' content='2026-12-04T00:00:00&#43;00:00'/>
+<meta name="twitter:title" content="MedGemma 2 发布：谷歌把医疗模型做到手机能跑，但有一行小字你不能不看">
+<meta name="twitter:description" content="谷歌 12 月 3 日发布 MedGemma 2，基于 Gemma 4，首次加入原生医疗 tool calling 与 grounding，分 4B 边缘版和 26B MoE 服务器版。拆两档硬件账本、四个官方 benchmark 增量、本地离线部署链路，以及 HAI-DEF 许可里'不可直接用于诊断'的硬边界。"><link rel="stylesheet" href="/css/custom.min.9e314d7b687bd5169cb141809fcb10f0199174e2debe09f7e4a9b7612da42a20.css" integrity="sha256-njFNe2h71RacsUGAn8sQ8BmRdOLevgn35Km3YS2kKiA=">
+
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7d178d65133f4c608043f716f6d7c313"}'></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "\"MedGemma 2 发布：谷歌把医疗模型做到手机能跑，但有一行小字你不能不看\"",
+  "description": "\"谷歌 12 月 3 日发布 MedGemma 2，基于 Gemma 4，首次加入原生医疗 tool calling 与 grounding，分 4B 边缘版和 26B MoE 服务器版。拆两档硬件账本、四个官方 benchmark 增量、本地离线部署链路，以及 HAI-DEF 许可里'不可直接用于诊断'的硬边界。\"",
+  "url": "\"https://softon.top/ai/medgemma-2-open-medical-model-edge-to-server/\"",
+  "datePublished": "2026-12-04T00:00:00Z",
+  "dateModified": "2026-12-04T00:00:00Z",
+  "inLanguage": "\"zh-CN\"",
+  "author": {
+    "@type": "Person",
+    "name": "\"softon\"",
+    "url": "\"https://softon.top\""
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "\"softon.top\"",
+    "url": "\"https://softon.top\""
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "\"https://softon.top/ai/medgemma-2-open-medical-model-edge-to-server/\""
+  },
+  "keywords": "\"MedGemma, Google, Gemma, medical-ai, open-model, edge, tool-calling\"",
+  "articleSection": "\"ai\""
+}
+</script><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "\"https://softon.top\""
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "\"ai\"",
+      "item": "https:\/\/softon.top/ai/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "\"MedGemma 2 发布：谷歌把医疗模型做到手机能跑，但有一行小字你不能不看\"",
+      "item": "\"https://softon.top/ai/medgemma-2-open-medical-model-edge-to-server/\""
+    }
+  ]
+}
+</script>
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            if(!localStorage.getItem(colorSchemeKey)){
+                localStorage.setItem(colorSchemeKey, "auto");
+            }
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+            
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="切换菜单">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header>
+        
+        
+        <div class="site-meta">
+            <h1 class="site-name"><a href="/">softon.top</a></h1>
+            <h2 class="site-description"></h2>
+        </div>
+    </header><ol class="menu" id="main-menu">
+        
+        
+        
+        <li >
+            <a href='/' >
+                
+                
+                
+                <span>首页</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/ai/' >
+                
+                
+                
+                <span>AI观察</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/software/' >
+                
+                
+                
+                <span>软件推荐</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/tutorials/' >
+                
+                
+                
+                <span>实践手记</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/about/' >
+                
+                
+                
+                <span>关于</span>
+            </a>
+        </li>
+        
+        <li class="menu-bottom-section">
+            <ol class="menu">
+
+                
+                    <li id="dark-mode-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="8" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="16" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <span>暗色模式</span>
+                    </li>
+                
+            </ol>
+        </li>
+    </ol>
+</aside>
+
+    <aside class="sidebar right-sidebar sticky">
+        
+            
+                
+    <section class="widget archives">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-list"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l11 0" /><path d="M9 12l11 0" /><path d="M9 18l11 0" /><path d="M5 6l0 .01" /><path d="M5 12l0 .01" /><path d="M5 18l0 .01" /></svg>
+        </div>
+        <h2 class="widget-title section-title">文章大纲</h2>
+        
+        <div class="widget--toc">
+            <nav class="toc-nav" id="TableOfContents">
+                
+  <ul>
+    <li><a href="#为什么这次不是又一个医疗大模型">为什么这次不是&quot;又一个医疗大模型&quot;</a></li>
+    <li><a href="#两个尺寸两套完全不同的硬件账本">两个尺寸，两套完全不同的硬件账本</a></li>
+    <li><a href="#官方给了哪些数字哪些别当真">官方给了哪些数字，哪些别当真</a></li>
+    <li><a href="#数据许可与那行小字">数据、许可与&quot;那行小字&quot;</a></li>
+    <li><a href="#部署链路哪些是真能用上的">部署链路：哪些是真能用上的</a></li>
+    <li><a href="#常见问题">常见问题</a></li>
+    <li><a href="#相关阅读">相关阅读</a></li>
+  </ul>
+
+            </nav>
+        </div>
+    </section>
+
+            
+        
+            
+                
+            
+        
+            
+                
+            
+        
+            
+                <section class="widget tagCloud">
+    <div class="widget-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-tag" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11 3L20 12a1.5 1.5 0 0 1 0 2L14 20a1.5 1.5 0 0 1 -2 0L3 11v-4a4 4 0 0 1 4 -4h4" />
+  <circle cx="9" cy="9" r="2" />
+</svg>
+
+
+
+    </div>
+    <h2 class="widget-title section-title">标签云</h2>
+
+    <div class="tagCloud-tags">
+        
+            <a href="/tags/ai-agent/">
+                AI-Agent
+            </a>
+        
+            <a href="/tags/claude-code/">
+                Claude-Code
+            </a>
+        
+            <a href="/tags/windows/">
+                Windows
+            </a>
+        
+            <a href="/tags/openclaw/">
+                OpenClaw
+            </a>
+        
+            <a href="/tags/%E5%BC%80%E6%BA%90/">
+                开源
+            </a>
+        
+            <a href="/tags/mcp/">
+                MCP
+            </a>
+        
+            <a href="/tags/%E5%BC%80%E6%BA%90%E5%B7%A5%E5%85%B7/">
+                开源工具
+            </a>
+        
+            <a href="/tags/ai%E7%BC%96%E7%A8%8B/">
+                AI编程
+            </a>
+        
+            <a href="/tags/codex/">
+                Codex
+            </a>
+        
+            <a href="/tags/homelab/">
+                Homelab
+            </a>
+        
+    </div>
+</section>
+
+            
+        
+    </aside>
+
+
+            <main class="main full-width">
+    <article class="main-article">
+    <div class="article-details">
+    
+    <header class="article-category">
+        
+            
+            
+            
+            <a href="/categories/ai/" style="background-color: hsl(185, 60%, 84%); color: hsl(185, 60%, 15%);">
+                AI观察
+            </a>
+        
+    </header>
+    
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            <a href="/ai/medgemma-2-open-medical-model-edge-to-server/">MedGemma 2 发布：谷歌把医疗模型做到手机能跑，但有一行小字你不能不看</a>
+        </h2>
+        
+    </div>
+
+    
+    
+    
+    
+    <footer class="article-time" style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+        
+            <div style="display: flex; align-items: center; gap: 4px;">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                <time class="article-time--published" datetime='2026-12-04T00:00:00Z'>
+                    2026-12-04，星期五</time>
+            </div>
+        
+
+        <div style="display: flex; align-items: center; gap: 4px;">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+                <span>阅读时长：8分钟</span>
+            </div>
+        
+
+        <div class="twikoo-visitor-wrapper" 
+             style="display: none; align-items: center; gap: 4px;"
+             data-article-url="https://softon.top/ai/medgemma-2-open-medical-model-edge-to-server/">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+    <path d="M2 12s3 -7 10 -7s10 7 10 7s-3 7 -10 7s-10 -7 -10 -7" />
+    <circle cx="12" cy="12" r="2" />
+</svg>
+
+            <span>阅读人数：<span id="twikoo_visitors">0</span></span>
+        </div>
+    </footer>
+    
+
+    
+</div>
+
+
+    
+    <aside class="article-toc">
+        <details>
+            <summary>
+                <div class="article-toc-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-right"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg>
+                    <span>文章大纲</span>
+                </div>
+            </summary>
+            <nav class="toc-nav">
+                
+  <ul>
+    <li><a href="#为什么这次不是又一个医疗大模型">为什么这次不是&quot;又一个医疗大模型&quot;</a></li>
+    <li><a href="#两个尺寸两套完全不同的硬件账本">两个尺寸，两套完全不同的硬件账本</a></li>
+    <li><a href="#官方给了哪些数字哪些别当真">官方给了哪些数字，哪些别当真</a></li>
+    <li><a href="#数据许可与那行小字">数据、许可与&quot;那行小字&quot;</a></li>
+    <li><a href="#部署链路哪些是真能用上的">部署链路：哪些是真能用上的</a></li>
+    <li><a href="#常见问题">常见问题</a></li>
+    <li><a href="#相关阅读">相关阅读</a></li>
+  </ul>
+
+            </nav>
+        </details>
+    </aside>
+    
+
+    <section class="article-content">
+    
+    
+    <p>谷歌 12 月 3 日把 MedGemma 2 放出来了。这不是一个&quot;又发了个大模型&quot;的新闻——它第一次把医疗模型拆成&quot;手机能跑&quot;和&quot;医院机房能跑&quot;两条线，并且把 tool calling 当成一等公民塞进去。</p>
+<blockquote>
+<p><strong>TL;DR</strong></p>
+<ul>
+<li>MedGemma 2 两个版本：<strong>E4B</strong>（4B 多模态，128K 上下文）和 <strong>26B MoE</strong>（每 token 只激活 4B，256K 上下文），都基于 Gemma 4，官方未改基座架构。</li>
+<li>16-bit 下：E4B 约 18 GB 显存（RTX 4090 / L4 级别），26B MoE 约 58 GB（单张 A100/H100/RTX PRO 6000）；4-bit 混合精度版压到 4–5 GB，手机可离线跑。</li>
+<li>相比 Gemma 4 同尺寸，官方给出的是&quot;相对提升&quot;：AgentEHR 上 E4B 的 F1 超 2.5 倍，MedCalc-Bench-Verified 上 E4B 相对准确率 +56%。</li>
+<li>训练数据是&quot;公开 + 授权去标识化&quot;混合，权重走 <strong>Health AI Developer Foundations License</strong>，仓库代码才是 Apache 2.0。</li>
+<li>官方明示：输出<strong>不可直接用于临床诊断、治疗建议</strong>，必须独立验证与临床核对——这是选型时最该先读的一行。</li>
+</ul>
+</blockquote>
+<h2 id="为什么这次不是又一个医疗大模型">为什么这次不是&quot;又一个医疗大模型&quot;
+</h2><p>MedGemma 1（2025）和 1.5 解决的是&quot;看图说话&quot;：胸片、皮肤镜、眼底、病理切片，加上医疗文本问答。它能跑，但本质是被动的 VQA。</p>
+<p>MedGemma 2 官方博客的原话是：从&quot;被动多模态问答&quot;转向&quot;带推理能力的真实临床工作流&quot;。落地到技术上就两件事：</p>
+<ol>
+<li><strong>原生 tool calling</strong>：模型自己判断&quot;这个病例我信息不够&quot;，然后生成 SQL / FHIR 查询去翻 EHR，或者写一段 Python 去算临床评分，再把结果读回来继续推理。</li>
+<li><strong>Grounding / 引用</strong>：训练时就要求答案锚定在给定参考文献（院内指南、生物医学文献）上，并给出可核对的段落引用。</li>
+</ol>
+<p>这两件事合起来，意味着它不再是&quot;给医生一个答案&quot;，而是&quot;给医院一个能调系统的 agent 内核&quot;。</p>
+<h2 id="两个尺寸两套完全不同的硬件账本">两个尺寸，两套完全不同的硬件账本
+</h2><div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>维度</th>
+					<th>MedGemma 2 E4B</th>
+					<th>MedGemma 2 26B MoE</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>架构</td>
+					<td>Gemma 4 E4B dense</td>
+					<td>Gemma 4 26B MoE（A4B），每 token 激活约 4B</td>
+			</tr>
+			<tr>
+					<td>上下文</td>
+					<td>128K tokens</td>
+					<td>256K tokens</td>
+			</tr>
+			<tr>
+					<td>16-bit 推理显存</td>
+					<td>~18 GB</td>
+					<td>~58 GB</td>
+			</tr>
+			<tr>
+					<td>典型硬件</td>
+					<td>RTX 4090 / L4 24 GB；24 GB+ MacBook Pro</td>
+					<td>A100 80GB / H100 / RTX PRO 6000</td>
+			</tr>
+			<tr>
+					<td>4/8-bit 混合精度</td>
+					<td>~4–5 GB（.litertlm），手机/桌面 CPU、GPU、Pixel TPU</td>
+					<td>—</td>
+			</tr>
+			<tr>
+					<td>官方定位</td>
+					<td>移动、离线诊所工作站、本地原型</td>
+					<td>医院服务器、私有云/VPC、多用户高吞吐</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>这张表的关键信息不是&quot;参数多大&quot;，而是<strong>激活量</strong>：26B MoE 每 token 只开 4B，所以它比同尺寸 dense 更快、更省，但显存要按 58 GB 备——MoE 省的是算力，不是内存。</p>
+<p>个人视角：如果你只有一张 24 GB 卡，E4B 16-bit 是正解；26B MoE 那档不是&quot;降点精度就能塞进 4090&quot;的东西，别试。</p>
+<h2 id="官方给了哪些数字哪些别当真">官方给了哪些数字，哪些别当真
+</h2><p>相对 Gemma 4 同尺寸，官方 benchmark 增量（相对提升，不是绝对分）：</p>
+<ul>
+<li><strong>MedAgentBench</strong>（虚拟 FHIR EHR 多步检索/计算/排序）：26B MoE +6%，E4B +9%</li>
+<li><strong>AgentEHR</strong>（SQL 版 EHR）：26B MoE F1 相对 +31%，E4B F1 超 2.5 倍</li>
+<li><strong>MedCalc-Bench-Verified</strong>（临床计算公式，写 Python 在沙箱跑）：26B MoE +10%，E4B +56%</li>
+<li><strong>内部 grounded 临床问答</strong>：26B MoE grounding 准确率 +5%，E4B +11%</li>
+</ul>
+<p>怎么读这组数：</p>
+<ul>
+<li>都是<strong>相对 Gemma 4 的提升</strong>，不是&quot;比人类医生强&quot;。绝对分在 model card 里另列，本文不搬。</li>
+<li>E4B 在&quot;写代码算分&quot;上相对 +56% 最扎眼，说明 4B 这档在<strong>结构化工具型任务</strong>上进步比 MoE 还猛——这类任务本来就更吃训练对齐，不吃参数量。</li>
+<li>所有数字都是官方自测，用的是官方 harness。第三方复现之前，按&quot;基线能力参考&quot;看，不要当采购依据。</li>
+</ul>
+<h2 id="数据许可与那行小字">数据、许可与&quot;那行小字&quot;
+</h2><p>模型权重许可：<strong>Health AI Developer Foundations License</strong>（HAI-DEF Terms of Use）。仓库里的代码/notebook 才是 Apache 2.0。这俩别混——你改模型、商用，约束在 HAI-DEF 条款里。</p>
+<p>训练数据：官方说法是&quot;公开 + 授权的去标识化数据集&quot;混合，训练与评估都用了严格匿名化/去标识化流程。</p>
+<p>最该先读的一段（官方 model card 原文意思）：</p>
+<ul>
+<li>模型是<strong>起点</strong>，不是成品；必须针对具体场景做验证、适配或有意义的修改。</li>
+<li>输出<strong>不可直接用于</strong>临床诊断、患者管理决策、治疗建议，也不覆盖精神/行为健康场景。</li>
+<li>benchmark 只说明基线能力，<strong>不意味着</strong>在任意医疗场景下安全。</li>
+<li>所有输出视为初步结果，需独立验证、临床相关性与进一步研究。</li>
+</ul>
+<p>翻译成人话：可以拿它做院内检索、报告草稿、评分计算、科研辅助；不能拿它直接告诉患者&quot;你这是什么病&quot;。这个边界不是免责套话，是选型时决定&quot;能不能进生产&quot;的那一条。</p>
+<h2 id="部署链路哪些是真能用上的">部署链路：哪些是真能用上的
+</h2><p>官方列的运行时支持比较全：</p>
+<ul>
+<li><strong>HF Transformers / vLLM</strong>：标准路径</li>
+<li><strong>Ollama / Unsloth / llama.cpp / MLX</strong>：本地与微调生态</li>
+<li><strong>LiteRT-LM</strong>：4/8-bit 混合精度 <code>.litertlm</code> 检查点，HF 上有预转换版，覆盖 Android/iOS/桌面（CPU、GPU、Pixel TPU）</li>
+<li><strong>Google Cloud Model Garden</strong>：VPC 内评估、微调、验证，再上生产 endpoint 或批任务</li>
+</ul>
+<p>选型建议按&quot;数据能不能出院&quot;来：数据能走 VPC 就上 Model Garden；数据必须留院就 26B MoE 自建；医生个人本地玩、离线、隐私敏感就 E4B + Ollama/llama.cpp 或手机 <code>.litertlm</code>。</p>
+<h2 id="常见问题">常见问题
+</h2><p><strong>Q1: MedGemma 2 和 MedGemma 1.5 是什么关系？</strong></p>
+<p>A: 迭代关系，不是并存。2 基于 Gemma 4，1.5 基于 Gemma 3；2 的核心新增是 tool calling 与 grounding，1.5 更偏纯多模态问答。老的 27B text-only 仍可用，但新场景优先 2。</p>
+<p><strong>Q2: 4B 版真能离线跑吗？</strong></p>
+<p>A: 能。16-bit 约 18 GB，需要 24 GB 级独显或 24 GB+ MacBook Pro；4/8-bit 混合精度约 4–5 GB，可在 Android/iOS 和桌面 CPU/GPU/Pixel TPU 上跑。注意 4-bit 会掉精度，官方把高精度敏感层保留在高位。</p>
+<p><strong>Q3: 26B MoE 是不是&quot;只有 4B，所以和 4B 差不多&quot;？</strong></p>
+<p>A: 不是。26B 是总参数，每 token 激活约 4B，但专家容量带来的是临床推理与多步工具调用上的能力差。官方把 26B 定位在&quot;多步临床推理 + 工具使用 + 高吞吐&quot;，E4B 定位在&quot;高吞吐多用户/批量、无量化损失的全精度微调参考&quot;。</p>
+<p><strong>Q4: 能直接拿它做诊断辅助并给患者看结果吗？</strong></p>
+<p>A: 不能。官方明确禁止直接用于诊断、治疗建议与患者管理决策。合规路径是：模型出草稿 → 医生审核 → 独立验证 → 临床相关性确认。</p>
+<p><strong>Q5: 权重是不是真&quot;开源&quot;？</strong></p>
+<p>A: 是开放权重，但许可证不是 Apache。权重走 HAI-DEF Terms of Use，商用与再分发要读该条款；仓库代码才是 Apache 2.0。</p>
+<p><strong>Q6: 我只有一张 RTX 4090，能玩哪个？</strong></p>
+<p>A: E4B 16-bit 正好。想更省就等/用 4-bit 混合精度 <code>.litertlm</code>，但做正式评估时用 16-bit 版当基准，别拿 4-bit 的数去汇报。</p>
+<p><strong>Q7: 和通用 Gemma 4 比，值不值得换？</strong></p>
+<p>A: 只要场景沾医疗（EHR 查询、影像报告、临床评分、指南引用），MedGemma 2 在 tool-use 类 benchmark 上的相对增量是可观的；纯通用任务没必要换，Gemma 4 更合适。</p>
+<h2 id="相关阅读">相关阅读
+</h2><ul>
+<li><a class="link" href="/software/lm-studio-bionic-local-open-model-agent/" >LM Studio 跑本地开放模型做 agent 的真实体验</a></li>
+<li><a class="link" href="/ai/local-llm-hardware-tier-2k-40k-real-cost/" >本地大模型硬件分档：2000 到 40000 元预算怎么花</a></li>
+<li><a class="link" href="/software/ollama-coding-cost-47-yuan/" >Ollama 跑编码模型的真实成本账本</a></li>
+<li><a class="link" href="/software/ollama-cost-saving-real-test-2026/" >Ollama 省钱实测：本地模型成本压到多低</a></li>
+</ul>
+
+</section>
+
+
+    <footer class="article-footer">
+    
+    <section class="article-tags">
+        
+            <a href="/tags/medgemma/">MedGemma</a>
+        
+            <a href="/tags/google/">Google</a>
+        
+            <a href="/tags/gemma/">Gemma</a>
+        
+            <a href="/tags/medical-ai/">Medical-Ai</a>
+        
+            <a href="/tags/open-model/">Open-Model</a>
+        
+            <a href="/tags/edge/">Edge</a>
+        
+            <a href="/tags/tool-calling/">Tool-Calling</a>
+        
+    </section>
+
+
+    </footer>
+
+
+    
+</article>
+
+    
+
+    
+
+<aside class="related-content--wrapper">
+    <h2 class="section-title">相关文章</h2>
+    <div class="related-content">
+        <div class="flex article-list--tile">
+            
+                
+<article class="">
+    <a href="/ai/google-harness2-recursive-agent-self-improvement-framework/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">Google Harness² 开源：不改模型权重，Agent 也能自我进化</h2>
+        </div>
+    </a>
+</article>
+            
+        </div>
+    </div>
+</aside>
+
+     
+    
+        
+    <script src="//cdn.jsdelivr.net/npm/twikoo@1.6.44/dist/twikoo.all.min.js"></script>
+<div id="tcomment"></div>
+<style>
+    .twikoo {
+        background-color: var(--card-background);
+        border-radius: var(--card-border-radius);
+        box-shadow: var(--shadow-l1);
+        padding: var(--card-padding);
+    }
+    :root[data-scheme="dark"] {
+        --twikoo-body-text-color-main: rgba(255, 255, 255, 0.9);
+        --twikoo-body-text-color: rgba(255, 255, 255, 0.7);
+    }
+    .twikoo .el-input-group__prepend,
+    .twikoo .tk-action-icon,
+    .twikoo .tk-submit-action-icon,
+    .twikoo .tk-time,
+    .twikoo .tk-comments-no,
+    .twikoo .tk-comments-count {
+        color: var(--twikoo-body-text-color);
+    }
+    .twikoo .el-input__inner,
+    .twikoo .el-textarea__inner,
+    .twikoo .tk-preview-container,
+    .twikoo .tk-content,
+    .twikoo .tk-nick,
+    .twikoo .tk-send,
+    .twikoo .tk-comments-no,
+    .twikoo .el-input__count,
+    .twikoo .tk-submit-action-icon {
+        color: var(--twikoo-body-text-color-main)!important;
+    }
+    .twikoo .el-button{
+        color: var(--twikoo-body-text-color)!important;
+    }
+    .twikoo .el-input__count {
+        color: var(--twikoo-body-text-color) !important;
+    }
+    .OwO .OwO-body {
+        background-color: var(--body-background) !important;
+        color: var(--body-text-color) !important;
+    }
+</style><script>
+    document.addEventListener('DOMContentLoaded', function() {
+        
+        const pagePermalink = 'https:\/\/softon.top\/ai\/medgemma-2-open-medical-model-edge-to-server\/'; 
+        const pageTitle = 'MedGemma 2 发布：谷歌把医疗模型做到手机能跑，但有一行小字你不能不看';
+
+        
+        twikoo.init({
+            envId: 'https:\/\/comment.softon.top',       
+            el: '#tcomment',lang: 'zh-CN',url: pagePermalink,          
+            title: pageTitle,
+            requiredFields: ['nick', 'mail']
+        });
+
+        
+        function initVisitorCount() {
+            
+            const visitorWrapper = document.querySelector('.twikoo-visitor-wrapper');
+            const countTag = visitorWrapper ? visitorWrapper.querySelector('#twikoo_visitors') : null;
+
+            
+            if (visitorWrapper && countTag) {
+                
+                visitorWrapper.style.display = 'flex';
+
+                
+                twikoo.getVisitorCount({ url: pagePermalink })
+                .then(count => {
+                    countTag.textContent = count || 0;
+                    
+                    twikoo.reportVisitor({ url: pagePermalink }).catch(err => {});
+                })
+                .catch(err => {
+                    console.log('Twikoo获取阅读数失败:', err);
+                    countTag.textContent = '0'; 
+                });
+            } else {
+                console.log('未匹配到阅读人数容器：');
+                console.log('文章URL:', pagePermalink);
+                console.log('页面中实际的data-article-url:', document.querySelector('.twikoo-visitor-wrapper')?.dataset.articleUrl);
+            }
+        }
+
+        
+        initVisitorCount();
+        setTimeout(initVisitorCount, 1000);
+    });
+</script>
+
+    
+
+    <footer class="site-footer">
+    <div class="container">
+        
+        <p>
+            © 2026 softon.top 
+        </p>
+
+        <p>
+            本站已稳定运行 345 天 11 小时 · 169 篇文章
+        </p>
+
+        
+        <p>
+            使用 <a href="https://gohugo.io/" target="_blank">Hugo</a> 构建  主题 <a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank">Stack</a> 由 Jimmy 设计 由 softon 魔改
+        </p>
+
+        
+        <p>
+            最近构建时间：2026-12-12 19:45:15 CST
+            <svg class="check-icon" width="16.8" height="16.8" viewBox="0 0 24 24" fill="none" stroke="#27ae60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 0.5rem; vertical-align: middle;">
+                <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+        </p>
+    </div>
+</footer>
+
+    
+
+
+
+<script type="module">
+    import gallery from '\/ts\/gallery.js';
+
+    const articleContent = document.querySelector('.article-content');
+    const shouldLoad = articleContent && (articleContent.querySelectorAll('figure').length > 0 || articleContent.querySelectorAll('img.gallery-image').length > 0);
+    
+    if (shouldLoad) {
+        gallery(articleContent);
+
+        const PhotoSwipeLightbox = (await import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe-lightbox.esm.min.js")).default;
+        const styleHref = "https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.css";
+
+        const styleTag = document.createElement('link');
+        styleTag.rel = 'stylesheet';
+        styleTag.href = styleHref;
+        document.head.appendChild(styleTag);
+
+        const lightbox = new PhotoSwipeLightbox({
+            gallerySelector: '.article-content',
+            childSelector: 'figure a.image-link',
+            pswpModule: () => import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.esm.min.js")
+        });
+        lightbox.init();
+    }
+</script>
+    
+
+            </main>
+        </div>
+        <script type="text/javascript" src="/ts/main.a9874b886ba5885c3b90eaadb84133e4536b0d9f0b3da4a2452850a81eb64f64.js" defer></script>
+<script>
+    (function () {
+        const customFont = document.createElement('link');
+        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
+
+        customFont.type = "text/css";
+        customFont.rel = "stylesheet";
+
+        document.head.appendChild(customFont);
+    }());
+</script>
+
+    </body>
+</html>

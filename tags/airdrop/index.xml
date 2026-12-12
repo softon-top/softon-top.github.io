@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>AirDrop on softon.top</title>
+		<link>https://softon.top/tags/airdrop/</link>
+		<description>Recent content in AirDrop on softon.top</description>
+		<generator>Hugo</generator>
+		<language>zh-CN</language>
+		
+		
+		
+		
+			<lastBuildDate>Wed, 09 Dec 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="https://softon.top/tags/airdrop/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Windows 也能收发 AirDrop 了：一块自带网卡，打通苹果、安卓、小米、华为、LocalSend 六种互传</title>
+				<link>https://softon.top/software/nekodrop-windows-airdrop-native/</link>
+				<pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://softon.top/software/nekodrop-windows-airdrop-native/</guid>
+				<description>&lt;p&gt;憋了十几年的一个憋屈问题：iPhone 拍完照片，怎么最快扔到 Windows 电脑上？&lt;/p&gt;&#xA;&lt;p&gt;微信传文件助手压画质、邮箱发附件慢吞吞、数据线插上去 iTunes 式同步想砸键盘——而 Mac 用户早就用 AirDrop 隔空一甩，文件就过去了。Windows 用户只能干瞪眼。&lt;/p&gt;&#xA;&lt;p&gt;2026 年 11 月，一个叫 nekodrop 的开源项目说：这事我来。&lt;strong&gt;不装 USB 网卡、不关安全启动、不开 Linux 虚拟机、不用 Mac&lt;/strong&gt;，直接用你笔记本自带的无线网卡，在 Windows 上原生收发 AirDrop。&lt;/p&gt;&#xA;&lt;p&gt;我拆开它的 README、兼容性列表和实测数据，想给你讲清楚：它到底怎么做到的、速度有多快、以及——&lt;strong&gt;你的网卡大概率用不了&lt;/strong&gt;。&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;TL;DR&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;nekodrop 用自带无线网卡在 Windows 原生收发 AirDrop，Wi-Fi 照常上网，不需要额外硬件。&lt;/li&gt;&#xA;&lt;li&gt;Intel AX201 实测双向 53 MB/s，846 MB 文件约 16 秒传完，0 丢包。&lt;/li&gt;&#xA;&lt;li&gt;不止 AirDrop：还打通安卓互传联盟、小米互传、Quick Share、华为分享、LocalSend，以及把 Windows 当中继桥。&lt;/li&gt;&#xA;&lt;li&gt;纯用户态接管网卡，不用关 Secure Boot，出问题一键交还原厂 Wi-Fi。&lt;/li&gt;&#xA;&lt;li&gt;硬性门槛：只支持 Intel / 联发科 / 瑞昱部分 PCIe·CNVi 型号，高通、博通、USB 网卡全不支持。&lt;/li&gt;&#xA;&lt;li&gt;三周 2986 星，GPL-2.0，最新更新 v2.9.0（2026-12-08）。&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;h2 id=&#34;airdrop-为什么能在-windows-上原生跑&#34;&gt;AirDrop 为什么能在 Windows 上&amp;quot;原生&amp;quot;跑？&#xA;&lt;/h2&gt;&lt;p&gt;先破除一个误解：AirDrop 不是苹果的&amp;quot;黑科技&amp;quot;，它跑在一个公开的无线协议 &lt;strong&gt;AWDL&lt;/strong&gt;（Apple Wireless Direct Link）上。AWDL 本质是在 Wi-Fi 网卡上&lt;strong&gt;虚拟出第二个接口&lt;/strong&gt;，让两台设备在保持正常 Wi-Fi 连接的同时，用另一条临时通道直连互传。&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

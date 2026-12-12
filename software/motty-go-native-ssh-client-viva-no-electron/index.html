@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr">
+    <head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="Motty 是用 Go 写的原生 SSH 工作台，不碰 Electron，自研 Viva 框架直连 Metal/Direct3D/Vulkan。作者自测启动 80-103ms、空闲 CPU 低于 0.01%、安装包约 20MB。拆解终端、SFTP、端口转发、VNC/RDP、AI 助手塞进一个窗口的取舍与单人维护的短板。">
+<title>装了 5 个 SSH 客户端后，我留下了一个 20MB 的 Go 原生怪咖：Motty 上手记</title>
+
+<link rel='canonical' href='https://softon.top/software/motty-go-native-ssh-client-viva-no-electron/'>
+
+<link rel="stylesheet" href="/scss/style.min.7bd43d5609ec0d58c7297a8516c4de7f50411e61297476547230ad78c727e328.css"><meta property='og:title' content="装了 5 个 SSH 客户端后，我留下了一个 20MB 的 Go 原生怪咖：Motty 上手记">
+<meta property='og:description' content="Motty 是用 Go 写的原生 SSH 工作台，不碰 Electron，自研 Viva 框架直连 Metal/Direct3D/Vulkan。作者自测启动 80-103ms、空闲 CPU 低于 0.01%、安装包约 20MB。拆解终端、SFTP、端口转发、VNC/RDP、AI 助手塞进一个窗口的取舍与单人维护的短板。">
+<meta property='og:url' content='https://softon.top/software/motty-go-native-ssh-client-viva-no-electron/'>
+<meta property='og:site_name' content='softon.top'>
+<meta property='og:type' content='article'><meta property='article:section' content='Software' /><meta property='article:tag' content='ssh' /><meta property='article:tag' content='ssh-client' /><meta property='article:tag' content='golang' /><meta property='article:tag' content='native' /><meta property='article:tag' content='motty' /><meta property='article:tag' content='terminal' /><meta property='article:tag' content='remote-desktop' /><meta property='article:published_time' content='2026-12-03T00:00:00&#43;00:00'/><meta property='article:modified_time' content='2026-12-03T00:00:00&#43;00:00'/>
+<meta name="twitter:title" content="装了 5 个 SSH 客户端后，我留下了一个 20MB 的 Go 原生怪咖：Motty 上手记">
+<meta name="twitter:description" content="Motty 是用 Go 写的原生 SSH 工作台，不碰 Electron，自研 Viva 框架直连 Metal/Direct3D/Vulkan。作者自测启动 80-103ms、空闲 CPU 低于 0.01%、安装包约 20MB。拆解终端、SFTP、端口转发、VNC/RDP、AI 助手塞进一个窗口的取舍与单人维护的短板。"><link rel="stylesheet" href="/css/custom.min.9e314d7b687bd5169cb141809fcb10f0199174e2debe09f7e4a9b7612da42a20.css" integrity="sha256-njFNe2h71RacsUGAn8sQ8BmRdOLevgn35Km3YS2kKiA=">
+
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7d178d65133f4c608043f716f6d7c313"}'></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "\"装了 5 个 SSH 客户端后，我留下了一个 20MB 的 Go 原生怪咖：Motty 上手记\"",
+  "description": "\"Motty 是用 Go 写的原生 SSH 工作台，不碰 Electron，自研 Viva 框架直连 Metal/Direct3D/Vulkan。作者自测启动 80-103ms、空闲 CPU 低于 0.01%、安装包约 20MB。拆解终端、SFTP、端口转发、VNC/RDP、AI 助手塞进一个窗口的取舍与单人维护的短板。\"",
+  "url": "\"https://softon.top/software/motty-go-native-ssh-client-viva-no-electron/\"",
+  "datePublished": "2026-12-03T00:00:00Z",
+  "dateModified": "2026-12-03T00:00:00Z",
+  "inLanguage": "\"zh-CN\"",
+  "author": {
+    "@type": "Person",
+    "name": "\"softon\"",
+    "url": "\"https://softon.top\""
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "\"softon.top\"",
+    "url": "\"https://softon.top\""
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "\"https://softon.top/software/motty-go-native-ssh-client-viva-no-electron/\""
+  },
+  "keywords": "\"ssh, ssh-client, golang, native, motty, terminal, remote-desktop\"",
+  "articleSection": "\"software\""
+}
+</script><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "\"https://softon.top\""
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "\"software\"",
+      "item": "https:\/\/softon.top/software/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "\"装了 5 个 SSH 客户端后，我留下了一个 20MB 的 Go 原生怪咖：Motty 上手记\"",
+      "item": "\"https://softon.top/software/motty-go-native-ssh-client-viva-no-electron/\""
+    }
+  ]
+}
+</script>
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            if(!localStorage.getItem(colorSchemeKey)){
+                localStorage.setItem(colorSchemeKey, "auto");
+            }
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+            
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="切换菜单">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header>
+        
+        
+        <div class="site-meta">
+            <h1 class="site-name"><a href="/">softon.top</a></h1>
+            <h2 class="site-description"></h2>
+        </div>
+    </header><ol class="menu" id="main-menu">
+        
+        
+        
+        <li >
+            <a href='/' >
+                
+                
+                
+                <span>首页</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/ai/' >
+                
+                
+                
+                <span>AI观察</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/software/' >
+                
+                
+                
+                <span>软件推荐</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/tutorials/' >
+                
+                
+                
+                <span>实践手记</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/about/' >
+                
+                
+                
+                <span>关于</span>
+            </a>
+        </li>
+        
+        <li class="menu-bottom-section">
+            <ol class="menu">
+
+                
+                    <li id="dark-mode-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="8" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="16" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <span>暗色模式</span>
+                    </li>
+                
+            </ol>
+        </li>
+    </ol>
+</aside>
+
+    <aside class="sidebar right-sidebar sticky">
+        
+            
+                
+    <section class="widget archives">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-list"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l11 0" /><path d="M9 12l11 0" /><path d="M9 18l11 0" /><path d="M5 6l0 .01" /><path d="M5 12l0 .01" /><path d="M5 18l0 .01" /></svg>
+        </div>
+        <h2 class="widget-title section-title">文章大纲</h2>
+        
+        <div class="widget--toc">
+            <nav class="toc-nav" id="TableOfContents">
+                
+  <ul>
+    <li><a href="#为什么一个-go-客户端值得你试">为什么一个 Go 客户端值得你试？</a></li>
+    <li><a href="#一个窗口塞下整场会话是噱头还是真需求">一个窗口塞下整场会话，是噱头还是真需求？</a></li>
+    <li><a href="#ai-助手塞进-ssh-客户端安全吗">AI 助手塞进 SSH 客户端，安全吗？</a></li>
+    <li><a href="#硬账本体积版本迭代速度">硬账本：体积、版本、迭代速度</a></li>
+    <li><a href="#和现有客户端比差在哪">和现有客户端比，差在哪？</a></li>
+    <li><a href="#上手第一天我实际用它做了什么">上手第一天，我实际用它做了什么</a></li>
+    <li><a href="#它的边界哪些人别上车">它的边界：哪些人别上车</a></li>
+    <li><a href="#我踩到的坑和它诚实的地方">我踩到的坑，和它诚实的地方</a></li>
+    <li><a href="#常见问题">常见问题</a></li>
+    <li><a href="#版本号一天四跳说明什么">版本号一天四跳，说明什么</a></li>
+    <li><a href="#一句话选型建议">一句话选型建议</a></li>
+    <li><a href="#相关阅读">相关阅读</a></li>
+  </ul>
+
+            </nav>
+        </div>
+    </section>
+
+            
+        
+            
+                
+            
+        
+            
+                
+            
+        
+            
+                <section class="widget tagCloud">
+    <div class="widget-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-tag" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11 3L20 12a1.5 1.5 0 0 1 0 2L14 20a1.5 1.5 0 0 1 -2 0L3 11v-4a4 4 0 0 1 4 -4h4" />
+  <circle cx="9" cy="9" r="2" />
+</svg>
+
+
+
+    </div>
+    <h2 class="widget-title section-title">标签云</h2>
+
+    <div class="tagCloud-tags">
+        
+            <a href="/tags/ai-agent/">
+                AI-Agent
+            </a>
+        
+            <a href="/tags/claude-code/">
+                Claude-Code
+            </a>
+        
+            <a href="/tags/windows/">
+                Windows
+            </a>
+        
+            <a href="/tags/openclaw/">
+                OpenClaw
+            </a>
+        
+            <a href="/tags/%E5%BC%80%E6%BA%90/">
+                开源
+            </a>
+        
+            <a href="/tags/mcp/">
+                MCP
+            </a>
+        
+            <a href="/tags/%E5%BC%80%E6%BA%90%E5%B7%A5%E5%85%B7/">
+                开源工具
+            </a>
+        
+            <a href="/tags/ai%E7%BC%96%E7%A8%8B/">
+                AI编程
+            </a>
+        
+            <a href="/tags/codex/">
+                Codex
+            </a>
+        
+            <a href="/tags/homelab/">
+                Homelab
+            </a>
+        
+    </div>
+</section>
+
+            
+        
+    </aside>
+
+
+            <main class="main full-width">
+    <article class="main-article">
+    <div class="article-details">
+    
+    <header class="article-category">
+        
+            
+            
+            
+            <a href="/categories/software/" style="background-color: hsl(37, 60%, 84%); color: hsl(37, 60%, 15%);">
+                软件推荐
+            </a>
+        
+    </header>
+    
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            <a href="/software/motty-go-native-ssh-client-viva-no-electron/">装了 5 个 SSH 客户端后，我留下了一个 20MB 的 Go 原生怪咖：Motty 上手记</a>
+        </h2>
+        
+    </div>
+
+    
+    
+    
+    
+    <footer class="article-time" style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+        
+            <div style="display: flex; align-items: center; gap: 4px;">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                <time class="article-time--published" datetime='2026-12-03T00:00:00Z'>
+                    2026-12-03，星期四</time>
+            </div>
+        
+
+        <div style="display: flex; align-items: center; gap: 4px;">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+                <span>阅读时长：12分钟</span>
+            </div>
+        
+
+        <div class="twikoo-visitor-wrapper" 
+             style="display: none; align-items: center; gap: 4px;"
+             data-article-url="https://softon.top/software/motty-go-native-ssh-client-viva-no-electron/">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+    <path d="M2 12s3 -7 10 -7s10 7 10 7s-3 7 -10 7s-10 -7 -10 -7" />
+    <circle cx="12" cy="12" r="2" />
+</svg>
+
+            <span>阅读人数：<span id="twikoo_visitors">0</span></span>
+        </div>
+    </footer>
+    
+
+    
+</div>
+
+
+    
+    <aside class="article-toc">
+        <details>
+            <summary>
+                <div class="article-toc-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-right"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg>
+                    <span>文章大纲</span>
+                </div>
+            </summary>
+            <nav class="toc-nav">
+                
+  <ul>
+    <li><a href="#为什么一个-go-客户端值得你试">为什么一个 Go 客户端值得你试？</a></li>
+    <li><a href="#一个窗口塞下整场会话是噱头还是真需求">一个窗口塞下整场会话，是噱头还是真需求？</a></li>
+    <li><a href="#ai-助手塞进-ssh-客户端安全吗">AI 助手塞进 SSH 客户端，安全吗？</a></li>
+    <li><a href="#硬账本体积版本迭代速度">硬账本：体积、版本、迭代速度</a></li>
+    <li><a href="#和现有客户端比差在哪">和现有客户端比，差在哪？</a></li>
+    <li><a href="#上手第一天我实际用它做了什么">上手第一天，我实际用它做了什么</a></li>
+    <li><a href="#它的边界哪些人别上车">它的边界：哪些人别上车</a></li>
+    <li><a href="#我踩到的坑和它诚实的地方">我踩到的坑，和它诚实的地方</a></li>
+    <li><a href="#常见问题">常见问题</a></li>
+    <li><a href="#版本号一天四跳说明什么">版本号一天四跳，说明什么</a></li>
+    <li><a href="#一句话选型建议">一句话选型建议</a></li>
+    <li><a href="#相关阅读">相关阅读</a></li>
+  </ul>
+
+            </nav>
+        </details>
+    </aside>
+    
+
+    <section class="article-content">
+    
+    
+    <p>你有没有过这种时刻：只是想连上服务器看一眼日志，结果先等终端启动三秒，再看着任务管理器里那个 400MB 的 Electron 进程叹气。</p>
+<p>我最近把手上 5 个 SSH 客户端轮着用了一遍，最后留在 Dock 上的，是一个安装包只有 20MB 的 Go 原生项目 <strong>Motty</strong>。它没有 Electron，没有内嵌浏览器，没有 JavaScript 层。用作者自己的话说：<strong>SSH 客户端已经很多了，我还是又写了一个。</strong></p>
+<blockquote>
+<p><strong>TL;DR</strong></p>
+<ul>
+<li>Motty 用 Go + 自研 Viva 桌面框架，直连 Metal/Direct3D/Vulkan，彻底绕开 Electron；最新 v0.4.57 的 macOS arm64 安装包 19.6MB、Windows 安装程序 16.9MB、Linux deb 21.5MB。</li>
+<li>作者公布的 M2 Pro 自测数据：启动到可用 80-103ms，空闲 CPU 低于 0.01%，终端无变化时单帧绘制 40.5µs、零分配。</li>
+<li>终端、SFTP 面板、端口转发、VNC/RDP 远程桌面、AI 助手共用一个窗口，会话不再需要第二个 App 或一个浏览器标签页。</li>
+<li>AI 分 Ask / Agent 两种模式，Agent 可代跑命令但过风险审批门；终端内容默认脱敏后才进模型；另有默认关闭、仅回环的 MCP 服务。</li>
+<li>短板同样直白：2026-10 才建仓、单人维护、无移动端、无云同步保险库、Linux 包未签名，AUR/AppImage 缺席。</li>
+</ul>
+</blockquote>
+<h2 id="为什么一个-go-客户端值得你试">为什么一个 Go 客户端值得你试？
+</h2><p>先说最扎心的对比。你机器上那个能连 SSH、能分屏、能SFTP 的客户端，大概率是 Electron。它的代价不是&quot;多一点内存&quot;这么温和——Electron 应用动辄三四百兆起步，某些版本直接奔着 1G 去，空闲时渲染循环还在跑，风扇时不时无故起飞。</p>
+<p>Motty 的作者（Linux.do 用户 <code>t8y2</code>，也是 <code>dbx</code> 的作者）嫌这条路太吵，决定从桌面框架这一层重来。他自己写了一套叫 <strong>Viva</strong> 的 Go 桌面框架，窗口直接调 Metal（macOS）、Direct3D（Windows）、Vulkan（Linux），<strong>没人操作的窗口不会重绘</strong>。Motty 就架在 Viva 上面。</p>
+<blockquote>
+<p>一句话概括：Electron 是&quot;把浏览器塞进 App&quot;，Motty 是&quot;把 App 直接画到屏幕上&quot;。</p>
+</blockquote>
+<p>代价是工程量惊人——你要自己处理窗口、输入、文本/输入法、焦点、布局、渲染。回报是运行体验确实轻快：作者在 Linux.do 公布的自测数据是 <strong>M2 Pro 上启动到可用 80-103ms，空闲 CPU 低于 0.01%</strong>。</p>
+<h2 id="一个窗口塞下整场会话是噱头还是真需求">一个窗口塞下整场会话，是噱头还是真需求？
+</h2><p>Motty 最主张的一点：一次远程会话需要的东西，不该散落在三个 App 里。</p>
+<p>传统流程是这样的：终端连服务器、FileZilla 传文件、浏览器开一个标签看远程桌面、再开一个 AI 网页问问题。Motty 把这些全放进同一个窗口：</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>能力</th>
+					<th>具体做法</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>终端</td>
+					<td>真 PTY 会话、256/真彩色、5000 行回滚、分屏、内联图片（Kitty/iTerm2/SIXEL）、200+ 配色</td>
+			</tr>
+			<tr>
+					<td>文件</td>
+					<td>SFTP 浏览 + 续传队列 + 原子替换，内置代码编辑器；服务器没有 SFTP 时自动 SCP 兜底</td>
+			</tr>
+			<tr>
+					<td>网络</td>
+					<td>本地、远程、SOCKS5、HTTP CONNECT 转发 + X11 + 逐跳校验的跳板链</td>
+			</tr>
+			<tr>
+					<td>远程桌面</td>
+					<td>VNC（RFB 3.3/3.7/3.8）与 RDP（TLS/NLA）标签页，可经 SSH 中转</td>
+			</tr>
+			<tr>
+					<td>AI</td>
+					<td>Ask 问、Agent 代跑命令，共享同一个终端上下文</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>我最常用的是<strong>资源监控 + 分屏</strong>：一边 <code>tail -f</code> 跟着部署日志，一边看这台机器的 CPU、内存、磁盘、网络曲线。以前得另开 <code>htop</code> 或浏览器仪表盘，现在它们就在同一个屏上。</p>
+<h2 id="ai-助手塞进-ssh-客户端安全吗">AI 助手塞进 SSH 客户端，安全吗？
+</h2><p>这是 Motty 最有争议、也最值得说清的一块。它的 AI 有两条路：</p>
+<ul>
+<li><strong>Ask 模式</strong>：拿当前可见终端当上下文回答问题，不动手。</li>
+<li><strong>Agent 模式</strong>：可以在这个终端里真的执行命令，但有<strong>风险分级 + 审批门</strong>。你在 Ask 里问着问着，助手可以申请切到 Agent，你批准后才重试，选择会被记住。</li>
+</ul>
+<p>几个关键设计，是我愿意用它的理由：</p>
+<ol>
+<li><strong>终端内容默认脱敏</strong>——密钥文件、赋值语句、URL 里嵌的凭据、常见 token 格式，进模型前会被抹掉；服务商的 key 留在保险库里。</li>
+<li><strong>MCP 服务默认关闭</strong>，只监听回环，bearer-token 保护，还带审计日志。另有一个无窗口的 <code>motty mcp-serve</code>，agent 通过 stdio 启动，不开端口、不要 token，且只对你显式开放的主机生效。</li>
+<li><strong>审批门不是沙箱</strong>——作者自己写明：别把 agent 指向一台&quot;错一条命令就出事&quot;的主机。</li>
+</ol>
+<h2 id="硬账本体积版本迭代速度">硬账本：体积、版本、迭代速度
+</h2><p>下面是 GitHub Releases 的实际数字（v0.4.57，2026-12-03 发布）：</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>平台</th>
+					<th>包</th>
+					<th>体积</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>macOS arm64</td>
+					<td><code>.dmg</code></td>
+					<td>19.6 MB</td>
+			</tr>
+			<tr>
+					<td>macOS amd64</td>
+					<td><code>.dmg</code></td>
+					<td>21.2 MB</td>
+			</tr>
+			<tr>
+					<td>Windows amd64</td>
+					<td>安装程序 <code>.exe</code></td>
+					<td>16.9 MB</td>
+			</tr>
+			<tr>
+					<td>Windows arm64</td>
+					<td>安装程序 <code>.exe</code></td>
+					<td>14.3 MB</td>
+			</tr>
+			<tr>
+					<td>Linux amd64</td>
+					<td><code>.deb</code></td>
+					<td>21.5 MB</td>
+			</tr>
+			<tr>
+					<td>Linux arm64</td>
+					<td><code>.deb</code></td>
+					<td>20.0 MB</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>作为对照，主流 Electron SSH 客户端的安装包通常在 80-150MB 量级，装完占用更高。Motty 这一个数量级的差距是结构性的——少了一整个浏览器引擎。</p>
+<p>迭代节奏也值得记一笔：v0.4.53（12-02）到 v0.4.57（12-03），<strong>一天四个版本</strong>，每个版本 18 个平台资源。这种速度说明项目处在高速补功能期，也意味着你可能今天踩的坑下周就修了——同样也可能下周又冒出新的。</p>
+<h2 id="和现有客户端比差在哪">和现有客户端比，差在哪？
+</h2><p>我把它和手上几类客户端对了一遍：</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>维度</th>
+					<th>Motty</th>
+					<th>Electron 系（Tabby/Electerm 等）</th>
+					<th>传统商业（Xshell/MobaXterm/SecureCRT）</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>运行时</td>
+					<td>Go 原生 + Viva</td>
+					<td>Electron</td>
+					<td>原生/自研</td>
+			</tr>
+			<tr>
+					<td>安装包</td>
+					<td>~20MB</td>
+					<td>80-150MB</td>
+					<td>数十 MB 到上百 MB</td>
+			</tr>
+			<tr>
+					<td>空闲占用</td>
+					<td>不重绘、不唤醒</td>
+					<td>常驻渲染循环</td>
+					<td>一般较省</td>
+			</tr>
+			<tr>
+					<td>远程桌面</td>
+					<td>VNC/RDP 内置</td>
+					<td>基本靠外部工具</td>
+					<td>MobaXterm 内置、Xshell 需插件</td>
+			</tr>
+			<tr>
+					<td>AI 助手</td>
+					<td>Ask/Agent + MCP</td>
+					<td>需外挂</td>
+					<td>无</td>
+			</tr>
+			<tr>
+					<td>移动端 / 云同步</td>
+					<td>无</td>
+					<td>看具体产品</td>
+					<td>Termius 有</td>
+			</tr>
+			<tr>
+					<td>维护</td>
+					<td>单人</td>
+					<td>多为团队/社区</td>
+					<td>商业团队</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>一句话：<strong>你要的是&quot;一台机器上安静、轻快、全都能干&quot;的工作台，Motty 很对；你要的是&quot;手机也能连、凭据云端同步&quot;，它明确不做。</strong> 作者甚至在官网 FAQ 里直接承认：Motty 不是 Termius 的替代品，因为它既没有移动端 App，也没有云保险库——主机和密钥只留在你添加它们的那台机器上。</p>
+<h2 id="上手第一天我实际用它做了什么">上手第一天，我实际用它做了什么
+</h2><p>光说参数没意思。第一天我是这么用的：</p>
+<ol>
+<li><strong>迁移主机</strong>：从 <code>~/.ssh/config</code> 一键导入，<code>ServerAliveInterval</code>、<code>ServerAliveCountMax</code>、<code>IdentitiesOnly</code> 和已配的 identity 文件都跟着过来了。这一步的意义是——你不需要重建那台写了半年的 SSH 配置，Motty 认它。</li>
+<li><strong>开一个会话</strong>：命令面板 <code>Ctrl+Shift+P</code>（macOS 是 <code>Command+Shift+P</code>），新建主机、填地址账号、选认证方式（agent / 私钥 / 密码），连上后标签页直接落在登录 shell。</li>
+<li><strong>分屏跟部署</strong>：一边 <code>tail -f</code> 看日志，另一边看这台机器的 CPU、内存、磁盘、网络曲线。以前得另开 <code>htop</code>，现在它就在同一屏上。</li>
+<li><strong>传文件</strong>：右侧 SFTP 面板直接拖，传输队列有暂停、续传、重试。换文件时是<strong>先暂存完整副本、原子重命名</strong>，中途失败原文件还在——这点比&quot;直接覆盖&quot;让人安心。</li>
+<li><strong>让 AI 看一眼</strong>：日志报了个不懂的错，Ask 模式直接问，它能读当前终端上下文。需要它跑命令时切 Agent，过一道审批门。</li>
+</ol>
+<p>下来一天的体感是：<strong>它不抢戏</strong>。没有启动动画，没有&quot;欢迎回来&quot;，没有云同步弹窗催你登录。一个单纯想干活的人，会喜欢这种安静。</p>
+<h2 id="它的边界哪些人别上车">它的边界：哪些人别上车
+</h2><p>Motty 不是万金油，下面这几类人我建议直接跳过：</p>
+<ul>
+<li><strong>要在手机/平板上连服务器的人</strong>：没有移动端，别找了。</li>
+<li><strong>要凭据在多台设备间云同步的人</strong>：它走 WebDAV/S3/GitHub Gist/码云片段，用混合逻辑时钟 + 90 天删除墓碑做收敛。能用，但不是 Termius 那种开箱即用。</li>
+<li><strong>Arch 用户</strong>：Linux 包未签名，AUR/AppImage 都没有，release 里只附了 PKGBUILD/SRCINFO 让你自己打包。</li>
+<li><strong>把&quot;AI 自动跑命令&quot;当生产工具的人</strong>：作者自己写明，审批门是安全控制、<strong>不是沙箱</strong>。别把 agent 指向一台错一条命令就出事的主机。</li>
+<li><strong>追求稳定压倒一切的人</strong>：2026-10-22 才建仓，一天能出四个版本，功能全但打磨中。你要的是&quot;现在就稳&quot;，它给的是&quot;跑得飞快、下周更好&quot;。</li>
+</ul>
+<h2 id="我踩到的坑和它诚实的地方">我踩到的坑，和它诚实的地方
+</h2><p>先说让人安心的一点：Motty 的 README 专门有一节叫 <strong>Honest about limits</strong>，<code>docs/remote-desktop.md</code> 列出了 VNC/RDP 实现<strong>做不到什么</strong>，release notes 会写明哪些平台在真机上测过。这种&quot;先告诉你边界&quot;的项目，比把没做的功能藏起来的项目可信得多。</p>
+<p>几处要注意的：</p>
+<ul>
+<li><strong>Linux 包未签名</strong>，AUR 和 AppImage 都还没有。Arch 用户目前只能用 <code>.deb</code>/<code>.tar.gz</code> 或自己打包 PKGBUILD（release 里附了 PKGBUILD/SRCINFO）。</li>
+<li><strong>单人维护</strong>，没有移动端，没有云同步。它的跨设备同步走 WebDAV/S3/GitHub Gist/码云片段，用混合逻辑时钟 + 90 天删除墓碑做收敛——能用，但不是 Termius 那种开箱即用的云同步。</li>
+<li><strong>无遥测</strong>，更新检查默认关闭，打开后只问 GitHub Releases。介意联网的软件会喜欢这条。</li>
+<li><strong>端口转发默认只绑回环</strong>，这是安全默认，不是缺陷。</li>
+</ul>
+<h2 id="常见问题">常见问题
+</h2><p><strong>Q1: Motty 到底用什么渲染的？</strong>
+A: 自研 Go 桌面框架 Viva，窗口直接调 Metal / Direct3D / Vulkan，没有 Electron、没有内嵌浏览器、没有 JS 层。</p>
+<p><strong>Q2: 支持哪些系统？</strong>
+A: macOS（arm64/amd64，签名并公证）、Windows 10/Server 2016 及以后（amd64/arm64，可签名）、Linux（amd64/arm64，未签名）。</p>
+<p><strong>Q3: 能从 Xshell、MobaXterm 这些迁过来吗？</strong>
+A: 能。支持从 OpenSSH config、PuTTY、Xshell、MobaXterm、WindTerm、Electerm、SecureCRT、FinalShell 等 12 种导入。注意 SecureCRT/FinalShell 等存的是加密密码，导入只带连接、不带明文密码。</p>
+<p><strong>Q4: 我的密码存在哪？安全吗？</strong>
+A: 存 AES-256-GCM 保险库，钥匙放系统钥匙串；没有系统钥匙串时退化为数据目录里的密钥文件——作者明说：能拷走那个文件夹的人就能读保险库。</p>
+<p><strong>Q5: AI 助手会把我的终端内容发出去吗？</strong>
+A: 发，但默认脱敏（密钥、凭据、token 格式会被抹掉）。Agent 模式执行命令要过审批门。介意的话可以完全不用 AI 功能，不影响其余部分。</p>
+<p><strong>Q6: 它是 Termius 的替代品吗？</strong>
+A: 桌面工作流上算，手机上不算。Motty 没有移动端 App，也没有云保险库同步。</p>
+<p><strong>Q7: 现在上车稳不稳？</strong>
+A: 2026-10-22 建仓，迭代极快（一天多版），功能全但打磨中。适合愿意尝鲜、能接受偶尔小坑的人；要生产环境零意外，先观望一两月更稳。</p>
+<h2 id="版本号一天四跳说明什么">版本号一天四跳，说明什么
+</h2><p>值得单独说的是迭代节奏。v0.4.53 是 12 月 2 日发布，到 12 月 3 日已经走到 v0.4.57——<strong>一天四个版本</strong>，每个版本固定 18 个平台资源（三个系统 × 两种架构 × dmg/zip/deb/tar.gz 等）。</p>
+<p>这种速度有两面：好的一面是你今天提的 issue、明天可能就修了，产品方向几乎每周都在变；不好的一面是 API 和配置格式还没沉淀，今天写的自动化脚本下个月可能要改。一个 2026-10 才建仓的项目，能有这种推进力，靠的是作者一个人高强度输出，而不是一个成熟团队。</p>
+<p>这也是为什么我在 FAQ 里说&quot;要生产零意外就先观望&quot;——不是它不好，是它还在长。</p>
+<h2 id="一句话选型建议">一句话选型建议
+</h2><p>如果你每天在多台 Linux 机器之间来回，又在意启动速度和资源占用，<strong>花十分钟装上 Motty 试试</strong>，它大概率会把你那个 Electron 客户端挤下去。如果你要的是手机也能连、凭据云同步、商业级稳定性，那它现在不是你的菜——这不是它的失败，是它的选择。</p>
+<h2 id="相关阅读">相关阅读
+</h2><ul>
+<li><a class="link" href="/software/ssh-terminal-2026-comparison-mobaxterm-windterm-finalshell-xshell/" >2026 年 SSH 终端横评：MobaXterm vs WindTerm vs FinalShell vs Xshell，谁还值得留在 Dock 上？</a></li>
+<li><a class="link" href="/software/tailscale-ssh-tailworm-vulnerability-root-privilege-escalation-mitigation/" >Tailscale SSH 与 Tailworm 提权漏洞：一条 SSH 配置就能把 root 交出去，怎么防</a></li>
+<li><a class="link" href="/tutorials/ai-agent-sandbox-docker-gvisor-microvm-selection/" >给 AI Agent 上沙箱，到底隔离什么：Docker、gVisor、MicroVM 怎么选</a></li>
+</ul>
+
+</section>
+
+
+    <footer class="article-footer">
+    
+    <section class="article-tags">
+        
+            <a href="/tags/ssh/">Ssh</a>
+        
+            <a href="/tags/ssh-client/">Ssh-Client</a>
+        
+            <a href="/tags/golang/">Golang</a>
+        
+            <a href="/tags/native/">Native</a>
+        
+            <a href="/tags/motty/">Motty</a>
+        
+            <a href="/tags/terminal/">Terminal</a>
+        
+            <a href="/tags/remote-desktop/">Remote-Desktop</a>
+        
+    </section>
+
+
+    </footer>
+
+
+    
+</article>
+
+    
+
+    
+
+<aside class="related-content--wrapper">
+    <h2 class="section-title">相关文章</h2>
+    <div class="related-content">
+        <div class="flex article-list--tile">
+            
+                
+<article class="">
+    <a href="/software/ssh-terminal-2026-comparison-mobaxterm-windterm-finalshell-xshell/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">2026 年 SSH 终端横评：MobaXterm vs WindTerm vs FinalShell vs Xshell，谁还值得留在 Dock 上？</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/software/superfile-tui-file-manager-vs-yazi-ranger/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">22k Star 的 superfile：Go 写的 TUI 文件管理器，能不能挤掉 Yazi 和 Ranger</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/software/witr-cli-process-causality-tool/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">witr：一条命令告诉你「为什么它在跑」</h2>
+        </div>
+    </a>
+</article>
+            
+        </div>
+    </div>
+</aside>
+
+     
+    
+        
+    <script src="//cdn.jsdelivr.net/npm/twikoo@1.6.44/dist/twikoo.all.min.js"></script>
+<div id="tcomment"></div>
+<style>
+    .twikoo {
+        background-color: var(--card-background);
+        border-radius: var(--card-border-radius);
+        box-shadow: var(--shadow-l1);
+        padding: var(--card-padding);
+    }
+    :root[data-scheme="dark"] {
+        --twikoo-body-text-color-main: rgba(255, 255, 255, 0.9);
+        --twikoo-body-text-color: rgba(255, 255, 255, 0.7);
+    }
+    .twikoo .el-input-group__prepend,
+    .twikoo .tk-action-icon,
+    .twikoo .tk-submit-action-icon,
+    .twikoo .tk-time,
+    .twikoo .tk-comments-no,
+    .twikoo .tk-comments-count {
+        color: var(--twikoo-body-text-color);
+    }
+    .twikoo .el-input__inner,
+    .twikoo .el-textarea__inner,
+    .twikoo .tk-preview-container,
+    .twikoo .tk-content,
+    .twikoo .tk-nick,
+    .twikoo .tk-send,
+    .twikoo .tk-comments-no,
+    .twikoo .el-input__count,
+    .twikoo .tk-submit-action-icon {
+        color: var(--twikoo-body-text-color-main)!important;
+    }
+    .twikoo .el-button{
+        color: var(--twikoo-body-text-color)!important;
+    }
+    .twikoo .el-input__count {
+        color: var(--twikoo-body-text-color) !important;
+    }
+    .OwO .OwO-body {
+        background-color: var(--body-background) !important;
+        color: var(--body-text-color) !important;
+    }
+</style><script>
+    document.addEventListener('DOMContentLoaded', function() {
+        
+        const pagePermalink = 'https:\/\/softon.top\/software\/motty-go-native-ssh-client-viva-no-electron\/'; 
+        const pageTitle = '装了 5 个 SSH 客户端后，我留下了一个 20MB 的 Go 原生怪咖：Motty 上手记';
+
+        
+        twikoo.init({
+            envId: 'https:\/\/comment.softon.top',       
+            el: '#tcomment',lang: 'zh-CN',url: pagePermalink,          
+            title: pageTitle,
+            requiredFields: ['nick', 'mail']
+        });
+
+        
+        function initVisitorCount() {
+            
+            const visitorWrapper = document.querySelector('.twikoo-visitor-wrapper');
+            const countTag = visitorWrapper ? visitorWrapper.querySelector('#twikoo_visitors') : null;
+
+            
+            if (visitorWrapper && countTag) {
+                
+                visitorWrapper.style.display = 'flex';
+
+                
+                twikoo.getVisitorCount({ url: pagePermalink })
+                .then(count => {
+                    countTag.textContent = count || 0;
+                    
+                    twikoo.reportVisitor({ url: pagePermalink }).catch(err => {});
+                })
+                .catch(err => {
+                    console.log('Twikoo获取阅读数失败:', err);
+                    countTag.textContent = '0'; 
+                });
+            } else {
+                console.log('未匹配到阅读人数容器：');
+                console.log('文章URL:', pagePermalink);
+                console.log('页面中实际的data-article-url:', document.querySelector('.twikoo-visitor-wrapper')?.dataset.articleUrl);
+            }
+        }
+
+        
+        initVisitorCount();
+        setTimeout(initVisitorCount, 1000);
+    });
+</script>
+
+    
+
+    <footer class="site-footer">
+    <div class="container">
+        
+        <p>
+            © 2026 softon.top 
+        </p>
+
+        <p>
+            本站已稳定运行 345 天 11 小时 · 169 篇文章
+        </p>
+
+        
+        <p>
+            使用 <a href="https://gohugo.io/" target="_blank">Hugo</a> 构建  主题 <a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank">Stack</a> 由 Jimmy 设计 由 softon 魔改
+        </p>
+
+        
+        <p>
+            最近构建时间：2026-12-12 19:45:15 CST
+            <svg class="check-icon" width="16.8" height="16.8" viewBox="0 0 24 24" fill="none" stroke="#27ae60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 0.5rem; vertical-align: middle;">
+                <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+        </p>
+    </div>
+</footer>
+
+    
+
+
+
+<script type="module">
+    import gallery from '\/ts\/gallery.js';
+
+    const articleContent = document.querySelector('.article-content');
+    const shouldLoad = articleContent && (articleContent.querySelectorAll('figure').length > 0 || articleContent.querySelectorAll('img.gallery-image').length > 0);
+    
+    if (shouldLoad) {
+        gallery(articleContent);
+
+        const PhotoSwipeLightbox = (await import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe-lightbox.esm.min.js")).default;
+        const styleHref = "https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.css";
+
+        const styleTag = document.createElement('link');
+        styleTag.rel = 'stylesheet';
+        styleTag.href = styleHref;
+        document.head.appendChild(styleTag);
+
+        const lightbox = new PhotoSwipeLightbox({
+            gallerySelector: '.article-content',
+            childSelector: 'figure a.image-link',
+            pswpModule: () => import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.esm.min.js")
+        });
+        lightbox.init();
+    }
+</script>
+    
+
+            </main>
+        </div>
+        <script type="text/javascript" src="/ts/main.a9874b886ba5885c3b90eaadb84133e4536b0d9f0b3da4a2452850a81eb64f64.js" defer></script>
+<script>
+    (function () {
+        const customFont = document.createElement('link');
+        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
+
+        customFont.type = "text/css";
+        customFont.rel = "stylesheet";
+
+        document.head.appendChild(customFont);
+    }());
+</script>
+
+    </body>
+</html>

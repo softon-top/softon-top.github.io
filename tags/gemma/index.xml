@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Gemma on softon.top</title>
+		<link>https://softon.top/tags/gemma/</link>
+		<description>Recent content in Gemma on softon.top</description>
+		<generator>Hugo</generator>
+		<language>zh-CN</language>
+		
+		
+		
+		
+			<lastBuildDate>Fri, 04 Dec 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="https://softon.top/tags/gemma/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>MedGemma 2 发布：谷歌把医疗模型做到手机能跑，但有一行小字你不能不看</title>
+				<link>https://softon.top/ai/medgemma-2-open-medical-model-edge-to-server/</link>
+				<pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://softon.top/ai/medgemma-2-open-medical-model-edge-to-server/</guid>
+				<description>&lt;p&gt;谷歌 12 月 3 日把 MedGemma 2 放出来了。这不是一个&amp;quot;又发了个大模型&amp;quot;的新闻——它第一次把医疗模型拆成&amp;quot;手机能跑&amp;quot;和&amp;quot;医院机房能跑&amp;quot;两条线，并且把 tool calling 当成一等公民塞进去。&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;TL;DR&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;MedGemma 2 两个版本：&lt;strong&gt;E4B&lt;/strong&gt;（4B 多模态，128K 上下文）和 &lt;strong&gt;26B MoE&lt;/strong&gt;（每 token 只激活 4B，256K 上下文），都基于 Gemma 4，官方未改基座架构。&lt;/li&gt;&#xA;&lt;li&gt;16-bit 下：E4B 约 18 GB 显存（RTX 4090 / L4 级别），26B MoE 约 58 GB（单张 A100/H100/RTX PRO 6000）；4-bit 混合精度版压到 4–5 GB，手机可离线跑。&lt;/li&gt;&#xA;&lt;li&gt;相比 Gemma 4 同尺寸，官方给出的是&amp;quot;相对提升&amp;quot;：AgentEHR 上 E4B 的 F1 超 2.5 倍，MedCalc-Bench-Verified 上 E4B 相对准确率 +56%。&lt;/li&gt;&#xA;&lt;li&gt;训练数据是&amp;quot;公开 + 授权去标识化&amp;quot;混合，权重走 &lt;strong&gt;Health AI Developer Foundations License&lt;/strong&gt;，仓库代码才是 Apache 2.0。&lt;/li&gt;&#xA;&lt;li&gt;官方明示：输出&lt;strong&gt;不可直接用于临床诊断、治疗建议&lt;/strong&gt;，必须独立验证与临床核对——这是选型时最该先读的一行。&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;h2 id=&#34;为什么这次不是又一个医疗大模型&#34;&gt;为什么这次不是&amp;quot;又一个医疗大模型&amp;quot;&#xA;&lt;/h2&gt;&lt;p&gt;MedGemma 1（2025）和 1.5 解决的是&amp;quot;看图说话&amp;quot;：胸片、皮肤镜、眼底、病理切片，加上医疗文本问答。它能跑，但本质是被动的 VQA。&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

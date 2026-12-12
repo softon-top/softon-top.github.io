@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr">
+    <head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="GitHub 4.2 万星的 Claude-Code-Game-Studios 把 AI 编码 agent 拆成 49 人工作室。本文拆解其三层分工、75 个 skill、三档 rigor 配置，并用作者自己公布的对比数据说明：重流程产出 30 份文档却排名垫底，轻量路径才是默认答案。含成本、引擎选择与适用边界。">
+<title>Claude Code 组了个 49 人的游戏工作室：我拆开看了它的分工、成本和一个反常识结论</title>
+
+<link rel='canonical' href='https://softon.top/ai/claude-code-game-studios-49-agent-studio/'>
+
+<link rel="stylesheet" href="/scss/style.min.7bd43d5609ec0d58c7297a8516c4de7f50411e61297476547230ad78c727e328.css"><meta property='og:title' content="Claude Code 组了个 49 人的游戏工作室：我拆开看了它的分工、成本和一个反常识结论">
+<meta property='og:description' content="GitHub 4.2 万星的 Claude-Code-Game-Studios 把 AI 编码 agent 拆成 49 人工作室。本文拆解其三层分工、75 个 skill、三档 rigor 配置，并用作者自己公布的对比数据说明：重流程产出 30 份文档却排名垫底，轻量路径才是默认答案。含成本、引擎选择与适用边界。">
+<meta property='og:url' content='https://softon.top/ai/claude-code-game-studios-49-agent-studio/'>
+<meta property='og:site_name' content='softon.top'>
+<meta property='og:type' content='article'><meta property='article:section' content='Ai' /><meta property='article:tag' content='Claude Code' /><meta property='article:tag' content='AI Agent' /><meta property='article:tag' content='game-dev' /><meta property='article:tag' content='multi-agent' /><meta property='article:tag' content='skill' /><meta property='article:tag' content='workflow' /><meta property='article:published_time' content='2026-12-07T00:00:00&#43;00:00'/><meta property='article:modified_time' content='2026-12-07T00:00:00&#43;00:00'/>
+<meta name="twitter:title" content="Claude Code 组了个 49 人的游戏工作室：我拆开看了它的分工、成本和一个反常识结论">
+<meta name="twitter:description" content="GitHub 4.2 万星的 Claude-Code-Game-Studios 把 AI 编码 agent 拆成 49 人工作室。本文拆解其三层分工、75 个 skill、三档 rigor 配置，并用作者自己公布的对比数据说明：重流程产出 30 份文档却排名垫底，轻量路径才是默认答案。含成本、引擎选择与适用边界。"><link rel="stylesheet" href="/css/custom.min.9e314d7b687bd5169cb141809fcb10f0199174e2debe09f7e4a9b7612da42a20.css" integrity="sha256-njFNe2h71RacsUGAn8sQ8BmRdOLevgn35Km3YS2kKiA=">
+
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7d178d65133f4c608043f716f6d7c313"}'></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "\"Claude Code 组了个 49 人的游戏工作室：我拆开看了它的分工、成本和一个反常识结论\"",
+  "description": "\"GitHub 4.2 万星的 Claude-Code-Game-Studios 把 AI 编码 agent 拆成 49 人工作室。本文拆解其三层分工、75 个 skill、三档 rigor 配置，并用作者自己公布的对比数据说明：重流程产出 30 份文档却排名垫底，轻量路径才是默认答案。含成本、引擎选择与适用边界。\"",
+  "url": "\"https://softon.top/ai/claude-code-game-studios-49-agent-studio/\"",
+  "datePublished": "2026-12-07T00:00:00Z",
+  "dateModified": "2026-12-07T00:00:00Z",
+  "inLanguage": "\"zh-CN\"",
+  "author": {
+    "@type": "Person",
+    "name": "\"softon\"",
+    "url": "\"https://softon.top\""
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "\"softon.top\"",
+    "url": "\"https://softon.top\""
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "\"https://softon.top/ai/claude-code-game-studios-49-agent-studio/\""
+  },
+  "keywords": "\"Claude Code, AI Agent, game-dev, multi-agent, skill, workflow\"",
+  "articleSection": "\"ai\""
+}
+</script><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "\"https://softon.top\""
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "\"ai\"",
+      "item": "https:\/\/softon.top/ai/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "\"Claude Code 组了个 49 人的游戏工作室：我拆开看了它的分工、成本和一个反常识结论\"",
+      "item": "\"https://softon.top/ai/claude-code-game-studios-49-agent-studio/\""
+    }
+  ]
+}
+</script>
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            if(!localStorage.getItem(colorSchemeKey)){
+                localStorage.setItem(colorSchemeKey, "auto");
+            }
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+            
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="切换菜单">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header>
+        
+        
+        <div class="site-meta">
+            <h1 class="site-name"><a href="/">softon.top</a></h1>
+            <h2 class="site-description"></h2>
+        </div>
+    </header><ol class="menu" id="main-menu">
+        
+        
+        
+        <li >
+            <a href='/' >
+                
+                
+                
+                <span>首页</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/ai/' >
+                
+                
+                
+                <span>AI观察</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/software/' >
+                
+                
+                
+                <span>软件推荐</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/tutorials/' >
+                
+                
+                
+                <span>实践手记</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/about/' >
+                
+                
+                
+                <span>关于</span>
+            </a>
+        </li>
+        
+        <li class="menu-bottom-section">
+            <ol class="menu">
+
+                
+                    <li id="dark-mode-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="8" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="16" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <span>暗色模式</span>
+                    </li>
+                
+            </ol>
+        </li>
+    </ol>
+</aside>
+
+    <aside class="sidebar right-sidebar sticky">
+        
+            
+                
+    <section class="widget archives">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-list"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l11 0" /><path d="M9 12l11 0" /><path d="M9 18l11 0" /><path d="M5 6l0 .01" /><path d="M5 12l0 .01" /><path d="M5 18l0 .01" /></svg>
+        </div>
+        <h2 class="widget-title section-title">文章大纲</h2>
+        
+        <div class="widget--toc">
+            <nav class="toc-nav" id="TableOfContents">
+                
+  <ul>
+    <li><a href="#这玩意儿到底是个啥">这玩意儿到底是个啥？</a></li>
+    <li><a href="#49-个人怎么分工拆开看那张层级表">49 个人怎么分工？拆开看那张层级表</a></li>
+    <li><a href="#75-个-skill-是怎么组织的">75 个 skill 是怎么组织的？</a></li>
+    <li><a href="#最反常识的部分文档越多游戏越差">最反常识的部分：文档越多，游戏越差？</a></li>
+    <li><a href="#成本与门槛先说清楚你要付出什么">成本与门槛：先说清楚你要付出什么</a></li>
+    <li><a href="#四个引擎都支持但路线不一样">四个引擎都支持，但路线不一样</a></li>
+    <li><a href="#它怎么防止-ai-乱来hooks-和-path-scoped-rules">它怎么防止 AI 乱来？hooks 和 path-scoped rules</a></li>
+    <li><a href="#适合谁不适合谁">适合谁？不适合谁？</a></li>
+    <li><a href="#常见问题">常见问题</a></li>
+    <li><a href="#相关阅读">相关阅读</a></li>
+  </ul>
+
+            </nav>
+        </div>
+    </section>
+
+            
+        
+            
+                
+            
+        
+            
+                
+            
+        
+            
+                <section class="widget tagCloud">
+    <div class="widget-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-tag" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11 3L20 12a1.5 1.5 0 0 1 0 2L14 20a1.5 1.5 0 0 1 -2 0L3 11v-4a4 4 0 0 1 4 -4h4" />
+  <circle cx="9" cy="9" r="2" />
+</svg>
+
+
+
+    </div>
+    <h2 class="widget-title section-title">标签云</h2>
+
+    <div class="tagCloud-tags">
+        
+            <a href="/tags/ai-agent/">
+                AI-Agent
+            </a>
+        
+            <a href="/tags/claude-code/">
+                Claude-Code
+            </a>
+        
+            <a href="/tags/windows/">
+                Windows
+            </a>
+        
+            <a href="/tags/openclaw/">
+                OpenClaw
+            </a>
+        
+            <a href="/tags/%E5%BC%80%E6%BA%90/">
+                开源
+            </a>
+        
+            <a href="/tags/mcp/">
+                MCP
+            </a>
+        
+            <a href="/tags/%E5%BC%80%E6%BA%90%E5%B7%A5%E5%85%B7/">
+                开源工具
+            </a>
+        
+            <a href="/tags/ai%E7%BC%96%E7%A8%8B/">
+                AI编程
+            </a>
+        
+            <a href="/tags/codex/">
+                Codex
+            </a>
+        
+            <a href="/tags/homelab/">
+                Homelab
+            </a>
+        
+    </div>
+</section>
+
+            
+        
+    </aside>
+
+
+            <main class="main full-width">
+    <article class="main-article">
+    <div class="article-details">
+    
+    <header class="article-category">
+        
+            
+            
+            
+            <a href="/categories/ai/" style="background-color: hsl(185, 60%, 84%); color: hsl(185, 60%, 15%);">
+                AI观察
+            </a>
+        
+    </header>
+    
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            <a href="/ai/claude-code-game-studios-49-agent-studio/">Claude Code 组了个 49 人的游戏工作室：我拆开看了它的分工、成本和一个反常识结论</a>
+        </h2>
+        
+    </div>
+
+    
+    
+    
+    
+    <footer class="article-time" style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+        
+            <div style="display: flex; align-items: center; gap: 4px;">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                <time class="article-time--published" datetime='2026-12-07T00:00:00Z'>
+                    2026-12-07，星期一</time>
+            </div>
+        
+
+        <div style="display: flex; align-items: center; gap: 4px;">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+                <span>阅读时长：15分钟</span>
+            </div>
+        
+
+        <div class="twikoo-visitor-wrapper" 
+             style="display: none; align-items: center; gap: 4px;"
+             data-article-url="https://softon.top/ai/claude-code-game-studios-49-agent-studio/">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+    <path d="M2 12s3 -7 10 -7s10 7 10 7s-3 7 -10 7s-10 -7 -10 -7" />
+    <circle cx="12" cy="12" r="2" />
+</svg>
+
+            <span>阅读人数：<span id="twikoo_visitors">0</span></span>
+        </div>
+    </footer>
+    
+
+    
+</div>
+
+
+    
+    <aside class="article-toc">
+        <details>
+            <summary>
+                <div class="article-toc-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-right"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg>
+                    <span>文章大纲</span>
+                </div>
+            </summary>
+            <nav class="toc-nav">
+                
+  <ul>
+    <li><a href="#这玩意儿到底是个啥">这玩意儿到底是个啥？</a></li>
+    <li><a href="#49-个人怎么分工拆开看那张层级表">49 个人怎么分工？拆开看那张层级表</a></li>
+    <li><a href="#75-个-skill-是怎么组织的">75 个 skill 是怎么组织的？</a></li>
+    <li><a href="#最反常识的部分文档越多游戏越差">最反常识的部分：文档越多，游戏越差？</a></li>
+    <li><a href="#成本与门槛先说清楚你要付出什么">成本与门槛：先说清楚你要付出什么</a></li>
+    <li><a href="#四个引擎都支持但路线不一样">四个引擎都支持，但路线不一样</a></li>
+    <li><a href="#它怎么防止-ai-乱来hooks-和-path-scoped-rules">它怎么防止 AI 乱来？hooks 和 path-scoped rules</a></li>
+    <li><a href="#适合谁不适合谁">适合谁？不适合谁？</a></li>
+    <li><a href="#常见问题">常见问题</a></li>
+    <li><a href="#相关阅读">相关阅读</a></li>
+  </ul>
+
+            </nav>
+        </details>
+    </aside>
+    
+
+    <section class="article-content">
+    
+    
+    <p>你刷到过一个&quot;一句话描述游戏想法，AI 直接给你一个能玩的浏览器游戏&quot;的项目吗？如果还没，先记住这个名字：<strong>Claude-Code-Game-Studios</strong>。它在 GitHub 上 4.2 万星、5500 多 fork，MIT 协议，作者 Donchitos。我第一次看到时以为是又一个&quot;AI 生成小游戏&quot;的 Demo，点进去才发现——它不生成游戏，它生成一整个<strong>游戏公司</strong>。</p>
+<blockquote>
+<p><strong>TL;DR</strong></p>
+<ul>
+<li>这不是&quot;AI 帮你写游戏&quot;的工具，而是一套把 Claude Code 变成 49 人工作室协作体系的模板：3 个导演 + 8 个部门主管 + 38 个专家，配 75 个 slash command skill。</li>
+<li>它把&quot;要不要写文档&quot;做成了一个旋钮 <code>modes.rigor</code>（minimal / standard / full），默认 minimal。</li>
+<li>作者自曝对比数据：standard 档在写第一行游戏代码前产出了 30 份文档、耗时 58 分钟，结果盲评<strong>排最后</strong>；minimal 档只写 1 页 brief，反而更受待见。</li>
+<li>它是 MIT 开源模板，可自由删改 agent、skill、规则——不是锁死的框架。</li>
+<li>不适合：想一键出游戏的纯小白（仍需自己判断和拍板）、以及不想碰 Claude Code 终端的人。</li>
+</ul>
+</blockquote>
+<h2 id="这玩意儿到底是个啥">这玩意儿到底是个啥？
+</h2><p>先把定位说清楚，免得你按错预期打开它。</p>
+<p>官方 README 的第一句是：<strong>&ldquo;Describe a game. Claude Code asks a few questions, writes a one-page brief, and builds a playable browser game from it.&rdquo;</strong>（描述一个游戏，Claude Code 问几个问题，写一页 brief，然后给你一个能玩的浏览器游戏。）</p>
+<p>但你往下翻，会看到另一个数字：<strong>Studio Mode，49 个 specialized agents，mirroring real studio hierarchy</strong>（对标真实工作室层级）。</p>
+<p>所以它其实是两层东西叠在一起：</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>层</th>
+					<th>是什么</th>
+					<th>谁在什么时候用</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>轻量路径</strong></td>
+					<td>一页 brief → 可玩游戏 → 边玩边改 → 逐步长成正式 web 项目</td>
+					<td>默认路径，一个人、一个下午</td>
+			</tr>
+			<tr>
+					<td><strong>工作室模式</strong></td>
+					<td>49 个 agent 分工、每个系统一份设计文档、架构决策、epic/sprint、阶段门禁</td>
+					<td>团队、长项目，或你&quot;就想要那套 paperwork&quot;</td>
+			</tr>
+	</tbody>
+</table></div>
+<p><code>/next-step</code> 这个命令会在你的游戏长到大约 9 个 story 时，建议一次切到工作室模式——注意，是<strong>建议</strong>，不是自动升级。这点很重要：它没有偷偷给你加复杂度。</p>
+<p>我本地没装任何东西实测（也不打算装），下文所有事实都来自官方 README、GitHub API 元数据和官方 release 记录，逐条标了出处。凡是我自己的推断，我都会写明&quot;我的判断&quot;。</p>
+<h2 id="49-个人怎么分工拆开看那张层级表">49 个人怎么分工？拆开看那张层级表
+</h2><p>工作室模式的 49 个 agent 分三层，README 里给了一张很清楚的图。我把它压成文字版：</p>
+<pre tabindex="0"><code>Tier 1 — Directors（导演）
+  creative-director    technical-director    producer
+
+Tier 2 — Department Leads（部门主管，8 人）
+  game-designer  lead-programmer  art-director  audio-director
+  narrative-director  qa-lead  release-manager  localization-lead
+
+Tier 3 — Specialists（专家，38 人）
+  gameplay-programmer   engine-programmer   ai-programmer
+  network-programmer    tools-programmer    ui-programmer
+  systems-designer      level-designer      economy-designer
+  technical-artist       sound-designer      writer
+  world-builder         ux-designer         prototyper
+  performance-analyst    devops-engineer     analytics-engineer
+  security-engineer     qa-tester           accessibility-specialist
+  live-ops-designer     community-manager
+</code></pre><p>读这张表我第一反应是：这不就是把一家 indie 游戏公司的组织架构，硬编码成了 markdown 文件吗。每个 agent 是一个 <code>.claude/agents/</code> 下的定义（markdown + YAML frontmatter），声明自己的职责、边界、以及用哪个模型。</p>
+<p><strong>一个关键细节</strong>：三个 director 在 frontmatter 里点名要 Opus；<code>lead-programmer</code> 和 15 个 specialist 点名 Sonnet；剩下 30 个<strong>继承你当前会话的模型</strong>。作者在 README 里专门加了句提醒：把这些层级当成&quot;角色资深度&quot;，别当成&quot;账单计划&quot;——工作室大部分跑在你已经在用的模型上。</p>
+<p>我的判断：这个设计挺克制。如果 49 个全指定 Opus，那账单会非常难看；大部分活儿用你现有模型干，只在需要&quot;拿主意&quot;的位置上 Opus，是合理的成本控制。</p>
+<h2 id="75-个-skill-是怎么组织的">75 个 skill 是怎么组织的？
+</h2><p>除了 49 个 agent，还有 75 个 slash command。这数量乍看离谱，但归类后其实很清晰——它就是一家游戏公司从立项到发行的完整流水线：</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>阶段</th>
+					<th>代表 slash command</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>立项</td>
+					<td><code>/prototype</code> <code>/cut</code> <code>/brainstorm</code></td>
+			</tr>
+			<tr>
+					<td>上手导航</td>
+					<td><code>/start</code> <code>/next-step</code> <code>/project-stage-detect</code> <code>/setup-engine</code> <code>/adopt</code> <code>/project-settings</code></td>
+			</tr>
+			<tr>
+					<td>设计</td>
+					<td><code>/map-systems</code> <code>/design-system</code> <code>/quick-design</code> <code>/review-all-gdds</code> <code>/propagate-design-change</code></td>
+			</tr>
+			<tr>
+					<td>美术资产</td>
+					<td><code>/art-bible</code> <code>/asset-spec</code> <code>/asset-audit</code></td>
+			</tr>
+			<tr>
+					<td>UX</td>
+					<td><code>/ux-design</code> <code>/ux-review</code></td>
+			</tr>
+			<tr>
+					<td>架构</td>
+					<td><code>/create-architecture</code> <code>/architecture-decision</code> <code>/architecture-review</code> <code>/create-control-manifest</code></td>
+			</tr>
+			<tr>
+					<td>Story/Sprint</td>
+					<td><code>/create-epics</code> <code>/create-stories</code> <code>/dev-story</code> <code>/sprint-plan</code> <code>/story-done</code> <code>/estimate</code></td>
+			</tr>
+			<tr>
+					<td>评审分析</td>
+					<td><code>/code-review</code> <code>/balance-check</code> <code>/perf-profile</code> <code>/tech-debt</code> <code>/gate-check</code> <code>/security-audit</code></td>
+			</tr>
+			<tr>
+					<td>QA</td>
+					<td><code>/qa-plan</code> <code>/smoke-check</code> <code>/regression-suite</code> <code>/test-flakiness</code></td>
+			</tr>
+			<tr>
+					<td>发行</td>
+					<td><code>/release-checklist</code> <code>/launch-checklist</code> <code>/write-changelog</code> <code>/hotfix</code> <code>/day-one-patch</code></td>
+			</tr>
+			<tr>
+					<td><strong>团队编排</strong></td>
+					<td><code>/team-combat</code> <code>/team-narrative</code> <code>/team-ui</code> <code>/team-release</code> <code>/team-qa</code> …（9 个）</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>最后那 9 个 <code>team-*</code> 最有意思：它们负责<strong>协调多个 agent 同时干一个 feature</strong>，而不是单兵作战。这是&quot;工作室&quot;和&quot;一堆 prompt&quot;的真正区别——前者有编排层。</p>
+<p>顺带提一句它自带的 QA：<code>studio-tests/</code> 目录测试的不是你的游戏，而是<strong>框架本身</strong>——75 个 skill、49 个 agent 的行为合规性。<code>/skill-test spec [name]</code> 跑行为断言，<code>/skill-improve</code> 是&quot;改-测-再测&quot;循环，分数掉了就回滚。你能拿这套东西去测你自己魔改过的 skill。这个细节让我对它的工程成熟度加分。</p>
+<h2 id="最反常识的部分文档越多游戏越差">最反常识的部分：文档越多，游戏越差？
+</h2><p>这是全文我最想让你看的一段。</p>
+<p>作者在 README 里放了一张表，标题是 <strong>&ldquo;Does studio mode produce games, or documents?&rdquo;</strong>（工作室模式产出的是游戏还是文档？）。他用不同 <code>modes.rigor</code> 档，从同一份 brief 建游戏，数了<strong>第一行游戏代码之前</strong>写了多少文档：</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th><code>modes.rigor</code></th>
+					<th style="text-align: right">首行游戏代码前的文档数</th>
+					<th style="text-align: right">耗时</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>minimal</code></td>
+					<td style="text-align: right"><strong>1</strong>（那页 brief）</td>
+					<td style="text-align: right">0 min</td>
+			</tr>
+			<tr>
+					<td><code>standard</code></td>
+					<td style="text-align: right">30</td>
+					<td style="text-align: right">58 min</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>然后他写了结论：六个游戏（两种 brief 来源 × 三档）都产出了能跑、经过测试的游戏。两个盲评人 + 一次真人试玩之后，<strong>standard 档排最后</strong>——多出来的 29 份文档买到了可追溯性，没买到更好的游戏。</p>
+<p>这就是它把 minimal 设为默认的原因。我的判断：这个自曝相当诚实。市面上多数&quot;AI 工作流&quot;项目都在推销&quot;流程越重越专业&quot;，这个项目用自测数据把脸打了——<strong>重流程不等于好结果，轻路径也能出能玩的游戏</strong>。当然，样本只有六个游戏、一个项目，别当成定律；但它至少证明了&quot;轻&quot;不是偷懒的借口。</p>
+<p>还有个细节呼应了这一点：<code>/prototype</code> 交付前会用无头浏览器跑一遍按键、截图、修掉文字太小/重叠/超出屏幕的问题，并且<strong>逐行核对 brief 里每条需求</strong>是 built / missing / broken / not assessed。交接卡最后会写一句 <strong>&ldquo;Not yet played by a person&rdquo;</strong>（还没有真人玩过）。它对自己的交付边界很老实。</p>
+<h2 id="成本与门槛先说清楚你要付出什么">成本与门槛：先说清楚你要付出什么
+</h2><p>我把门槛和成本列成一张账，省得你踩坑：</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>项</th>
+					<th>要求</th>
+					<th>出处</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>必需</td>
+					<td>Git、Claude Code（推荐原生安装器）、Python 3、Bash</td>
+					<td>README Prerequisites</td>
+			</tr>
+			<tr>
+					<td>必需</td>
+					<td>Chrome / Edge / Chromium（<code>/prototype</code> 要用它跑游戏+截图）</td>
+					<td>同上</td>
+			</tr>
+			<tr>
+					<td>推荐</td>
+					<td>Node.js（把游戏长成 web 项目）、jq（hook 校验）</td>
+					<td>同上</td>
+			</tr>
+			<tr>
+					<td>平台</td>
+					<td>主开发在 Windows 10 + Git Bash；hook 也在 macOS、Linux 测过</td>
+					<td>README Platform Support</td>
+			</tr>
+			<tr>
+					<td>模型</td>
+					<td>director 要 Opus、部分 lead/specialist 要 Sonnet、其余继承你的模型</td>
+					<td>README Studio Hierarchy</td>
+			</tr>
+			<tr>
+					<td>授权</td>
+					<td>MIT License</td>
+					<td>GitHub API license</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>几个容易忽略的点：</p>
+<ul>
+<li><strong>Python 3 是硬性依赖</strong>。每个 skill 和 hook 都要读 <code>project.yaml</code>；没 Python，所有设置会<strong>静默回落到默认值</strong>——不报错，但你配的 rigor 全失效。这种&quot;静默失败&quot;最坑，README 专门警告了。</li>
+<li><strong>Windows 通知是 PowerShell toast</strong>，macOS/Linux 上这个 hook 是空操作，桌面通知还没接。别指望在 Linux 上收到弹窗。</li>
+<li>启动位置必须在项目根目录（放 <code>CLAUDE.md</code> 和 <code>policy.yaml</code> 那一层）。在 <code>src/</code> 子目录起 Claude Code，会<strong>跳过项目的 hooks、deny 规则和&quot;先问再做&quot;权限模式</strong>——这是最容易踩的坑。</li>
+</ul>
+<p><strong>成本这块我得说实话</strong>：README 没有给 token 消耗的实测数字。49 个 agent 听着吓人，但它是&quot;按需拉起&quot;，不是一次全开——你 <code>/prototype</code> 一个游戏，跑的是轻量路径那几个 skill，不会同时唤醒 49 人。真要估成本，得看你走哪条路、用什么模型。这个缺口我不编数字。</p>
+<h2 id="四个引擎都支持但路线不一样">四个引擎都支持，但路线不一样
+</h2><p>如果你已经锁定某个引擎，先看这张表：</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>引擎</th>
+					<th><code>engine.name</code></th>
+					<th>代码根目录</th>
+					<th>备注</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Web（默认）</td>
+					<td><code>Web</code></td>
+					<td><code>src/</code></td>
+					<td>一次性原型无需引擎；长大后的游戏就是 web 项目；<code>/setup-engine web</code> 可选裸起步 / three.js / Phaser / PixiJS</td>
+			</tr>
+			<tr>
+					<td>Godot 4</td>
+					<td><code>Godot</code></td>
+					<td><code>src/</code></td>
+					<td>GDScript / C# / GDExtension</td>
+			</tr>
+			<tr>
+					<td>Unity</td>
+					<td><code>Unity</code></td>
+					<td><code>Assets/</code></td>
+					<td>Unity 只编译 <code>Assets/</code> 和 <code>Packages/</code></td>
+			</tr>
+			<tr>
+					<td>Unreal Engine 5</td>
+					<td><code>Unreal</code></td>
+					<td><code>Source/&lt;Module&gt;/</code></td>
+					<td>C++ 和蓝图</td>
+			</tr>
+	</tbody>
+</table></div>
+<p><code>/setup-engine</code> 会把引擎版本钉住，并把官方参考文档写到 <code>docs/engine-reference/&lt;engine&gt;/</code>。没设引擎时，<code>/prototype</code> 先出浏览器版，你<strong>玩过之后再选引擎</strong>——这个顺序我觉得对：先验证好不好玩，再决定用什么技术栈，别一上来就为引擎付学习成本。</p>
+<p>每个引擎还配了对应的 agent 组合：Godot 有 <code>godot-specialist</code>（GDScript / Shaders / GDExtension），Unity 有 <code>unity-specialist</code>（DOTS/ECS、Shaders/VFX、Addressables、UI Toolkit），UE5 有 <code>unreal-specialist</code>（GAS、Blueprints、Replication、UMG/CommonUI）。web 项目就用通用 programmer。</p>
+<p>⚠️ 有个诚实标注要注意：README 的 &ldquo;What it has been shown to do&rdquo; 明确写了，<strong>引擎路线（Godot/Unity/Unreal）和&quot;用一个设计文档深化单个系统&quot;这两块，代码都写好了、也过了框架自己的检查，但还没做过像样的测试</strong>。也就是说，网页路线被验证得最多，引擎路线是&quot;能用但未充分验证&quot;。你要押注 Godot/Unity，得有心理准备。</p>
+<h2 id="它怎么防止-ai-乱来hooks-和-path-scoped-rules">它怎么防止 AI 乱来？hooks 和 path-scoped rules
+</h2><p>一个 49 人的 AI 团队，最怕的不是干不好，是<strong>乱改</strong>。这套模板在 <code>.claude/settings.json</code> 里挂了 15 个 hook 脚本（README 表格里的 <code>validate-commit.sh</code> 等），简单说就是给 Claude 的手脚套上缰绳：</p>
+<ul>
+<li><strong>提交校验</strong>：<code>git commit</code> 时检查硬编码值、TODO 格式、JSON 合法性、设计文档必填章节。</li>
+<li><strong>推送守卫</strong>：往保护分支 push、<code>git tag</code>、<code>gh release</code>、<code>butler push</code>、<code>steamcmd</code> 构建这些动作会告警。</li>
+<li><strong>读取护栏</strong>：想整文件读一份 &gt;40 KB 的设计文档？直接拒，只返回它的标题目录，逼你按需读某一节（对应 <code>features.read_guard</code>）。</li>
+<li><strong>写入告警</strong>：写文件时如果违反 skill 声明的规则（比如某个绝不能覆盖的文件、原型边界、本地化冻结），会<strong>告警但不阻断</strong>。</li>
+<li><strong>权限规则</strong>：自动放行测试运行和只读脚本，屏蔽危险操作（force push、<code>rm -rf</code>、读 <code>.env</code>）。</li>
+</ul>
+<p>再加 <strong>14 条 path-scoped rules</strong>——按文件路径自动套用编码规范。举几个例子：<code>src/gameplay/**</code> 强制数据驱动数值、必须用 delta time、不许引用 UI；<code>src/core/**</code> 热路径零分配、线程安全；<code>src/networking/**</code> 服务器权威、消息版本化。改到哪个目录，就自动守哪套规矩。</p>
+<p>我的判断：这套&quot;缰绳&quot;是它区别于&quot;prompt 堆&quot;的核心价值。真正的多 agent 系统，竞争力不在 agent 多聪明，在于<strong>约束能不能自动生效</strong>。</p>
+<h2 id="适合谁不适合谁">适合谁？不适合谁？
+</h2><p><strong>适合</strong>：</p>
+<ul>
+<li>独立开发者，想用 AI 把一个游戏点子快速变成能玩的版本，再决定是否投入。</li>
+<li>已经有游戏项目，想要一套&quot;设计文档 + 评审 + sprint&quot;的流程骨架，而且愿意自己魔改。</li>
+<li>研究 multi-agent 架构的人——这是个 4.2 万星的真实案例，层级/编排/护栏设计得很具体，比论文好读。</li>
+</ul>
+<p><strong>不适合</strong>：</p>
+<ul>
+<li>想&quot;一句话全自动出游戏&quot;的小白。README 反复强调 <strong>Collaborative, Not Autonomous</strong>：每个 agent 都要先问、给 2-4 个选项、等你拍板，没有任何东西不经你签字就写盘。它要的是&quot;你带着一群专家&quot;，不是&quot;甩手掌柜&quot;。</li>
+<li>只用 GPT / Gemini 的人。这是 <strong>Built for Claude Code</strong> 的模板，移植到别的 harness 要改不少。</li>
+<li>追求 3A 级美术和深度 3D 的人。它产出的首个 build 是浏览器游戏，<code>prototypes/</code> 里的定位是&quot;先跑起来再长&quot;。</li>
+</ul>
+<h2 id="常见问题">常见问题
+</h2><p><strong>Q1: 它和&quot;AI 生成游戏&quot;的 Demo 有啥区别？</strong></p>
+<p>A: Demo 是一锤子买卖，生成完就结束。这是个<strong>模板仓库</strong>——你 clone 下来当项目起点，里面是 49 个 agent 定义、75 个 skill、14 条规则、15 个 hook，可以随便删改。游戏本体故意不放进去，README 原话是&quot;别人的游戏在你仓库里是 clutter，不是 evidence&quot;。</p>
+<p><strong>Q2: 49 个 agent 会一次全跑起来吗？账单会不会爆炸？</strong></p>
+<p>A: 不会一次全开。<code>/prototype</code> 走轻量路径，只动相关 skill；studio mode 也是按 feature 拉起对应小组。模型上只有 3 个 director 点名 Opus，其余多数继承你当前模型。但 README 没给 token 实测，真要估成本得自己跑。</p>
+<p><strong>Q3: 三个 rigor 档怎么选？</strong></p>
+<p>A: 默认 <code>minimal</code>，一个人/小项目别动它。项目长到约 9 个 story，<code>/next-step</code> 会建议升档，<code>/gate-check</code> 看到信号也会提。想精细控制就单独调六个底层旋钮（<code>workflow</code> / <code>docs.density</code> / <code>qa.level</code> / <code>story_granularity</code> / <code>review_mode</code> / <code>team.size</code>）。</p>
+<p><strong>Q4: 我在 macOS / Linux 上能用吗？通知能收到吗？</strong></p>
+<p>A: hook 和脚本在 macOS（bash 3.2、BSD 工具）和 Linux 都测过，用 POSIX 写法。但 <code>notify.sh</code> 是 Windows PowerShell toast，在其他平台是空操作——<strong>桌面通知目前只有 Windows 有</strong>。</p>
+<p><strong>Q5: 为什么 <code>standard</code> 档文档多反而排名低？是文档没用吗？</strong></p>
+<p>A: 作者的解释是多出的 29 份文档只买到可追溯性，没换来更好的游戏。样本只有六个游戏，别过度解读；但它至少说明&quot;流程重量&quot;和&quot;成品质量&quot;不成正比，值得每个想上重流程的团队警惕。</p>
+<p><strong>Q6: 我不想写游戏，这套 multi-agent 架构能搬到别的项目吗？</strong></p>
+<p>A: 能。它自称 template 不是 locked framework：agent 可增删、prompt 可改、skill 可调、rule 可加、hook 可调。把 <code>.claude/agents/</code> 和 <code>.claude/skills/</code> 换成你领域的分工，那套层级/编排/护栏逻辑是通用的。</p>
+<p><strong>Q7: 项目现在什么状态？还在维护吗？</strong></p>
+<p>A: GitHub API 显示 <code>pushed_at</code> 2026-11-09，最新 release <code>v1.3.0</code> 同日发布，此前 v1.2.0 在 10-19、v1.1.x 系列 9-10 月连续更新。创建 2026-02-12，半年多做到 4.2 万星、5564 fork。节奏算活跃。</p>
+<h2 id="相关阅读">相关阅读
+</h2><ul>
+<li><a class="link" href="/software/ai-wechat-minigame-full-flow/" >我用 Claude Code 开发了个微信小游戏，从 Prompt 到上线只花了 3 天</a></li>
+<li><a class="link" href="/ai/ai-agent-workflow-cost-ledger-finops/" >AI Agent 也要记账：别盯着 Token 单价，先算清一件事到底花了多少钱</a></li>
+<li><a class="link" href="/ai/cosh-rust-multi-agent-orchestrator-worktree-comparison/" >COSH：Rust 多 agent 编排与 worktree 隔离对比</a></li>
+<li><a class="link" href="/ai/otis-local-agent-vs-cloud-api-rmb-cost-ledger/" >Otis 本地 Agent vs 云端 API：一笔人民币成本账</a></li>
+</ul>
+
+</section>
+
+
+    <footer class="article-footer">
+    
+    <section class="article-tags">
+        
+            <a href="/tags/claude-code/">Claude-Code</a>
+        
+            <a href="/tags/ai-agent/">AI-Agent</a>
+        
+            <a href="/tags/game-dev/">Game-Dev</a>
+        
+            <a href="/tags/multi-agent/">Multi-Agent</a>
+        
+            <a href="/tags/skill/">Skill</a>
+        
+            <a href="/tags/workflow/">Workflow</a>
+        
+    </section>
+
+
+    </footer>
+
+
+    
+</article>
+
+    
+
+    
+
+<aside class="related-content--wrapper">
+    <h2 class="section-title">相关文章</h2>
+    <div class="related-content">
+        <div class="flex article-list--tile">
+            
+                
+<article class="">
+    <a href="/software/magpie-one-local-gateway-for-every-ai-coding-agent/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">Claude Code 用 Kimi、Codex 用 DeepSeek：一个本地网关把 80 个编程助手并成一套</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/ai/cosh-rust-multi-agent-orchestrator-worktree-comparison/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">Cosh：一个 Rust 写的 Agent 编排层，想同时跑 Claude、Codex、Goose 进同一个终端</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/tutorials/dashi-ppt-skill-ai-agent-editable-pptx-full-guide/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">让 AI Agent 直接给你交可改的 PPTX：dashi-ppt-skill 一周实测</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/ai/hi-ai-agent-real-cost-latency/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">跟 AI Agent 说一句 Hi 到底花多少钱？比 token 更贵的是等待</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/ai/wikipedia-68000-tokens-ai-agent-webfetch-cost/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">一个 Wikipedia 页面吃掉 68000 tokens：AI Agent 的网页读取成本黑洞</h2>
+        </div>
+    </a>
+</article>
+            
+        </div>
+    </div>
+</aside>
+
+     
+    
+        
+    <script src="//cdn.jsdelivr.net/npm/twikoo@1.6.44/dist/twikoo.all.min.js"></script>
+<div id="tcomment"></div>
+<style>
+    .twikoo {
+        background-color: var(--card-background);
+        border-radius: var(--card-border-radius);
+        box-shadow: var(--shadow-l1);
+        padding: var(--card-padding);
+    }
+    :root[data-scheme="dark"] {
+        --twikoo-body-text-color-main: rgba(255, 255, 255, 0.9);
+        --twikoo-body-text-color: rgba(255, 255, 255, 0.7);
+    }
+    .twikoo .el-input-group__prepend,
+    .twikoo .tk-action-icon,
+    .twikoo .tk-submit-action-icon,
+    .twikoo .tk-time,
+    .twikoo .tk-comments-no,
+    .twikoo .tk-comments-count {
+        color: var(--twikoo-body-text-color);
+    }
+    .twikoo .el-input__inner,
+    .twikoo .el-textarea__inner,
+    .twikoo .tk-preview-container,
+    .twikoo .tk-content,
+    .twikoo .tk-nick,
+    .twikoo .tk-send,
+    .twikoo .tk-comments-no,
+    .twikoo .el-input__count,
+    .twikoo .tk-submit-action-icon {
+        color: var(--twikoo-body-text-color-main)!important;
+    }
+    .twikoo .el-button{
+        color: var(--twikoo-body-text-color)!important;
+    }
+    .twikoo .el-input__count {
+        color: var(--twikoo-body-text-color) !important;
+    }
+    .OwO .OwO-body {
+        background-color: var(--body-background) !important;
+        color: var(--body-text-color) !important;
+    }
+</style><script>
+    document.addEventListener('DOMContentLoaded', function() {
+        
+        const pagePermalink = 'https:\/\/softon.top\/ai\/claude-code-game-studios-49-agent-studio\/'; 
+        const pageTitle = 'Claude Code 组了个 49 人的游戏工作室：我拆开看了它的分工、成本和一个反常识结论';
+
+        
+        twikoo.init({
+            envId: 'https:\/\/comment.softon.top',       
+            el: '#tcomment',lang: 'zh-CN',url: pagePermalink,          
+            title: pageTitle,
+            requiredFields: ['nick', 'mail']
+        });
+
+        
+        function initVisitorCount() {
+            
+            const visitorWrapper = document.querySelector('.twikoo-visitor-wrapper');
+            const countTag = visitorWrapper ? visitorWrapper.querySelector('#twikoo_visitors') : null;
+
+            
+            if (visitorWrapper && countTag) {
+                
+                visitorWrapper.style.display = 'flex';
+
+                
+                twikoo.getVisitorCount({ url: pagePermalink })
+                .then(count => {
+                    countTag.textContent = count || 0;
+                    
+                    twikoo.reportVisitor({ url: pagePermalink }).catch(err => {});
+                })
+                .catch(err => {
+                    console.log('Twikoo获取阅读数失败:', err);
+                    countTag.textContent = '0'; 
+                });
+            } else {
+                console.log('未匹配到阅读人数容器：');
+                console.log('文章URL:', pagePermalink);
+                console.log('页面中实际的data-article-url:', document.querySelector('.twikoo-visitor-wrapper')?.dataset.articleUrl);
+            }
+        }
+
+        
+        initVisitorCount();
+        setTimeout(initVisitorCount, 1000);
+    });
+</script>
+
+    
+
+    <footer class="site-footer">
+    <div class="container">
+        
+        <p>
+            © 2026 softon.top 
+        </p>
+
+        <p>
+            本站已稳定运行 345 天 11 小时 · 169 篇文章
+        </p>
+
+        
+        <p>
+            使用 <a href="https://gohugo.io/" target="_blank">Hugo</a> 构建  主题 <a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank">Stack</a> 由 Jimmy 设计 由 softon 魔改
+        </p>
+
+        
+        <p>
+            最近构建时间：2026-12-12 19:45:15 CST
+            <svg class="check-icon" width="16.8" height="16.8" viewBox="0 0 24 24" fill="none" stroke="#27ae60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 0.5rem; vertical-align: middle;">
+                <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+        </p>
+    </div>
+</footer>
+
+    
+
+
+
+<script type="module">
+    import gallery from '\/ts\/gallery.js';
+
+    const articleContent = document.querySelector('.article-content');
+    const shouldLoad = articleContent && (articleContent.querySelectorAll('figure').length > 0 || articleContent.querySelectorAll('img.gallery-image').length > 0);
+    
+    if (shouldLoad) {
+        gallery(articleContent);
+
+        const PhotoSwipeLightbox = (await import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe-lightbox.esm.min.js")).default;
+        const styleHref = "https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.css";
+
+        const styleTag = document.createElement('link');
+        styleTag.rel = 'stylesheet';
+        styleTag.href = styleHref;
+        document.head.appendChild(styleTag);
+
+        const lightbox = new PhotoSwipeLightbox({
+            gallerySelector: '.article-content',
+            childSelector: 'figure a.image-link',
+            pswpModule: () => import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.esm.min.js")
+        });
+        lightbox.init();
+    }
+</script>
+    
+
+            </main>
+        </div>
+        <script type="text/javascript" src="/ts/main.a9874b886ba5885c3b90eaadb84133e4536b0d9f0b3da4a2452850a81eb64f64.js" defer></script>
+<script>
+    (function () {
+        const customFont = document.createElement('link');
+        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
+
+        customFont.type = "text/css";
+        customFont.rel = "stylesheet";
+
+        document.head.appendChild(customFont);
+    }());
+</script>
+
+    </body>
+</html>

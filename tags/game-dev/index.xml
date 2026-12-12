@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Game-Dev on softon.top</title>
+		<link>https://softon.top/tags/game-dev/</link>
+		<description>Recent content in Game-Dev on softon.top</description>
+		<generator>Hugo</generator>
+		<language>zh-CN</language>
+		
+		
+		
+		
+			<lastBuildDate>Mon, 07 Dec 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="https://softon.top/tags/game-dev/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Claude Code 组了个 49 人的游戏工作室：我拆开看了它的分工、成本和一个反常识结论</title>
+				<link>https://softon.top/ai/claude-code-game-studios-49-agent-studio/</link>
+				<pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://softon.top/ai/claude-code-game-studios-49-agent-studio/</guid>
+				<description>&lt;p&gt;你刷到过一个&amp;quot;一句话描述游戏想法，AI 直接给你一个能玩的浏览器游戏&amp;quot;的项目吗？如果还没，先记住这个名字：&lt;strong&gt;Claude-Code-Game-Studios&lt;/strong&gt;。它在 GitHub 上 4.2 万星、5500 多 fork，MIT 协议，作者 Donchitos。我第一次看到时以为是又一个&amp;quot;AI 生成小游戏&amp;quot;的 Demo，点进去才发现——它不生成游戏，它生成一整个&lt;strong&gt;游戏公司&lt;/strong&gt;。&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;TL;DR&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;这不是&amp;quot;AI 帮你写游戏&amp;quot;的工具，而是一套把 Claude Code 变成 49 人工作室协作体系的模板：3 个导演 + 8 个部门主管 + 38 个专家，配 75 个 slash command skill。&lt;/li&gt;&#xA;&lt;li&gt;它把&amp;quot;要不要写文档&amp;quot;做成了一个旋钮 &lt;code&gt;modes.rigor&lt;/code&gt;（minimal / standard / full），默认 minimal。&lt;/li&gt;&#xA;&lt;li&gt;作者自曝对比数据：standard 档在写第一行游戏代码前产出了 30 份文档、耗时 58 分钟，结果盲评&lt;strong&gt;排最后&lt;/strong&gt;；minimal 档只写 1 页 brief，反而更受待见。&lt;/li&gt;&#xA;&lt;li&gt;它是 MIT 开源模板，可自由删改 agent、skill、规则——不是锁死的框架。&lt;/li&gt;&#xA;&lt;li&gt;不适合：想一键出游戏的纯小白（仍需自己判断和拍板）、以及不想碰 Claude Code 终端的人。&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;h2 id=&#34;这玩意儿到底是个啥&#34;&gt;这玩意儿到底是个啥？&#xA;&lt;/h2&gt;&lt;p&gt;先把定位说清楚，免得你按错预期打开它。&lt;/p&gt;&#xA;&lt;p&gt;官方 README 的第一句是：&lt;strong&gt;&amp;ldquo;Describe a game. Claude Code asks a few questions, writes a one-page brief, and builds a playable browser game from it.&amp;rdquo;&lt;/strong&gt;（描述一个游戏，Claude Code 问几个问题，写一页 brief，然后给你一个能玩的浏览器游戏。）&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>
