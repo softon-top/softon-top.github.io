@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Task-Manager on softon.top</title>
+		<link>https://softon.top/tags/task-manager/</link>
+		<description>Recent content in Task-Manager on softon.top</description>
+		<generator>Hugo</generator>
+		<language>zh-CN</language>
+		
+		
+		
+		
+			<lastBuildDate>Thu, 10 Dec 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="https://softon.top/tags/task-manager/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Argus：一个 Rust 写的 Windows 任务管理器，凭什么 3 个月冲到 1.1 万星？</title>
+				<link>https://softon.top/software/argus-rust-windows-task-manager-review/</link>
+				<pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://softon.top/software/argus-rust-windows-task-manager-review/</guid>
+				<description>&lt;p&gt;装机第一天，我干的第一件事往往是换任务管理器。&lt;/p&gt;&#xA;&lt;p&gt;不是系统自带不好用——它够用，但也就够用。你想知道&amp;quot;昨天下午三点卡了十分钟，到底是哪个进程在作妖&amp;quot;，它答不上来；你想把一个被占用的文件甩进窗口看谁占着，它没有；你想让 AI 帮你查一下当前内存为什么只剩 200MB，它更没这门。&lt;/p&gt;&#xA;&lt;p&gt;然后我刷到了 &lt;strong&gt;Argus&lt;/strong&gt;：Rust 写的，GPUI Kit 画界面，2026 年 9 月开源，到 12 月 10 日 GitHub 上 11763 星。我第一反应是&amp;quot;又一个 Electron 换皮&amp;quot;，点进去看了眼技术栈——Rust、原生 Windows 接口、GPUI。行，这个值得拆开看看。&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;TL;DR&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Argus 是 Rust + GPUI Kit 写的 Windows 10/11 原生任务管理器，不是 Electron，安装版约几十 MB 单文件级别&lt;/li&gt;&#xA;&lt;li&gt;真正有用的不是&amp;quot;界面好看&amp;quot;，是&lt;strong&gt;历史回溯&lt;/strong&gt;：点曲线任意时刻，看当时最忙的进程&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;文件占用&lt;/strong&gt;：拖个文件进窗口，列出占用它的进程，一键结束——Windows 用户刚需&lt;/li&gt;&#xA;&lt;li&gt;内置 &lt;strong&gt;MCP 服务&lt;/strong&gt;，本机 AI 客户端可只读查进程/性能/历史，默认关闭，权限边界写得很清楚&lt;/li&gt;&#xA;&lt;li&gt;已知坑：替换系统任务管理器走 &lt;code&gt;taskmgr.exe&lt;/code&gt; 的 IFEO 注册表，&lt;strong&gt;会被卡巴斯基/Malwarebytes 报毒&lt;/strong&gt;；厂商 NVMe/RST 驱动下不读磁盘温度和健康信息&lt;/li&gt;&#xA;&lt;li&gt;适合谁：想替代系统任务管理器、又愿意忍受一点折腾的 Windows 重度用户&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;h2 id=&#34;它到底比系统自带多给了什么&#34;&gt;它到底比系统自带多给了什么？&#xA;&lt;/h2&gt;&lt;p&gt;先给结论：&lt;strong&gt;多给的不是 UI，是&amp;quot;时间&amp;quot;和&amp;quot;归属&amp;quot;。&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;p&gt;系统任务管理器回答的是&amp;quot;现在谁在吃 CPU&amp;quot;。Argus 回答的是另外三类问题：&lt;/p&gt;&#xA;&lt;table&gt;&#xA;&#x9;&lt;thead&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;你想干的事&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;系统任务管理器&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;Argus&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/thead&gt;&#xA;&#x9;&lt;tbody&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;昨天下午卡了 10 分钟，那会儿谁在忙&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;做不到&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;历史页选时间范围，点曲线上任意时刻，下方列出该时段最忙进程&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;这个文件删不掉/被占用，谁占着&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;得另装 Unlocker 之类&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;拖文件进窗口，列出占用进程，可直接结束&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;哪个端口被谁监听，能不能断&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;命令行 &lt;code&gt;netstat -ano&lt;/code&gt;&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;连接页按端口搜，列出进程，可直接断开连接&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;进程按什么规则启动，能不能自动设优先级&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;没有&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;右键加规则，每次启动自动应用（优先级/效率模式）&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;让 AI 帮你查机器状态&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;没有&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;MCP 只读接口，进程/性能/历史/服务/启动项都能查&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&lt;p&gt;一句话：系统任务管理器是&lt;strong&gt;仪表盘&lt;/strong&gt;，Argus 想当&lt;strong&gt;行车记录仪 + 诊断仪&lt;/strong&gt;。&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

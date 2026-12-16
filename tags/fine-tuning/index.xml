@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Fine-Tuning on softon.top</title>
+		<link>https://softon.top/tags/fine-tuning/</link>
+		<description>Recent content in Fine-Tuning on softon.top</description>
+		<generator>Hugo</generator>
+		<language>zh-CN</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 15 Dec 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="https://softon.top/tags/fine-tuning/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Grad：把线上真实对话喂成 0.8B 小模型，模型路由成本能压到前沿模型的千分之一</title>
+				<link>https://softon.top/ai/grad-open-source-post-training-stack-production-traces/</link>
+				<pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://softon.top/ai/grad-open-source-post-training-stack-production-traces/</guid>
+				<description>&lt;p&gt;上周我在做一个模型路由的需求：同样一句&amp;quot;帮我查下账单&amp;quot;，扔给 Haiku 够用，扔给 Sonnet 就是烧钱。手工写规则分到后面全是补丁，于是开始找&amp;quot;能不能让模型自己学会该派谁&amp;quot;的工具。翻了一圈 TRL、verl、prime-rl，要么得自己拼训练脚手架，要么按 GPU 小时付费还得跟 ML 工程师解释半天。直到这周在 HN 上看到 Grad——191 分、当天 Show HN 第一，README 第一行就写着 &lt;code&gt;Turn production traces into small models that do one job well&lt;/code&gt;。&lt;/p&gt;&#xA;&lt;p&gt;看完官方文档我把它的定位想清楚了：&lt;strong&gt;Grad 不是又一个 fine-tuning 库，它是一台&amp;quot;把线上日志蒸馏成专用小模型&amp;quot;的流水线&lt;/strong&gt;。这活儿和传统微调最大的区别是——你的训练数据不是人工标的问答对，而是你系统里已经产生的真实调用记录。&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;TL;DR&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Grad 用生产 trace 训 100M–27B 的小模型，专做路由、分类、判断这类&amp;quot;一个活儿干好&amp;quot;的任务，官方称成本可达前沿模型的 1/100–1/1000&lt;/li&gt;&#xA;&lt;li&gt;内置 Router / DecisionModel / SFT 三类 recipe，另有一组自定义 Trainer API（GRPO、DAPO、Dr.GRPO、GKD、SDFT）&lt;/li&gt;&#xA;&lt;li&gt;HN 上两位作者给出的经验门槛：路由约 500–1000 条 trace 起步，决策模型要几千条；2–3k 条能跑出可用结果&lt;/li&gt;&#xA;&lt;li&gt;真正难的不是训练，是数据漂移和 reward hacking——作者自己在 HN 评论区承认&amp;quot;这部分很费人力&amp;quot;&lt;/li&gt;&#xA;&lt;li&gt;自托管只依赖 Postgres + S3 + Redis，权重可下载走 vLLM/SGLang，不被平台锁死&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;h2 id=&#34;grad-到底在解决什么问题&#34;&gt;Grad 到底在解决什么问题？&#xA;&lt;/h2&gt;&lt;p&gt;先说清楚它瞄准的场景。你有一个调用量不小的 LLM 应用，现状大概是这样：&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

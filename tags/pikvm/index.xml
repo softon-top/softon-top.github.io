@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>PiKVM on softon.top</title>
+		<link>https://softon.top/tags/pikvm/</link>
+		<description>Recent content in PiKVM on softon.top</description>
+		<generator>Hugo</generator>
+		<language>zh-CN</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 01 Dec 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="https://softon.top/tags/pikvm/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>家里那台机器崩了，我在咖啡馆把它从 BIOS 救回来：PiKVM 上手选型与避坑</title>
+				<link>https://softon.top/tutorials/pikvm-raspberry-pi-ip-kvm-diy-home-lab/</link>
+				<pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://softon.top/tutorials/pikvm-raspberry-pi-ip-kvm-diy-home-lab/</guid>
+				<description>&lt;p&gt;周五晚上十点，你接到告警：家里的 NAS 挂了。人还在公司，机器在客厅。你打开远程桌面，连不上；打开 SSH，超时。那台机器现在是一块通电的砖——&lt;strong&gt;操作系统已经不在了，所有跑在系统里的&amp;quot;远程控制&amp;quot;也就跟着没了&lt;/strong&gt;。&lt;/p&gt;&#xA;&lt;p&gt;这时候你需要的不是 another 远程桌面 App，而是一条绕开操作系统的通道。PiKVM 就是干这个的：一块树莓派，插在目标机器的 HDMI 和 USB 上，把画面、键鼠、电源全接到硬件层。系统死不死跟你没关系，你照样能进 BIOS、改启动项、挂一个 ISO 把系统重装回去。&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;TL;DR&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;PiKVM 是开源的树莓派 IP-KVM，GitHub &lt;code&gt;pikvm/pikvm&lt;/code&gt; 目前约 10.5k stars，GPL-3.0 协议，2019 年立项，仍在活跃更新。&lt;/li&gt;&#xA;&lt;li&gt;它工作在硬件层：HDMI 采集画面、USB 模拟键鼠、可选 ATX 电路板控电源，&lt;strong&gt;与被控机 OS 是否存活无关&lt;/strong&gt;。&lt;/li&gt;&#xA;&lt;li&gt;官方口径端到端延迟 35-50ms，自称市面最低；内部采集+编码实测约 31ms（官方 profiling 工具 &lt;code&gt;ustreamer-dump&lt;/code&gt; 数据）。&lt;/li&gt;&#xA;&lt;li&gt;版本别乱买：成品选 V4 Mini/Plus，DIY 只推荐 V2（树莓派 4），&lt;strong&gt;树莓派 5 官方明确不推荐&lt;/strong&gt;。&lt;/li&gt;&#xA;&lt;li&gt;DIY 成本大致 $30-$100，官方称比 $500 级商用 IP-KVM 便宜；坑集中在供电、视频采集方案、ATX 选型三处。&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;h2 id=&#34;为什么-os-层面的远程控制会失灵&#34;&gt;为什么 OS 层面的远程控制会失灵？&#xA;&lt;/h2&gt;&lt;p&gt;先把一个常见误区掐掉：&lt;strong&gt;远程控制分两层，大多数人只用到了上面那层。&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;table&gt;&#xA;&#x9;&lt;thead&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;层&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;代表&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;依赖被控机 OS&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;OS 崩了还能用吗&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/thead&gt;&#xA;&#x9;&lt;tbody&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;应用层&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;SSH、RDP、VNC、向日葵、ToDesk&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;是&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;❌ 全废&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;带外层（out-of-band）&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;IPMI、iDRAC、PiKVM&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;否&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;✅ 能进 BIOS&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&lt;p&gt;向日葵、droidVNC-NG 这类工具很好用，但它们本质上是&amp;quot;让另一台设备通过网络操作这台机器的系统&amp;quot;。系统蓝屏、引导失败、内核 panic、装系统装到一半断了——这些恰恰是最需要远程介入的时刻，应用层工具恰好全部失效。&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

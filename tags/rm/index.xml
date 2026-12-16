@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Rm on softon.top</title>
+		<link>https://softon.top/tags/rm/</link>
+		<description>Recent content in Rm on softon.top</description>
+		<generator>Hugo</generator>
+		<language>zh-CN</language>
+		
+		
+		
+		
+			<lastBuildDate>Sun, 29 Nov 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="https://softon.top/tags/rm/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>rm 手滑一次就没了？我用 trash-cli 给命令行装了回收站</title>
+				<link>https://softon.top/tutorials/trash-cli-command-line-recycle-bin-safe-rm-alternative/</link>
+				<pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
+				<guid>https://softon.top/tutorials/trash-cli-command-line-recycle-bin-safe-rm-alternative/</guid>
+				<description>&lt;p&gt;你有没有过这种时刻：&lt;code&gt;rm -rf&lt;/code&gt; 敲下去，回车，然后盯着屏幕愣半秒——路径是不是少打了一层目录？&lt;/p&gt;&#xA;&lt;p&gt;终端里的 &lt;code&gt;rm&lt;/code&gt; 是单程票。它不像访达、不像资源管理器，删掉的东西还能从回收站里捞回来。命令行的删除是&lt;strong&gt;真删除&lt;/strong&gt;，没有缓冲区，没有确认，没有「撤销」键。我见过有人把 &lt;code&gt;rm -rf /path/to/data/&lt;/code&gt; 敲成 &lt;code&gt;rm -rf /path/to/data *&lt;/code&gt;，中间多了一个空格。多那个空格，删的就是整个父目录。&lt;/p&gt;&#xA;&lt;p&gt;&lt;code&gt;trash-cli&lt;/code&gt; 就是给命令行补这个回收站的。它把「删除」改写成「移动」，文件还在，只是换了个地方。&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;TL;DR&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;code&gt;trash-cli&lt;/code&gt; 是 FreeDesktop.org 回收站规范的命令行实现，Python 写的，约 4.6k star，GPL-2.0-or-later&lt;/li&gt;&#xA;&lt;li&gt;五个命令覆盖全生命周期：&lt;code&gt;trash-put&lt;/code&gt; 放入、&lt;code&gt;trash-list&lt;/code&gt; 列出、&lt;code&gt;trash-restore&lt;/code&gt; 恢复、&lt;code&gt;trash-empty&lt;/code&gt; 清空、&lt;code&gt;trash-rm&lt;/code&gt; 精确删除&lt;/li&gt;&#xA;&lt;li&gt;它和桌面共用同一个回收站桶：命令行删的文件，在访达里也能看到；访达删的，命令行也能恢复&lt;/li&gt;&#xA;&lt;li&gt;脚本里把 &lt;code&gt;rm&lt;/code&gt; 换成 &lt;code&gt;trash-put&lt;/code&gt;，是成本最低、收益最高的安全改造&lt;/li&gt;&#xA;&lt;li&gt;&lt;code&gt;trash-empty 30&lt;/code&gt; 配合 cron，能让回收站像 macOS 一样 30 天自动清空，不会无限膨胀&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;h2 id=&#34;为什么命令行的删除这么危险&#34;&gt;为什么命令行的删除这么危险？&#xA;&lt;/h2&gt;&lt;p&gt;图形界面之所以让人安心，是因为它假设你会犯错。回收站是一个「时间窗口」——删掉的东西先寄放 30 天，期间反悔了还能拿回来。这个设计本质上承认了一件事：&lt;strong&gt;人类的操作是不可靠的&lt;/strong&gt;。&lt;/p&gt;&#xA;&lt;p&gt;命令行反着来。它假设你输入的每一个字符都是深思熟虑的，所以删除即刻生效、不可逆。这套假设在批量操作、管道拼接、变量替换的场景下会失效。你写的是 &lt;code&gt;$DIR/data/&lt;/code&gt;，实际传进来的 &lt;code&gt;$DIR&lt;/code&gt; 是空的，命令就变成 &lt;code&gt;rm -rf /data/&lt;/code&gt;。&lt;/p&gt;&#xA;&lt;p&gt;我踩过的坑里，最常见的是两类：一是路径拼错，二是通配符范围超预期。前者是手滑，后者是逻辑漏洞。两者的共同点是：&lt;strong&gt;在你意识到之前，文件已经没了&lt;/strong&gt;。&lt;/p&gt;&#xA;&lt;p&gt;&lt;code&gt;trash-cli&lt;/code&gt; 的思路不是阻止你删，而是把「删」变成「移」。文件从原位移到 &lt;code&gt;~/.local/share/Trash/files/&lt;/code&gt;，同时生成一份 &lt;code&gt;.trashinfo&lt;/code&gt; 记录原始路径、删除时间、权限。想恢复，读这份记录，把文件挪回去。&lt;/p&gt;&#xA;&lt;p&gt;这个规范不是 trash-cli 发明的。它是 FreeDesktop.org 定的 &lt;a class=&#34;link&#34; href=&#34;https://specifications.freedesktop.org/trash/latest&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;&#xA;    &gt;Trash Specification&lt;/a&gt;，GNOME、KDE 的回收站都遵循同一套。所以 trash-cli 和桌面环境操作的是同一个桶——你在终端删的，打开访达能看见；在访达删的，终端也能恢复。&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

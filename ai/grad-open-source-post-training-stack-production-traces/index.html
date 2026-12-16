@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr">
+    <head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="Grad 是 HN 热度第一的开源 post-training 栈：用生产 trace 训 100M-27B 小模型做路由与决策。本文拆清它和 TRL/verl/Tinker 的分层差异，算 2000 条 trace 值多少钱，并点出真正的坑不是训练而是数据漂移与 reward hacking。">
+<title>Grad：把线上真实对话喂成 0.8B 小模型，模型路由成本能压到前沿模型的千分之一</title>
+
+<link rel='canonical' href='https://softon.top/ai/grad-open-source-post-training-stack-production-traces/'>
+
+<link rel="stylesheet" href="/scss/style.min.7bd43d5609ec0d58c7297a8516c4de7f50411e61297476547230ad78c727e328.css"><meta property='og:title' content="Grad：把线上真实对话喂成 0.8B 小模型，模型路由成本能压到前沿模型的千分之一">
+<meta property='og:description' content="Grad 是 HN 热度第一的开源 post-training 栈：用生产 trace 训 100M-27B 小模型做路由与决策。本文拆清它和 TRL/verl/Tinker 的分层差异，算 2000 条 trace 值多少钱，并点出真正的坑不是训练而是数据漂移与 reward hacking。">
+<meta property='og:url' content='https://softon.top/ai/grad-open-source-post-training-stack-production-traces/'>
+<meta property='og:site_name' content='softon.top'>
+<meta property='og:type' content='article'><meta property='article:section' content='Ai' /><meta property='article:tag' content='llm' /><meta property='article:tag' content='post-training' /><meta property='article:tag' content='model-router' /><meta property='article:tag' content='fine-tuning' /><meta property='article:tag' content='open-source' /><meta property='article:published_time' content='2026-12-15T00:00:00&#43;00:00'/><meta property='article:modified_time' content='2026-12-15T00:00:00&#43;00:00'/>
+<meta name="twitter:title" content="Grad：把线上真实对话喂成 0.8B 小模型，模型路由成本能压到前沿模型的千分之一">
+<meta name="twitter:description" content="Grad 是 HN 热度第一的开源 post-training 栈：用生产 trace 训 100M-27B 小模型做路由与决策。本文拆清它和 TRL/verl/Tinker 的分层差异，算 2000 条 trace 值多少钱，并点出真正的坑不是训练而是数据漂移与 reward hacking。"><link rel="stylesheet" href="/css/custom.min.9e314d7b687bd5169cb141809fcb10f0199174e2debe09f7e4a9b7612da42a20.css" integrity="sha256-njFNe2h71RacsUGAn8sQ8BmRdOLevgn35Km3YS2kKiA=">
+
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7d178d65133f4c608043f716f6d7c313"}'></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "\"Grad：把线上真实对话喂成 0.8B 小模型，模型路由成本能压到前沿模型的千分之一\"",
+  "description": "\"Grad 是 HN 热度第一的开源 post-training 栈：用生产 trace 训 100M-27B 小模型做路由与决策。本文拆清它和 TRL/verl/Tinker 的分层差异，算 2000 条 trace 值多少钱，并点出真正的坑不是训练而是数据漂移与 reward hacking。\"",
+  "url": "\"https://softon.top/ai/grad-open-source-post-training-stack-production-traces/\"",
+  "datePublished": "2026-12-15T00:00:00Z",
+  "dateModified": "2026-12-15T00:00:00Z",
+  "inLanguage": "\"zh-CN\"",
+  "author": {
+    "@type": "Person",
+    "name": "\"softon\"",
+    "url": "\"https://softon.top\""
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "\"softon.top\"",
+    "url": "\"https://softon.top\""
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "\"https://softon.top/ai/grad-open-source-post-training-stack-production-traces/\""
+  },
+  "keywords": "\"llm, post-training, model-router, fine-tuning, open-source\"",
+  "articleSection": "\"ai\""
+}
+</script><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "\"https://softon.top\""
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "\"ai\"",
+      "item": "https:\/\/softon.top/ai/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "\"Grad：把线上真实对话喂成 0.8B 小模型，模型路由成本能压到前沿模型的千分之一\"",
+      "item": "\"https://softon.top/ai/grad-open-source-post-training-stack-production-traces/\""
+    }
+  ]
+}
+</script>
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            if(!localStorage.getItem(colorSchemeKey)){
+                localStorage.setItem(colorSchemeKey, "auto");
+            }
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+            
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="切换菜单">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header>
+        
+        
+        <div class="site-meta">
+            <h1 class="site-name"><a href="/">softon.top</a></h1>
+            <h2 class="site-description"></h2>
+        </div>
+    </header><ol class="menu" id="main-menu">
+        
+        
+        
+        <li >
+            <a href='/' >
+                
+                
+                
+                <span>首页</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/ai/' >
+                
+                
+                
+                <span>AI观察</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/software/' >
+                
+                
+                
+                <span>软件推荐</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/tutorials/' >
+                
+                
+                
+                <span>实践手记</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/about/' >
+                
+                
+                
+                <span>关于</span>
+            </a>
+        </li>
+        
+        <li class="menu-bottom-section">
+            <ol class="menu">
+
+                
+                    <li id="dark-mode-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="8" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="16" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <span>暗色模式</span>
+                    </li>
+                
+            </ol>
+        </li>
+    </ol>
+</aside>
+
+    <aside class="sidebar right-sidebar sticky">
+        
+            
+                
+    <section class="widget archives">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-list"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l11 0" /><path d="M9 12l11 0" /><path d="M9 18l11 0" /><path d="M5 6l0 .01" /><path d="M5 12l0 .01" /><path d="M5 18l0 .01" /></svg>
+        </div>
+        <h2 class="widget-title section-title">文章大纲</h2>
+        
+        <div class="widget--toc">
+            <nav class="toc-nav" id="TableOfContents">
+                
+  <ul>
+    <li><a href="#grad-到底在解决什么问题">Grad 到底在解决什么问题？</a></li>
+    <li><a href="#grad-vs-trl--verl--tinker差在哪一层">Grad vs TRL / verl / Tinker：差在哪一层？</a></li>
+    <li><a href="#一条-trace-值多少钱我算了下账">一条 trace 值多少钱？我算了下账</a></li>
+    <li><a href="#真正会咬人的三个坑">真正会咬人的三个坑</a></li>
+    <li><a href="#自托管这块我给好评">自托管这块，我给好评</a></li>
+    <li><a href="#常见问题">常见问题</a></li>
+    <li><a href="#相关阅读">相关阅读</a></li>
+  </ul>
+
+            </nav>
+        </div>
+    </section>
+
+            
+        
+            
+                
+            
+        
+            
+                
+            
+        
+            
+                <section class="widget tagCloud">
+    <div class="widget-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-tag" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11 3L20 12a1.5 1.5 0 0 1 0 2L14 20a1.5 1.5 0 0 1 -2 0L3 11v-4a4 4 0 0 1 4 -4h4" />
+  <circle cx="9" cy="9" r="2" />
+</svg>
+
+
+
+    </div>
+    <h2 class="widget-title section-title">标签云</h2>
+
+    <div class="tagCloud-tags">
+        
+            <a href="/tags/ai-agent/">
+                AI Agent
+            </a>
+        
+            <a href="/tags/claude-code/">
+                Claude-Code
+            </a>
+        
+            <a href="/tags/windows/">
+                Windows
+            </a>
+        
+            <a href="/tags/openclaw/">
+                OpenClaw
+            </a>
+        
+            <a href="/tags/%E5%BC%80%E6%BA%90/">
+                开源
+            </a>
+        
+            <a href="/tags/mcp/">
+                MCP
+            </a>
+        
+            <a href="/tags/%E5%BC%80%E6%BA%90%E5%B7%A5%E5%85%B7/">
+                开源工具
+            </a>
+        
+            <a href="/tags/ai%E7%BC%96%E7%A8%8B/">
+                AI编程
+            </a>
+        
+            <a href="/tags/codex/">
+                Codex
+            </a>
+        
+            <a href="/tags/homelab/">
+                Homelab
+            </a>
+        
+    </div>
+</section>
+
+            
+        
+    </aside>
+
+
+            <main class="main full-width">
+    <article class="main-article">
+    <div class="article-details">
+    
+    <header class="article-category">
+        
+            
+            
+            
+            <a href="/categories/ai/" style="background-color: hsl(185, 60%, 84%); color: hsl(185, 60%, 15%);">
+                AI观察
+            </a>
+        
+    </header>
+    
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            <a href="/ai/grad-open-source-post-training-stack-production-traces/">Grad：把线上真实对话喂成 0.8B 小模型，模型路由成本能压到前沿模型的千分之一</a>
+        </h2>
+        
+    </div>
+
+    
+    
+    
+    
+    <footer class="article-time" style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+        
+            <div style="display: flex; align-items: center; gap: 4px;">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                <time class="article-time--published" datetime='2026-12-15T00:00:00Z'>
+                    2026-12-15，星期二</time>
+            </div>
+        
+
+        <div style="display: flex; align-items: center; gap: 4px;">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+                <span>阅读时长：9分钟</span>
+            </div>
+        
+
+        <div class="twikoo-visitor-wrapper" 
+             style="display: none; align-items: center; gap: 4px;"
+             data-article-url="https://softon.top/ai/grad-open-source-post-training-stack-production-traces/">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+    <path d="M2 12s3 -7 10 -7s10 7 10 7s-3 7 -10 7s-10 -7 -10 -7" />
+    <circle cx="12" cy="12" r="2" />
+</svg>
+
+            <span>阅读人数：<span id="twikoo_visitors">0</span></span>
+        </div>
+    </footer>
+    
+
+    
+</div>
+
+
+    
+    <aside class="article-toc">
+        <details>
+            <summary>
+                <div class="article-toc-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-right"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg>
+                    <span>文章大纲</span>
+                </div>
+            </summary>
+            <nav class="toc-nav">
+                
+  <ul>
+    <li><a href="#grad-到底在解决什么问题">Grad 到底在解决什么问题？</a></li>
+    <li><a href="#grad-vs-trl--verl--tinker差在哪一层">Grad vs TRL / verl / Tinker：差在哪一层？</a></li>
+    <li><a href="#一条-trace-值多少钱我算了下账">一条 trace 值多少钱？我算了下账</a></li>
+    <li><a href="#真正会咬人的三个坑">真正会咬人的三个坑</a></li>
+    <li><a href="#自托管这块我给好评">自托管这块，我给好评</a></li>
+    <li><a href="#常见问题">常见问题</a></li>
+    <li><a href="#相关阅读">相关阅读</a></li>
+  </ul>
+
+            </nav>
+        </details>
+    </aside>
+    
+
+    <section class="article-content">
+    
+    
+    <p>上周我在做一个模型路由的需求：同样一句&quot;帮我查下账单&quot;，扔给 Haiku 够用，扔给 Sonnet 就是烧钱。手工写规则分到后面全是补丁，于是开始找&quot;能不能让模型自己学会该派谁&quot;的工具。翻了一圈 TRL、verl、prime-rl，要么得自己拼训练脚手架，要么按 GPU 小时付费还得跟 ML 工程师解释半天。直到这周在 HN 上看到 Grad——191 分、当天 Show HN 第一，README 第一行就写着 <code>Turn production traces into small models that do one job well</code>。</p>
+<p>看完官方文档我把它的定位想清楚了：<strong>Grad 不是又一个 fine-tuning 库，它是一台&quot;把线上日志蒸馏成专用小模型&quot;的流水线</strong>。这活儿和传统微调最大的区别是——你的训练数据不是人工标的问答对，而是你系统里已经产生的真实调用记录。</p>
+<blockquote>
+<p><strong>TL;DR</strong></p>
+<ul>
+<li>Grad 用生产 trace 训 100M–27B 的小模型，专做路由、分类、判断这类&quot;一个活儿干好&quot;的任务，官方称成本可达前沿模型的 1/100–1/1000</li>
+<li>内置 Router / DecisionModel / SFT 三类 recipe，另有一组自定义 Trainer API（GRPO、DAPO、Dr.GRPO、GKD、SDFT）</li>
+<li>HN 上两位作者给出的经验门槛：路由约 500–1000 条 trace 起步，决策模型要几千条；2–3k 条能跑出可用结果</li>
+<li>真正难的不是训练，是数据漂移和 reward hacking——作者自己在 HN 评论区承认&quot;这部分很费人力&quot;</li>
+<li>自托管只依赖 Postgres + S3 + Redis，权重可下载走 vLLM/SGLang，不被平台锁死</li>
+</ul>
+</blockquote>
+<h2 id="grad-到底在解决什么问题">Grad 到底在解决什么问题？
+</h2><p>先说清楚它瞄准的场景。你有一个调用量不小的 LLM 应用，现状大概是这样：</p>
+<ul>
+<li>80% 的请求其实是小任务（分类、抽取、路由），但你全扔给了最贵的那台</li>
+<li>你想省 token，又不敢直接把大请求降级，怕质量崩</li>
+<li>你自己拿 verl 跑 GRPO，跑了三天发现 eval 和 train 用了同一批题，分数虚高</li>
+</ul>
+<p>Grad 的做法是把这件事拆成两层：<strong>recipe</strong> 负责常见任务形态（路由、决策、SFT），<strong>Trainer API</strong> 留给需要自己写训练循环的人。前者像&quot;预置菜谱&quot;，后者像&quot;开放式厨房&quot;。官方文档里有一句我特别认同的话：默认值我们替你调过了，但每一样都能改，也可以交给 agent 去改。</p>
+<p>这决定了它的用户画像——不是搞基础研究的 ML 工程师，而是<strong>后端/全栈出身、想让 AI 落地但不想养一个算法团队的开发者</strong>。HN 评论区里作者 james_impliu 说得更直白：</p>
+<blockquote>
+<p>plan is to focus on developers instead of ml people - like how PostHog focuses on developers instead of the many roles later that appear</p>
+</blockquote>
+<h2 id="grad-vs-trl--verl--tinker差在哪一层">Grad vs TRL / verl / Tinker：差在哪一层？
+</h2><p>这几个东西经常被混为一谈，但不在同一个抽象层。</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>维度</th>
+					<th>TRL (HF)</th>
+					<th>verl</th>
+					<th>Tinker</th>
+					<th>Grad</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>定位</td>
+					<td>训练库/工具箱</td>
+					<td>分布式 RL 框架</td>
+					<td>训练即服务</td>
+					<td>post-training 应用栈</td>
+			</tr>
+			<tr>
+					<td>你要写的代码</td>
+					<td>训练循环、数据处理、reward 函数</td>
+					<td>集群配置、rollout 对接</td>
+					<td>少量</td>
+					<td>几乎不用（recipe）或 Trainer API</td>
+			</tr>
+			<tr>
+					<td>数据来源</td>
+					<td>自己准备</td>
+					<td>自己准备</td>
+					<td>自己准备</td>
+					<td>直接吃 Langfuse / Braintrust / PostHog trace</td>
+			</tr>
+			<tr>
+					<td>计费方式</td>
+					<td>无（自己的卡）</td>
+					<td>无（自己的卡）</td>
+					<td>按 GPU 小时加价</td>
+					<td>云版按训练时长，或自托管</td>
+			</tr>
+			<tr>
+					<td>最小可用数据量</td>
+					<td>无保证</td>
+					<td>无保证</td>
+					<td>无保证</td>
+					<td>官方/社区给出门槛参考</td>
+			</tr>
+			<tr>
+					<td>产出物</td>
+					<td>adapter 权重</td>
+					<td>adapter 权重</td>
+					<td>模型</td>
+					<td>LoRA 权重，可直接 deploy</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>一句话总结：TRL/verl 是&quot;给你零件&quot;，Tinker 是&quot;卖你算力和脚手架&quot;，Grad 是&quot;你给 trace，我还你一个能干活的模型&quot;。</p>
+<h2 id="一条-trace-值多少钱我算了下账">一条 trace 值多少钱？我算了下账
+</h2><p>Grad 的 Quickstart 里有组数字挺有意思：拿 0.8B 的 Qwen 3.5，SFT 两个 epoch，<code>--plan</code> 估出来约 <strong>$0.02</strong>。文档原话是&quot;This run would cost about $0.02, covered from your free credits&quot;。</p>
+<p>但真正的账不在训练费，而在<strong>部署后的单位成本</strong>。README 里写小型模型相对 Astra/Fable 这类前沿模型&quot;often being 100-1000x cheaper&quot;。这个倍数我不是照抄——把它拆开看更实在：</p>
+<ul>
+<li><strong>路由场景</strong>：一次请求先过 0.8B 路由器（成本近乎为零），再把请求派给 Haiku 或 Sonnet。你为每个请求多付的是路由器的钱，省下的是本不该给 Sonnet 的那部分</li>
+<li><strong>分类/安全场景</strong>：用 0.8B 替代 70B 做第一道筛子，能滤掉多少比例决定了回本速度</li>
+<li><strong>离线评估</strong>：这是 Grad 官方文档没细讲、但我觉得最值的用法——拿小模型批量标注，再抽样人工复核</li>
+</ul>
+<p>关键在于&quot;100-1000x&quot;这种说法天然带立场，实际倍率取决于你的请求结构和质量底线。我建议的算法是：<strong>先算&quot;每个请求平均 token 数 × 你的日请求量&quot;，再对比降配前后的单位价格</strong>，别被倍数带节奏。</p>
+<h2 id="真正会咬人的三个坑">真正会咬人的三个坑
+</h2><p>这部分是我最想在 HN 讨论之外补上的，因为官方文档写得太平滑了。</p>
+<p><strong>第一，数据漂移比数据量更致命。</strong> HN 用户 yeestwind 的回复说得最好：</p>
+<blockquote>
+<p>a model trained on last quarter&rsquo;s traces keeps confidently answering like last quarter&rsquo;s product. Hold out traces by date instead of randomly</p>
+</blockquote>
+<p>翻译成人话：你要是随机切分训练/测试集，测试集会显得很美好，上线后第一个月就开始答非所问。正确做法是<strong>按日期留出最新一段做验证</strong>，看它在&quot;未来的数据&quot;上掉多少。</p>
+<p><strong>第二，重复 trace 会喂出记忆机器。</strong> 同一位网友提到&quot;一万多条几乎一样的 happy path，模型只会背那一条&quot;。生产 trace 天然分布不均——热门路径被反复触发，长尾几乎没样本。所以导入前必须做一次<strong>去重+多样性采样</strong>，这一步 Grad 目前没有自动帮你做。</p>
+<p><strong>第三，reward hacking 很难抓。</strong> HN 用户 zealous1 的问题直指要害：eval leakage 和 noisy judge 会悄悄把你辛苦训出来的模型带偏。作者在回复里承认做 RL 时，&ldquo;清理 trace 以生成任务&quot;非常耗人力，而且产出比不高——他们想把工具做出来但还没发。也就是说：<strong>现在用 Grad 做 RL recipe，数据清洗的活儿主要还得你自己扛</strong>。</p>
+<h2 id="自托管这块我给好评">自托管这块，我给好评
+</h2><p>很多&quot;开源&quot;项目只是 CLI 开源，服务端还是人家的。Grad 的自托管页明确写了：所有 prompt、trace、checkpoint、权重都留在你自己的基础设施里，外部依赖只有 PostgreSQL、S3（或兼容对象存储）和 Redis。云版和自托管跑的是同一套开源项目，权重永远可以下载带走，用 vLLM 或 SGLang 自己起服务。</p>
+<p>这个&quot;不锁死&quot;的设计我觉得比 770 star 更值得写进文章。你在它上面积累的数据和权重都是可迁移资产，而不是平台存款。</p>
+<h2 id="常见问题">常见问题
+</h2><p><strong>Q1: Grad 和 Ollama 这种本地推理工具有关系吗？</strong></p>
+<p>A: 没有。Ollama 解决&quot;怎么跑模型&rdquo;，Grad 解决&quot;怎么造模型&quot;。两者能串起来——Grad 训出的 LoRA 用 vLLM/SGLang 起服务，和 Ollama 是同一层的消费方。</p>
+<p><strong>Q2: 我没有 GPU，能用吗？</strong></p>
+<p>A: 能。本地开发栈自带 tiny-qwen3、tiny-bert 测试模型，纯 CPU 可跑通全流程（大模型也能跑但很慢）。真要训练可以直接用 Gradiated Cloud，或者自己的 H100/B200。</p>
+<p><strong>Q3: 训练数据要多少才够？</strong></p>
+<p>A: HN 上两位作者给的参考：模型路由约 500–1000 条 trace 起步，决策模型要几千条，2–3k 条能出可用结果。但这只是起点，数据多样性和分布比数量更关键。</p>
+<p><strong>Q4: 我的场景适合用哪个 recipe？</strong></p>
+<p>A: 要在多个模型间选最便宜的合格者→RouterRecipe；要做结构化 yes/no/分类判断→DecisionModelRecipe；有明确输入输出示例→SFTRecipe。都不合身就上 Trainer API 自己写循环。</p>
+<p><strong>Q5: 数据安全怎么处理？</strong></p>
+<p>A: 作者说流程是先脚本剥 PII，再用模型把名词替换成随机名字，RL 场景还会基于这些 trace 造新任务。注意第二步有个已知难点：同一个实体在同一条 trace 里被换成不同名字会让 trace 变得不可理解，他们正在做工具解决。</p>
+<p><strong>Q6: 为什么是 TypeScript 写的？</strong></p>
+<p>A: 仓库主语言确实是 TypeScript，SDK 覆盖 Python/TypeScript/Go/Rust 四种。CLI 本身设计成对 agent 友好——所有命令支持 <code>--json</code>，内置 <code>grad docs list</code>。</p>
+<p><strong>Q7: 现在上车合适吗？</strong></p>
+<p>A: 项目还在 beta，README 明说 API、CLI 参数、recipe 都可能变。如果你手上有明确的&quot;降本/分类&quot;场景且能接受返工成本，值得试；如果只是想学 post-training，TRL 的文档更成熟。</p>
+<h2 id="相关阅读">相关阅读
+</h2><ul>
+<li><a class="link" href="/ai/jev-judgment-model-choice-score-noul-real-test/" >不会聊天、不写代码，Jev 把判断压缩成一个数字：我跑了一下午，只花 8 美分</a></li>
+<li><a class="link" href="/ai/loongforge-baidu-open-source-training-framework-gpu-xpu/" >百度开源 LoongForge：一套代码同时跑 NVIDIA 和昆仑芯，多模态训练提速 45%</a></li>
+<li><a class="link" href="/ai/ai-agent-workflow-cost-ledger-finops/" >AI Agent 也要记账：别盯着 Token 单价，先算清一件事到底花了多少钱</a></li>
+<li><a class="link" href="/ai/hi-ai-agent-real-cost-latency/" >跟 AI Agent 说一句 Hi 到底花多少钱？比 token 更贵的是等待</a></li>
+</ul>
+
+</section>
+
+
+    <footer class="article-footer">
+    
+    <section class="article-tags">
+        
+            <a href="/tags/llm/">LLM</a>
+        
+            <a href="/tags/post-training/">Post-Training</a>
+        
+            <a href="/tags/model-router/">Model-Router</a>
+        
+            <a href="/tags/fine-tuning/">Fine-Tuning</a>
+        
+            <a href="/tags/open-source/">Open-Source</a>
+        
+    </section>
+
+
+    </footer>
+
+
+    
+</article>
+
+    
+
+    
+
+<aside class="related-content--wrapper">
+    <h2 class="section-title">相关文章</h2>
+    <div class="related-content">
+        <div class="flex article-list--tile">
+            
+                
+<article class="">
+    <a href="/software/argus-rust-windows-task-manager-review/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">Argus：一个 Rust 写的 Windows 任务管理器，凭什么 3 个月冲到 1.1 万星？</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/software/ladybird-independent-browser-engine-alpha-2026/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">Ladybird 首个 Alpha 发布：不 fork 任何人的浏览器，到底走到哪一步了</h2>
+        </div>
+    </a>
+</article>
+            
+        </div>
+    </div>
+</aside>
+
+     
+    
+        
+    <script src="//cdn.jsdelivr.net/npm/twikoo@1.6.44/dist/twikoo.all.min.js"></script>
+<div id="tcomment"></div>
+<style>
+    .twikoo {
+        background-color: var(--card-background);
+        border-radius: var(--card-border-radius);
+        box-shadow: var(--shadow-l1);
+        padding: var(--card-padding);
+    }
+    :root[data-scheme="dark"] {
+        --twikoo-body-text-color-main: rgba(255, 255, 255, 0.9);
+        --twikoo-body-text-color: rgba(255, 255, 255, 0.7);
+    }
+    .twikoo .el-input-group__prepend,
+    .twikoo .tk-action-icon,
+    .twikoo .tk-submit-action-icon,
+    .twikoo .tk-time,
+    .twikoo .tk-comments-no,
+    .twikoo .tk-comments-count {
+        color: var(--twikoo-body-text-color);
+    }
+    .twikoo .el-input__inner,
+    .twikoo .el-textarea__inner,
+    .twikoo .tk-preview-container,
+    .twikoo .tk-content,
+    .twikoo .tk-nick,
+    .twikoo .tk-send,
+    .twikoo .tk-comments-no,
+    .twikoo .el-input__count,
+    .twikoo .tk-submit-action-icon {
+        color: var(--twikoo-body-text-color-main)!important;
+    }
+    .twikoo .el-button{
+        color: var(--twikoo-body-text-color)!important;
+    }
+    .twikoo .el-input__count {
+        color: var(--twikoo-body-text-color) !important;
+    }
+    .OwO .OwO-body {
+        background-color: var(--body-background) !important;
+        color: var(--body-text-color) !important;
+    }
+</style><script>
+    document.addEventListener('DOMContentLoaded', function() {
+        
+        const pagePermalink = 'https:\/\/softon.top\/ai\/grad-open-source-post-training-stack-production-traces\/'; 
+        const pageTitle = 'Grad：把线上真实对话喂成 0.8B 小模型，模型路由成本能压到前沿模型的千分之一';
+
+        
+        twikoo.init({
+            envId: 'https:\/\/comment.softon.top',       
+            el: '#tcomment',lang: 'zh-CN',url: pagePermalink,          
+            title: pageTitle,
+            requiredFields: ['nick', 'mail']
+        });
+
+        
+        function initVisitorCount() {
+            
+            const visitorWrapper = document.querySelector('.twikoo-visitor-wrapper');
+            const countTag = visitorWrapper ? visitorWrapper.querySelector('#twikoo_visitors') : null;
+
+            
+            if (visitorWrapper && countTag) {
+                
+                visitorWrapper.style.display = 'flex';
+
+                
+                twikoo.getVisitorCount({ url: pagePermalink })
+                .then(count => {
+                    countTag.textContent = count || 0;
+                    
+                    twikoo.reportVisitor({ url: pagePermalink }).catch(err => {});
+                })
+                .catch(err => {
+                    console.log('Twikoo获取阅读数失败:', err);
+                    countTag.textContent = '0'; 
+                });
+            } else {
+                console.log('未匹配到阅读人数容器：');
+                console.log('文章URL:', pagePermalink);
+                console.log('页面中实际的data-article-url:', document.querySelector('.twikoo-visitor-wrapper')?.dataset.articleUrl);
+            }
+        }
+
+        
+        initVisitorCount();
+        setTimeout(initVisitorCount, 1000);
+    });
+</script>
+
+    
+
+    <footer class="site-footer">
+    <div class="container">
+        
+        <p>
+            © 2026 softon.top 
+        </p>
+
+        <p>
+            本站已稳定运行 349 天 13 小时 · 172 篇文章
+        </p>
+
+        
+        <p>
+            使用 <a href="https://gohugo.io/" target="_blank">Hugo</a> 构建  主题 <a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank">Stack</a> 由 Jimmy 设计 由 softon 魔改
+        </p>
+
+        
+        <p>
+            最近构建时间：2026-12-16 21:31:11 CST
+            <svg class="check-icon" width="16.8" height="16.8" viewBox="0 0 24 24" fill="none" stroke="#27ae60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 0.5rem; vertical-align: middle;">
+                <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+        </p>
+    </div>
+</footer>
+
+    
+
+
+
+<script type="module">
+    import gallery from '\/ts\/gallery.js';
+
+    const articleContent = document.querySelector('.article-content');
+    const shouldLoad = articleContent && (articleContent.querySelectorAll('figure').length > 0 || articleContent.querySelectorAll('img.gallery-image').length > 0);
+    
+    if (shouldLoad) {
+        gallery(articleContent);
+
+        const PhotoSwipeLightbox = (await import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe-lightbox.esm.min.js")).default;
+        const styleHref = "https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.css";
+
+        const styleTag = document.createElement('link');
+        styleTag.rel = 'stylesheet';
+        styleTag.href = styleHref;
+        document.head.appendChild(styleTag);
+
+        const lightbox = new PhotoSwipeLightbox({
+            gallerySelector: '.article-content',
+            childSelector: 'figure a.image-link',
+            pswpModule: () => import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.esm.min.js")
+        });
+        lightbox.init();
+    }
+</script>
+    
+
+            </main>
+        </div>
+        <script type="text/javascript" src="/ts/main.a9874b886ba5885c3b90eaadb84133e4536b0d9f0b3da4a2452850a81eb64f64.js" defer></script>
+<script>
+    (function () {
+        const customFont = document.createElement('link');
+        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
+
+        customFont.type = "text/css";
+        customFont.rel = "stylesheet";
+
+        document.head.appendChild(customFont);
+    }());
+</script>
+
+    </body>
+</html>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Hdcp on softon.top</title>
+		<link>https://softon.top/tags/hdcp/</link>
+		<description>Recent content in Hdcp on softon.top</description>
+		<generator>Hugo</generator>
+		<language>zh-CN</language>
+		
+		
+		
+		
+			<lastBuildDate>Mon, 14 Dec 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="https://softon.top/tags/hdcp/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>AI Agent 从 303 台显示器固件里掏出 12 把 HDCP 私钥：HDMI 加密为什么防不住自己人</title>
+				<link>https://softon.top/tutorials/ai-agent-hdcp-2x-monitor-firmware-keys/</link>
+				<pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://softon.top/tutorials/ai-agent-hdcp-2x-monitor-firmware-keys/</guid>
+				<description>&lt;p&gt;去年十月，Vector 35 的研究员 Xusheng Li 问了一个很私人的问题：&lt;strong&gt;我的显示器会不会像智能电视一样，偷偷识别我在看什么，再回传给厂商？&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;p&gt;智能电视的 ACR（自动内容识别）早就是公开的秘密。显示器呢？他随手把这个疑问丢给 ChatGPT，让它去翻几份固件。ChatGPT 没找到「偷看」的证据——却顺手捞出来一个更大的东西：&lt;strong&gt;一份公开的 HDCP 2.x 接收端证书，和它对应的私钥。&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;p&gt;这不是孤例。他的 AI agent 越挖越深，最终覆盖 &lt;strong&gt;814 份公开固件镜像、303 个显示器型号、31 个品牌&lt;/strong&gt;，找到 &lt;strong&gt;12 组 HDCP 2.x 私钥&lt;/strong&gt;。随后的事更离谱：agent 用一部二手 OnePlus 7 Pro 和 5.5 小时的 root，从 TEE 里逐字节问出了 HDCP 的全球共享常量 &lt;code&gt;LC128&lt;/code&gt;；又花 24 小时在一台 FPGA 开发板上从零写出一个 HDCP 接收端，实测解密了受保护的 4K Netflix 流。&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;TL;DR&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;起因只是「显示器会不会偷看屏幕」的隐私疑问，AI agent 顺藤摸瓜挖出 12 把 HDCP 2.x 私钥，涉及 31 个品牌 303 个型号。&lt;/li&gt;&#xA;&lt;li&gt;漏洞不在算法设计，而在&lt;strong&gt;厂商把私钥明文放进了公开固件&lt;/strong&gt;——这是运维失误，不是密码学失败。&lt;/li&gt;&#xA;&lt;li&gt;第二块骨头是 &lt;code&gt;LC128&lt;/code&gt;：HDCP 2.x 所有设备共享的 128 位常量。agent 借 CVE-2023-33107 拿到手机 root，再用 TEE 里的 &lt;code&gt;VerifyFile&lt;/code&gt; 当逐字节 oracle 把它问了出来。&lt;/li&gt;&#xA;&lt;li&gt;拿齐钥匙后，agent 在 AMD/Xilinx ZCU104 上从零实现 HDCP 接收端，解密了 Chrome 里的 Widevine 受保护视频和 Safari 里的 4K Netflix。&lt;/li&gt;&#xA;&lt;li&gt;DCP（HDCP  licensing 机构）陷入两难：撤销这些密钥就会让最多 303 个型号的合法用户失去 4K 播放能力，所以它的撤销列表至今是空的。&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;h2 id=&#34;hdcp-到底在保护什么&#34;&gt;HDCP 到底在保护什么？&#xA;&lt;/h2&gt;&lt;p&gt;先把术语说清楚，不然后面的「破解」会显得比实际更玄。&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>
