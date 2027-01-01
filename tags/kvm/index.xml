@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>KVM on softon.top</title>
+		<link>https://softon.top/tags/kvm/</link>
+		<description>Recent content in KVM on softon.top</description>
+		<generator>Hugo</generator>
+		<language>zh-CN</language>
+		
+		
+		
+		
+			<lastBuildDate>Mon, 28 Dec 2026 17:40:00 +0800</lastBuildDate>
+		
+			<atom:link href="https://softon.top/tags/kvm/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Firecracker vs gVisor：给 AI Agent 选沙箱，别再把「隔离强度」和「启动速度」混在一起谈</title>
+				<link>https://softon.top/tutorials/firecracker-vs-gvisor-ai-agent-sandbox-selection/</link>
+				<pubDate>Mon, 28 Dec 2026 17:40:00 +0800</pubDate>
+				<guid>https://softon.top/tutorials/firecracker-vs-gvisor-ai-agent-sandbox-selection/</guid>
+				<description>&lt;p&gt;先说一个常见的误会：很多人把 Firecracker 和 gVisor 当成同一类东西，只是「一个更快」「一个更安全」。&lt;/p&gt;&#xA;&lt;p&gt;这句话两半都错。它们&lt;strong&gt;不是同一层的隔离机制&lt;/strong&gt;：gVisor 是一层跑在用户态的「应用内核」，拦系统调用；Firecracker 是一个极简 VMM，用 KVM 给每个工作负载开一台有自己的 guest kernel 的轻量虚拟机。前者是&lt;strong&gt;缩小宿主机内核的接口面&lt;/strong&gt;，后者是&lt;strong&gt;把内核也放进边界之内&lt;/strong&gt;。&lt;/p&gt;&#xA;&lt;p&gt;选错的代价很实际。给多租户 Agent 平台选 gVisor，赌的是用户态内核的实现不出漏洞；给高频短任务选 Firecracker，每个任务都要付一次 guest kernel 的启动成本。本文把这两条路拆开讲清楚。&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;TL;DR&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Firecracker 用 KVM 硬件虚拟化，每个 microVM 有独立 guest kernel；gVisor 在用户态重实现系统调用（Sentry），宿主内核仍在最底层。&lt;/li&gt;&#xA;&lt;li&gt;Firecracker 官方口径：约 125ms 启动到 guest 用户态，每 microVM 的 VMM 内存开销低于 5 MiB，单机每秒可创建约 150 个 microVM（数据来自项目文档，非本文实测）。&lt;/li&gt;&#xA;&lt;li&gt;gVisor 启动通常更快，但 I/O 密集型工作负载要付系统调用拦截税，第三方测试给出 10–30% 量级（项目方未背书，当方向性参考）。&lt;/li&gt;&#xA;&lt;li&gt;多租户、跑不可信任意代码、跨用户隔离是硬需求 → Firecracker 这类 microVM 是默认答案；单租户已有 Docker 流水线 → gVisor 集成成本更低。&lt;/li&gt;&#xA;&lt;li&gt;真正的选型轴不是「谁更强」，而是&lt;strong&gt;你的隔离边界该画在哪一层&lt;/strong&gt;。&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;h2 id=&#34;两者的隔离边界到底差在哪&#34;&gt;两者的隔离边界到底差在哪？&#xA;&lt;/h2&gt;&lt;p&gt;要讲清差异，先看一次系统调用在两条路径上分别经过谁。&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;gVisor 的路径&lt;/strong&gt;：应用调用 &lt;code&gt;read()&lt;/code&gt;，不会抵达宿主机内核。请求先被 gVisor 的 Sentry（用户态应用内核）接住，由它实现这个系统调用的语义，再在必要时向宿主机内核发起更少的、受控的调用。宿主内核始终在最底层，但应用能直接触碰的接口面被换成了 gVisor 的实现。官方文档把 gVisor 的定位说得很直白：为不受信的用户态代码增加一层针对内核漏洞利用的防线。&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

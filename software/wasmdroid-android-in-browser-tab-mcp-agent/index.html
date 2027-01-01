@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr">
+    <head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="wasmdroid 用 WebAssembly 把 Linux 内核和 Android 塞进浏览器标签页，还开放 21 个 MCP 工具给 AI 接管手机。我核对官方 README、仓库数据和 HN 讨论，拆解它的三层架构、2.8GB 内存账本、5 个限制与 3 个真实踩坑点。">
+<title>wasmdroid：浏览器标签页里跑真 Android，还让 AI 用 MCP 接管手机</title>
+
+<link rel='canonical' href='https://softon.top/software/wasmdroid-android-in-browser-tab-mcp-agent/'>
+
+<link rel="stylesheet" href="/scss/style.min.7bd43d5609ec0d58c7297a8516c4de7f50411e61297476547230ad78c727e328.css"><meta property='og:title' content="wasmdroid：浏览器标签页里跑真 Android，还让 AI 用 MCP 接管手机">
+<meta property='og:description' content="wasmdroid 用 WebAssembly 把 Linux 内核和 Android 塞进浏览器标签页，还开放 21 个 MCP 工具给 AI 接管手机。我核对官方 README、仓库数据和 HN 讨论，拆解它的三层架构、2.8GB 内存账本、5 个限制与 3 个真实踩坑点。">
+<meta property='og:url' content='https://softon.top/software/wasmdroid-android-in-browser-tab-mcp-agent/'>
+<meta property='og:site_name' content='softon.top'>
+<meta property='og:type' content='article'><meta property='article:section' content='Software' /><meta property='article:tag' content='wasmdroid' /><meta property='article:tag' content='webassembly' /><meta property='article:tag' content='android' /><meta property='article:tag' content='mcp' /><meta property='article:tag' content='ai-agent' /><meta property='article:tag' content='unkernel' /><meta property='article:tag' content='browser' /><meta property='article:published_time' content='2027-01-01T00:00:00&#43;00:00'/><meta property='article:modified_time' content='2027-01-01T00:00:00&#43;00:00'/>
+<meta name="twitter:title" content="wasmdroid：浏览器标签页里跑真 Android，还让 AI 用 MCP 接管手机">
+<meta name="twitter:description" content="wasmdroid 用 WebAssembly 把 Linux 内核和 Android 塞进浏览器标签页，还开放 21 个 MCP 工具给 AI 接管手机。我核对官方 README、仓库数据和 HN 讨论，拆解它的三层架构、2.8GB 内存账本、5 个限制与 3 个真实踩坑点。"><link rel="stylesheet" href="/css/custom.min.9e314d7b687bd5169cb141809fcb10f0199174e2debe09f7e4a9b7612da42a20.css" integrity="sha256-njFNe2h71RacsUGAn8sQ8BmRdOLevgn35Km3YS2kKiA=">
+
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7d178d65133f4c608043f716f6d7c313"}'></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "\"wasmdroid：浏览器标签页里跑真 Android，还让 AI 用 MCP 接管手机\"",
+  "description": "\"wasmdroid 用 WebAssembly 把 Linux 内核和 Android 塞进浏览器标签页，还开放 21 个 MCP 工具给 AI 接管手机。我核对官方 README、仓库数据和 HN 讨论，拆解它的三层架构、2.8GB 内存账本、5 个限制与 3 个真实踩坑点。\"",
+  "url": "\"https://softon.top/software/wasmdroid-android-in-browser-tab-mcp-agent/\"",
+  "datePublished": "2027-01-01T00:00:00Z",
+  "dateModified": "2027-01-01T00:00:00Z",
+  "inLanguage": "\"zh-CN\"",
+  "author": {
+    "@type": "Person",
+    "name": "\"softon\"",
+    "url": "\"https://softon.top\""
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "\"softon.top\"",
+    "url": "\"https://softon.top\""
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "\"https://softon.top/software/wasmdroid-android-in-browser-tab-mcp-agent/\""
+  },
+  "keywords": "\"wasmdroid, webassembly, android, mcp, ai-agent, unkernel, browser\"",
+  "articleSection": "\"software\""
+}
+</script><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "\"https://softon.top\""
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "\"software\"",
+      "item": "https:\/\/softon.top/software/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "\"wasmdroid：浏览器标签页里跑真 Android，还让 AI 用 MCP 接管手机\"",
+      "item": "\"https://softon.top/software/wasmdroid-android-in-browser-tab-mcp-agent/\""
+    }
+  ]
+}
+</script>
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            if(!localStorage.getItem(colorSchemeKey)){
+                localStorage.setItem(colorSchemeKey, "auto");
+            }
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+            
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="切换菜单">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header>
+        
+        
+        <div class="site-meta">
+            <h1 class="site-name"><a href="/">softon.top</a></h1>
+            <h2 class="site-description"></h2>
+        </div>
+    </header><ol class="menu" id="main-menu">
+        
+        
+        
+        <li >
+            <a href='/' >
+                
+                
+                
+                <span>首页</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/ai/' >
+                
+                
+                
+                <span>AI观察</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/software/' >
+                
+                
+                
+                <span>软件推荐</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/tutorials/' >
+                
+                
+                
+                <span>实践手记</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/about/' >
+                
+                
+                
+                <span>关于</span>
+            </a>
+        </li>
+        
+        <li class="menu-bottom-section">
+            <ol class="menu">
+
+                
+                    <li id="dark-mode-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="8" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="16" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <span>暗色模式</span>
+                    </li>
+                
+            </ol>
+        </li>
+    </ol>
+</aside>
+
+    <aside class="sidebar right-sidebar sticky">
+        
+            
+                
+    <section class="widget archives">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-list"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l11 0" /><path d="M9 12l11 0" /><path d="M9 18l11 0" /><path d="M5 6l0 .01" /><path d="M5 12l0 .01" /><path d="M5 18l0 .01" /></svg>
+        </div>
+        <h2 class="widget-title section-title">文章大纲</h2>
+        
+        <div class="widget--toc">
+            <nav class="toc-nav" id="TableOfContents">
+                
+  <ul>
+    <li><a href="#浏览器里的-android-是怎么跑起来的">浏览器里的 Android 是怎么跑起来的？</a></li>
+    <li><a href="#为什么是26-秒开机">为什么是“2.6 秒开机”？</a></li>
+    <li><a href="#我核对过的关键数据">我核对过的关键数据</a></li>
+    <li><a href="#mcp-接管手机的实际机制">MCP 接管手机的实际机制</a></li>
+    <li><a href="#和本站旧文里那几条路比差别在哪">和本站旧文里那几条路比，差别在哪？</a></li>
+    <li><a href="#常见问题">常见问题</a></li>
+    <li><a href="#相关阅读">相关阅读</a></li>
+  </ul>
+
+            </nav>
+        </div>
+    </section>
+
+            
+        
+            
+                
+            
+        
+            
+                
+            
+        
+            
+                <section class="widget tagCloud">
+    <div class="widget-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-tag" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11 3L20 12a1.5 1.5 0 0 1 0 2L14 20a1.5 1.5 0 0 1 -2 0L3 11v-4a4 4 0 0 1 4 -4h4" />
+  <circle cx="9" cy="9" r="2" />
+</svg>
+
+
+
+    </div>
+    <h2 class="widget-title section-title">标签云</h2>
+
+    <div class="tagCloud-tags">
+        
+            <a href="/tags/ai-agent/">
+                AI-Agent
+            </a>
+        
+            <a href="/tags/claude-code/">
+                Claude-Code
+            </a>
+        
+            <a href="/tags/windows/">
+                Windows
+            </a>
+        
+            <a href="/tags/openclaw/">
+                OpenClaw
+            </a>
+        
+            <a href="/tags/%E5%BC%80%E6%BA%90/">
+                开源
+            </a>
+        
+            <a href="/tags/mcp/">
+                Mcp
+            </a>
+        
+            <a href="/tags/%E5%BC%80%E6%BA%90%E5%B7%A5%E5%85%B7/">
+                开源工具
+            </a>
+        
+            <a href="/tags/codex/">
+                Codex
+            </a>
+        
+            <a href="/tags/ai%E7%BC%96%E7%A8%8B/">
+                AI编程
+            </a>
+        
+            <a href="/tags/homelab/">
+                Homelab
+            </a>
+        
+    </div>
+</section>
+
+            
+        
+    </aside>
+
+
+            <main class="main full-width">
+    <article class="main-article">
+    <div class="article-details">
+    
+    <header class="article-category">
+        
+            
+            
+            
+            <a href="/categories/software/" style="background-color: hsl(37, 60%, 84%); color: hsl(37, 60%, 15%);">
+                软件推荐
+            </a>
+        
+    </header>
+    
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            <a href="/software/wasmdroid-android-in-browser-tab-mcp-agent/">wasmdroid：浏览器标签页里跑真 Android，还让 AI 用 MCP 接管手机</a>
+        </h2>
+        
+    </div>
+
+    
+    
+    
+    
+    <footer class="article-time" style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+        
+            <div style="display: flex; align-items: center; gap: 4px;">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                <time class="article-time--published" datetime='2027-01-01T00:00:00Z'>
+                    2027-01-01，星期五</time>
+            </div>
+        
+
+        <div style="display: flex; align-items: center; gap: 4px;">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+                <span>阅读时长：9分钟</span>
+            </div>
+        
+
+        <div class="twikoo-visitor-wrapper" 
+             style="display: none; align-items: center; gap: 4px;"
+             data-article-url="https://softon.top/software/wasmdroid-android-in-browser-tab-mcp-agent/">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+    <path d="M2 12s3 -7 10 -7s10 7 10 7s-3 7 -10 7s-10 -7 -10 -7" />
+    <circle cx="12" cy="12" r="2" />
+</svg>
+
+            <span>阅读人数：<span id="twikoo_visitors">0</span></span>
+        </div>
+    </footer>
+    
+
+    
+</div>
+
+
+    
+    <aside class="article-toc">
+        <details>
+            <summary>
+                <div class="article-toc-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-right"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg>
+                    <span>文章大纲</span>
+                </div>
+            </summary>
+            <nav class="toc-nav">
+                
+  <ul>
+    <li><a href="#浏览器里的-android-是怎么跑起来的">浏览器里的 Android 是怎么跑起来的？</a></li>
+    <li><a href="#为什么是26-秒开机">为什么是“2.6 秒开机”？</a></li>
+    <li><a href="#我核对过的关键数据">我核对过的关键数据</a></li>
+    <li><a href="#mcp-接管手机的实际机制">MCP 接管手机的实际机制</a></li>
+    <li><a href="#和本站旧文里那几条路比差别在哪">和本站旧文里那几条路比，差别在哪？</a></li>
+    <li><a href="#常见问题">常见问题</a></li>
+    <li><a href="#相关阅读">相关阅读</a></li>
+  </ul>
+
+            </nav>
+        </details>
+    </aside>
+    
+
+    <section class="article-content">
+    
+    
+    <p>拖个 APK 进浏览器，两秒多后一台 Android 17 亮屏。不用装模拟器，不用租云手机。</p>
+<p>一个 2026 年 12 月 6 日才建仓的项目 <code>Aditya1404Sal/wasmdroid</code>，到 12 月 31 日已经 2958 星、315 个 fork，元旦前一天连发 v13.0.0 和 v13.1.0 两个版本。HN 上也冲过 352 分、74 条评论。</p>
+<blockquote>
+<p><strong>TL;DR</strong></p>
+<ul>
+<li>wasmdroid 不是模拟器壳子：它把 Linux 内核编成 WebAssembly，再用 arm64 JIT 跑 LineageOS 的 Android 15/16/17，图形走 Mesa virgl → WebGL2。</li>
+<li>冷启动不是从零开机，而是恢复一份已启动过的快照，官方说 Start 后约 2.6 秒可触摸；代价是首次要下 750–850 MB 系统镜像。</li>
+<li>内存是真门槛：Android 拿 2048 MB（Lite 1536 MB），浏览器标签页要 2.5–2.8 GB，手机上基本别想。</li>
+<li>MCP 侧给了 21 个工具，从 <code>screenshot</code>、<code>tap</code>、<code>install_app</code> 到 <code>ask_person</code>，AI 能看屏、能操作、能读 logcat；但 AI 连线要求两台电脑直连 WebRTC，没有中转服务器。</li>
+<li>底层功臣是 pi0 的 unkernel，wasmdroid 是它的 Android 移植演示；HN 评价分裂——惊叹架构，吐槽慢和 GPU 兼容。</li>
+</ul>
+</blockquote>
+<h2 id="浏览器里的-android-是怎么跑起来的">浏览器里的 Android 是怎么跑起来的？
+</h2><p>官方 README 给了一张流程图，拆成四层，一层都不能省略：</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>层</th>
+					<th>做什么</th>
+					<th>技术</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>内核层</td>
+					<td>真实 Linux 内核跑在 wasm 里，带 binder、BPF、触摸屏补丁</td>
+					<td>unkernel（pi0 的 <code>pithings/unkernel</code>）</td>
+			</tr>
+			<tr>
+					<td>执行层</td>
+					<td>跑 LineageOS 的 arm64 代码，4 或 8 个 CPU 共享一块内存</td>
+					<td>unkernel 的 arm64 模拟器 + JIT</td>
+			</tr>
+			<tr>
+					<td>图形层</td>
+					<td>Android 的 OpenGL ES 请求被翻译成 WebGL2 调用</td>
+					<td>Mesa virgl → virglrenderer（编成 wasm）</td>
+			</tr>
+			<tr>
+					<td>网络层</td>
+					<td>手机网卡讲 Wisp 协议，TCP/UDP 塞进一条 WebSocket</td>
+					<td>自有 relay 或你自己的 relay</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>关键点：<strong>内核是真的，Android 镜像也是真的</strong>（LineageOS 22.2 / 23.2 / 24 对应 Android 15/16/17），不是复刻 UI。Android 内部的 <code>uname -a</code> 就是一个 arm64 Linux。</p>
+<blockquote>
+<p>这一层最反直觉：浏览器里跑 Android 并不稀奇，稀奇的是内核本身也是 WebAssembly。</p>
+</blockquote>
+<h2 id="为什么是26-秒开机">为什么是“2.6 秒开机”？
+</h2><p>因为 <code>wasmdroid.dev</code> 根本不冷启动。README 写得很直白：页面恢复一份<strong>已经启动过的手机快照</strong>，而真正的冷启动大约要一分钟。</p>
+<p>所以首次访问的下载账本是：</p>
+<ul>
+<li>系统镜像里恢复后立刻要读的部分，全版本合计约 400 MB</li>
+<li>加上快照本身，单份约 200 MB</li>
+<li>完整镜像按版本 750–850 MB，Start 后再流式补</li>
+<li>全部存进浏览器的 OPFS，SHA-256 校验，下次访问不再下</li>
+</ul>
+<p>有意思的是，720p 和 480p 省内存，<strong>但不省下载</strong>——快照都得下约 200 MB。</p>
+<h2 id="我核对过的关键数据">我核对过的关键数据
+</h2><p>以下全部来自官方 README、GitHub API 和 HN 讨论，不是本机实测：</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>项目</th>
+					<th>官方值</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>默认内存</td>
+					<td>Android 2048 MB；Lite 1536 MB</td>
+			</tr>
+			<tr>
+					<td>浏览器标签页占用</td>
+					<td>约 2.5 GB（Lite）到 2.8 GB（1080p 全量）</td>
+			</tr>
+			<tr>
+					<td>CPU 档位</td>
+					<td>4 或 8 核（Lite 固定 4 核，480p）</td>
+			</tr>
+			<tr>
+					<td>分辨率</td>
+					<td>480p / 720p / 1080p / 1440p</td>
+			</tr>
+			<tr>
+					<td>同一浏览器最多手机数</td>
+					<td>8 台</td>
+			</tr>
+			<tr>
+					<td>应用架构</td>
+					<td>只支持 arm64</td>
+			</tr>
+			<tr>
+					<td>浏览器</td>
+					<td>桌面 Chrome / Edge / Firefox / Opera，Android 上 Chrome；<strong>没有 iOS</strong></td>
+			</tr>
+			<tr>
+					<td>硬性特性依赖</td>
+					<td>WebGL2 + JSPI</td>
+			</tr>
+			<tr>
+					<td>公开 relay</td>
+					<td>芬兰节点，仅 TCP web 端口，每访客上限 3 MB/s</td>
+			</tr>
+			<tr>
+					<td>私有 relay</td>
+					<td>本机 <code>127.0.0.1:6001</code>，不限速，支持 UDP</td>
+			</tr>
+			<tr>
+					<td>本地自跑</td>
+					<td>Node.js 22+，磁盘 1.4 GB（全版本 2.2 GB）</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>AI 面板给的工具清单（官方 README 原文，共 21 个）：</p>
+<p><code>connect_phone</code>、<code>screenshot</code>、<code>snapshot</code>、<code>tap</code>、<code>fill</code>、<code>type</code>、<code>press</code>、<code>swipe</code>、<code>scroll</code>、<code>wait_for</code>、<code>install_app</code>、<code>launch_app</code>、<code>stop_app</code>、<code>list_apps</code>、<code>open_url</code>、<code>logs</code>、<code>crashes</code>、<code>ask_person</code>。</p>
+<p>我注意到 <code>ask_person</code> 这个设计：AI 遇到密码、验证码、支付、人机验证时可以停下来问人。这是个很务实的边界，比硬吹“全自动”靠谱。</p>
+<h2 id="mcp-接管手机的实际机制">MCP 接管手机的实际机制
+</h2><p>链路是这样的（README 描述）：</p>
+<ol>
+<li>在 AI 的电脑上跑 <code>curl -fsSL https://wasmdroid.dev/agent.sh | sh</code>，装了 <code>claude</code> 它会自动挂到 Claude Code；其他客户端给命令 <code>wasmdroid-relay mcp</code>（stdio）</li>
+<li>网页侧打开 AI 面板，开启 Let an AI use this phone，拿到一个 <code>https://wasmdroid.dev/ai#ai=...</code> 链接</li>
+<li>agent 调 <code>connect_phone</code> 带链接进来</li>
+<li>页面和 agent <strong>各自算出一对核对词</strong>，人对上才按 Accept</li>
+<li>之后走 WebRTC 数据通道：一条给 agent 调用，一条给安装 APK 需要的文件，一条给手机上网</li>
+<li>你随手一摸屏幕，控制权就收回来了</li>
+</ol>
+<p>安全设计上有三点值得记：</p>
+<ul>
+<li><strong>链接密钥放在 <code>#</code> 后面</strong>，任何 HTTP 请求都带不出去</li>
+<li><strong>Worker 只中转握手消息</strong>，不传数据；扶手是 WebRTC 直连</li>
+<li><strong>AI 连着期间，手机流量走 AI 那台电脑</strong>——README 明确警告：那台电脑能看到手机连了哪些站点，双方也能看到对方的公网地址</li>
+</ul>
+<p>还有个坑：<strong>AI 连线要求你的浏览器和 AI 电脑直连</strong>。手机网络、公司网、酒店网常把直连掐断，而这条链路没有中转服务器可救。想绕过的话，得把 agent 跑在手机所在那台电脑上。</p>
+<h2 id="和本站旧文里那几条路比差别在哪">和本站旧文里那几条路比，差别在哪？
+</h2><p>本站写过几条同主题的路子。放在一起看更清楚：</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>方案</th>
+					<th>Android 跑在哪</th>
+					<th>真实内核</th>
+					<th>AI 能操作屏幕</th>
+					<th>门槛</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>wasmdroid</td>
+					<td>浏览器标签页（wasm）</td>
+					<td>是</td>
+					<td>是（MCP，21 工具）</td>
+					<td>标签页 2.5–2.8 GB 内存</td>
+			</tr>
+			<tr>
+					<td><a class="link" href="/software/droidvnc-ng-android-remote-desktop-browser-control/" >droidVNC-NG</a></td>
+					<td>真机</td>
+					<td>真机</td>
+					<td>间接（看过远程桌面）</td>
+					<td>需要一台在跑的真 Android</td>
+			</tr>
+			<tr>
+					<td><a class="link" href="/software/termux-containers-old-android-phone-run-docker-without-root/" >Termux 容器</a></td>
+					<td>旧手机本机</td>
+					<td>真机</td>
+					<td>否</td>
+					<td>要旧手机，要折腾 rootless 容器</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>所以三者不是替代关系：<strong>wasmdroid 的优势是“零设备、可丢弃”</strong>，适合测 APK、看崩溃、给 agent 一个沙盒手机；真机远控和容器跑 Linux 还是得看另两条。</p>
+<h2 id="常见问题">常见问题
+</h2><p><strong>Q1: wasmdroid 是真 Android 还是模拟器假装？</strong></p>
+<p>是真 Android。跑的是 LineageOS 22.2/23.2/24 的 arm64 镜像，Linux 内核（带 binder/BPF 补丁）被编译成 WebAssembly，Android 应用照常经 OpenGL ES 绘制。</p>
+<p><strong>Q2: 为什么打开后这么慢？</strong></p>
+<p>因为它把 arm64 指令 JIT 译到 WebAssembly，图形还要经 Mesa virgl 再译到 WebGL2。HN 上有人直说“像 1999 年那么慢”。官方也承认轻量版限制更多：Lite 只有 Android 17、固定 480p、4 核、后台大应用关得快。</p>
+<p><strong>Q3: 需要多少内存？</strong></p>
+<p>Android 系统拿 2048 MB（Lite 1536 MB），浏览器标签页另外吃 2.5–2.8 GB。所以桌面 Chrome 是主场景，手机上能开但很吃紧。</p>
+<p><strong>Q4: 哪些设备跑不起来？</strong></p>
+<p>要 WebGL2 和 JSPI。HN 报告里 Pixel 10 Pro XL（Mali GPU）、GTX 1650、Edge 下的 RTX 5080、开着 Shields 的 Brave 都有人报跑不起来或不顺。官方也说手机侧目前只有 Android Chrome，<strong>没有 iOS</strong>。</p>
+<p><strong>Q5: 应用能长期留着吗？</strong></p>
+<p>能：可以存成“保存的手机”，也能导出成一个文件在别的电脑载入；同一个浏览器最多 8 台，它们之间还有一条只在这个浏览器内可见的私有局域网（模拟器标准的内网地址段，每台手机分到一个地址）。但 AI 中途被关掉或你摸一下屏，控制权立刻回人。</p>
+<p><strong>Q6: 官方 relay 有什么限制？</strong></p>
+<p>芬兰节点，只放行过了验证码的访客，只做 TCP 到 web 端口，每访客 3 MB/s，不留连接记录。想要 UDP 或更高速度，用本机私有 relay（<code>127.0.0.1:6001</code>，仅对 wasmdroid.dev 页面开放）。HN 上有人贴过“wasmdroid is resting until 00:00（每日免费额度用完）”的提示，说明免费档有日限额。</p>
+<p><strong>Q7: 能做本地部署吗？</strong></p>
+<p>可以：<code>git clone</code> 后 <code>node local/run.mjs</code>，浏览器开 <code>127.0.0.1:8497</code>。但本地版是<strong>较早的发布</strong>：只有 Android 17，没有 AI 连线、没有 Lite、没有 720p/480p。首次会下约 1.3 GB 到 <code>local-data/</code>。</p>
+<p><strong>Q8: 手机上想真用，该选它还是选云手机？</strong></p>
+<p>要“可丢弃的干净安卓 + 给 agent 玩 + 能看崩溃日志”，选 wasmdroid；要长期登录态、要稳定续跑业务，还是真机或云手机更实在，因为 wasmdroid 的 AI 链路依赖直连，网络一挡就断。</p>
+<h2 id="相关阅读">相关阅读
+</h2><ul>
+<li><a class="link" href="/software/droidvnc-ng-android-remote-desktop-browser-control/" >droidVNC-NG：用浏览器远程操控真机 Android</a></li>
+<li><a class="link" href="/software/termux-containers-old-android-phone-run-docker-without-root/" >Termux 容器：旧 Android 手机无 root 跑 Docker</a></li>
+<li><a class="link" href="/software/lightpanda-zig-headless-browser-ai-agent-crawler/" >Lightpanda：用 Zig 写的无头浏览器，专给 AI agent 抓网页</a></li>
+<li><a class="link" href="/ai/redclaw-open-source-ai-agent-red-team-engine/" >RedClaw：给 AI agent 做红队测试的开源引擎</a></li>
+</ul>
+
+</section>
+
+
+    <footer class="article-footer">
+    
+    <section class="article-tags">
+        
+            <a href="/tags/wasmdroid/">Wasmdroid</a>
+        
+            <a href="/tags/webassembly/">Webassembly</a>
+        
+            <a href="/tags/android/">Android</a>
+        
+            <a href="/tags/mcp/">Mcp</a>
+        
+            <a href="/tags/ai-agent/">AI-Agent</a>
+        
+            <a href="/tags/unkernel/">Unkernel</a>
+        
+            <a href="/tags/browser/">Browser</a>
+        
+    </section>
+
+
+    </footer>
+
+
+    
+</article>
+
+    
+
+    
+
+<aside class="related-content--wrapper">
+    <h2 class="section-title">相关文章</h2>
+    <div class="related-content">
+        <div class="flex article-list--tile">
+            
+                
+<article class="">
+    <a href="/software/minimail-multi-gmail-client-local-ai-agents/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">Minimail：一个只在 Mac 上跑的多账号 Gmail 客户端，凭什么让 Claude Code 直接读你的收件箱？</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/ai/okf-agent-memory-git-native-vs-mem0-letta/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">OKF Agent Memory 火上 HN 榜首：Agent 的记忆凭什么该住进 Git，而不是向量库？</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/tutorials/ai-agent-hdcp-2x-monitor-firmware-keys/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">AI Agent 从 303 台显示器固件里掏出 12 把 HDCP 私钥：HDMI 加密为什么防不住自己人</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/software/ladybird-independent-browser-engine-alpha-2026/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">Ladybird 首个 Alpha 发布：不 fork 任何人的浏览器，到底走到哪一步了</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/ai/agents-md-poisoning-downloads-folder-ai-agent-attack/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">AGENTS.md 投毒：网页无声丢一个文本文件进下载夹，你的 AI 编程助手就替黑客干活了</h2>
+        </div>
+    </a>
+</article>
+            
+        </div>
+    </div>
+</aside>
+
+     
+    
+        
+    <script src="//cdn.jsdelivr.net/npm/twikoo@1.6.44/dist/twikoo.all.min.js"></script>
+<div id="tcomment"></div>
+<style>
+    .twikoo {
+        background-color: var(--card-background);
+        border-radius: var(--card-border-radius);
+        box-shadow: var(--shadow-l1);
+        padding: var(--card-padding);
+    }
+    :root[data-scheme="dark"] {
+        --twikoo-body-text-color-main: rgba(255, 255, 255, 0.9);
+        --twikoo-body-text-color: rgba(255, 255, 255, 0.7);
+    }
+    .twikoo .el-input-group__prepend,
+    .twikoo .tk-action-icon,
+    .twikoo .tk-submit-action-icon,
+    .twikoo .tk-time,
+    .twikoo .tk-comments-no,
+    .twikoo .tk-comments-count {
+        color: var(--twikoo-body-text-color);
+    }
+    .twikoo .el-input__inner,
+    .twikoo .el-textarea__inner,
+    .twikoo .tk-preview-container,
+    .twikoo .tk-content,
+    .twikoo .tk-nick,
+    .twikoo .tk-send,
+    .twikoo .tk-comments-no,
+    .twikoo .el-input__count,
+    .twikoo .tk-submit-action-icon {
+        color: var(--twikoo-body-text-color-main)!important;
+    }
+    .twikoo .el-button{
+        color: var(--twikoo-body-text-color)!important;
+    }
+    .twikoo .el-input__count {
+        color: var(--twikoo-body-text-color) !important;
+    }
+    .OwO .OwO-body {
+        background-color: var(--body-background) !important;
+        color: var(--body-text-color) !important;
+    }
+</style><script>
+    document.addEventListener('DOMContentLoaded', function() {
+        
+        const pagePermalink = 'https:\/\/softon.top\/software\/wasmdroid-android-in-browser-tab-mcp-agent\/'; 
+        const pageTitle = 'wasmdroid：浏览器标签页里跑真 Android，还让 AI 用 MCP 接管手机';
+
+        
+        twikoo.init({
+            envId: 'https:\/\/comment.softon.top',       
+            el: '#tcomment',lang: 'zh-CN',url: pagePermalink,          
+            title: pageTitle,
+            requiredFields: ['nick', 'mail']
+        });
+
+        
+        function initVisitorCount() {
+            
+            const visitorWrapper = document.querySelector('.twikoo-visitor-wrapper');
+            const countTag = visitorWrapper ? visitorWrapper.querySelector('#twikoo_visitors') : null;
+
+            
+            if (visitorWrapper && countTag) {
+                
+                visitorWrapper.style.display = 'flex';
+
+                
+                twikoo.getVisitorCount({ url: pagePermalink })
+                .then(count => {
+                    countTag.textContent = count || 0;
+                    
+                    twikoo.reportVisitor({ url: pagePermalink }).catch(err => {});
+                })
+                .catch(err => {
+                    console.log('Twikoo获取阅读数失败:', err);
+                    countTag.textContent = '0'; 
+                });
+            } else {
+                console.log('未匹配到阅读人数容器：');
+                console.log('文章URL:', pagePermalink);
+                console.log('页面中实际的data-article-url:', document.querySelector('.twikoo-visitor-wrapper')?.dataset.articleUrl);
+            }
+        }
+
+        
+        initVisitorCount();
+        setTimeout(initVisitorCount, 1000);
+    });
+</script>
+
+    
+
+    <footer class="site-footer">
+    <div class="container">
+        
+        <p>
+            © 2026 softon.top 
+        </p>
+
+        <p>
+            本站已稳定运行 365 天 10 小时 · 177 篇文章
+        </p>
+
+        
+        <p>
+            使用 <a href="https://gohugo.io/" target="_blank">Hugo</a> 构建  主题 <a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank">Stack</a> 由 Jimmy 设计 由 softon 魔改
+        </p>
+
+        
+        <p>
+            最近构建时间：2027-01-01 18:06:24 CST
+            <svg class="check-icon" width="16.8" height="16.8" viewBox="0 0 24 24" fill="none" stroke="#27ae60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 0.5rem; vertical-align: middle;">
+                <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+        </p>
+    </div>
+</footer>
+
+    
+
+
+
+<script type="module">
+    import gallery from '\/ts\/gallery.js';
+
+    const articleContent = document.querySelector('.article-content');
+    const shouldLoad = articleContent && (articleContent.querySelectorAll('figure').length > 0 || articleContent.querySelectorAll('img.gallery-image').length > 0);
+    
+    if (shouldLoad) {
+        gallery(articleContent);
+
+        const PhotoSwipeLightbox = (await import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe-lightbox.esm.min.js")).default;
+        const styleHref = "https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.css";
+
+        const styleTag = document.createElement('link');
+        styleTag.rel = 'stylesheet';
+        styleTag.href = styleHref;
+        document.head.appendChild(styleTag);
+
+        const lightbox = new PhotoSwipeLightbox({
+            gallerySelector: '.article-content',
+            childSelector: 'figure a.image-link',
+            pswpModule: () => import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.esm.min.js")
+        });
+        lightbox.init();
+    }
+</script>
+    
+
+            </main>
+        </div>
+        <script type="text/javascript" src="/ts/main.a9874b886ba5885c3b90eaadb84133e4536b0d9f0b3da4a2452850a81eb64f64.js" defer></script>
+<script>
+    (function () {
+        const customFont = document.createElement('link');
+        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
+
+        customFont.type = "text/css";
+        customFont.rel = "stylesheet";
+
+        document.head.appendChild(customFont);
+    }());
+</script>
+
+    </body>
+</html>

@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr">
+    <head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="video-shotcraft 是给 Claude Code / Codex 的 Agent Skill：把真实页面截图交给 Remotion 逐帧绘制，产出可二次剪辑的 1080p 产品宣传片。含 124 张镜头卡、八阶段流水线、节拍卡点回测与 Linux 渲染三坑，数据出自官方文档。">
+<title>截图变电影感宣传片：video-shotcraft 把 Claude Code 变成剪辑师</title>
+
+<link rel='canonical' href='https://softon.top/software/video-shotcraft-remotion-claude-code-product-promo/'>
+
+<link rel="stylesheet" href="/scss/style.min.7bd43d5609ec0d58c7297a8516c4de7f50411e61297476547230ad78c727e328.css"><meta property='og:title' content="截图变电影感宣传片：video-shotcraft 把 Claude Code 变成剪辑师">
+<meta property='og:description' content="video-shotcraft 是给 Claude Code / Codex 的 Agent Skill：把真实页面截图交给 Remotion 逐帧绘制，产出可二次剪辑的 1080p 产品宣传片。含 124 张镜头卡、八阶段流水线、节拍卡点回测与 Linux 渲染三坑，数据出自官方文档。">
+<meta property='og:url' content='https://softon.top/software/video-shotcraft-remotion-claude-code-product-promo/'>
+<meta property='og:site_name' content='softon.top'>
+<meta property='og:type' content='article'><meta property='article:section' content='Software' /><meta property='article:tag' content='claude-code' /><meta property='article:tag' content='codex' /><meta property='article:tag' content='agent-skills' /><meta property='article:tag' content='remotion' /><meta property='article:tag' content='video-production' /><meta property='article:tag' content='motion-design' /><meta property='article:tag' content='product-video' /><meta property='article:published_time' content='2026-12-26T00:00:00&#43;00:00'/><meta property='article:modified_time' content='2026-12-26T00:00:00&#43;00:00'/>
+<meta name="twitter:title" content="截图变电影感宣传片：video-shotcraft 把 Claude Code 变成剪辑师">
+<meta name="twitter:description" content="video-shotcraft 是给 Claude Code / Codex 的 Agent Skill：把真实页面截图交给 Remotion 逐帧绘制，产出可二次剪辑的 1080p 产品宣传片。含 124 张镜头卡、八阶段流水线、节拍卡点回测与 Linux 渲染三坑，数据出自官方文档。"><link rel="stylesheet" href="/css/custom.min.9e314d7b687bd5169cb141809fcb10f0199174e2debe09f7e4a9b7612da42a20.css" integrity="sha256-njFNe2h71RacsUGAn8sQ8BmRdOLevgn35Km3YS2kKiA=">
+
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7d178d65133f4c608043f716f6d7c313"}'></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "\"截图变电影感宣传片：video-shotcraft 把 Claude Code 变成剪辑师\"",
+  "description": "\"video-shotcraft 是给 Claude Code / Codex 的 Agent Skill：把真实页面截图交给 Remotion 逐帧绘制，产出可二次剪辑的 1080p 产品宣传片。含 124 张镜头卡、八阶段流水线、节拍卡点回测与 Linux 渲染三坑，数据出自官方文档。\"",
+  "url": "\"https://softon.top/software/video-shotcraft-remotion-claude-code-product-promo/\"",
+  "datePublished": "2026-12-26T00:00:00Z",
+  "dateModified": "2026-12-26T00:00:00Z",
+  "inLanguage": "\"zh-CN\"",
+  "author": {
+    "@type": "Person",
+    "name": "\"softon\"",
+    "url": "\"https://softon.top\""
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "\"softon.top\"",
+    "url": "\"https://softon.top\""
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "\"https://softon.top/software/video-shotcraft-remotion-claude-code-product-promo/\""
+  },
+  "keywords": "\"claude-code, codex, agent-skills, remotion, video-production, motion-design, product-video\"",
+  "articleSection": "\"software\""
+}
+</script><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "\"https://softon.top\""
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "\"software\"",
+      "item": "https:\/\/softon.top/software/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "\"截图变电影感宣传片：video-shotcraft 把 Claude Code 变成剪辑师\"",
+      "item": "\"https://softon.top/software/video-shotcraft-remotion-claude-code-product-promo/\""
+    }
+  ]
+}
+</script>
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            if(!localStorage.getItem(colorSchemeKey)){
+                localStorage.setItem(colorSchemeKey, "auto");
+            }
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+            
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="切换菜单">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header>
+        
+        
+        <div class="site-meta">
+            <h1 class="site-name"><a href="/">softon.top</a></h1>
+            <h2 class="site-description"></h2>
+        </div>
+    </header><ol class="menu" id="main-menu">
+        
+        
+        
+        <li >
+            <a href='/' >
+                
+                
+                
+                <span>首页</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/ai/' >
+                
+                
+                
+                <span>AI观察</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/software/' >
+                
+                
+                
+                <span>软件推荐</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/tutorials/' >
+                
+                
+                
+                <span>实践手记</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/about/' >
+                
+                
+                
+                <span>关于</span>
+            </a>
+        </li>
+        
+        <li class="menu-bottom-section">
+            <ol class="menu">
+
+                
+                    <li id="dark-mode-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="8" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="16" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <span>暗色模式</span>
+                    </li>
+                
+            </ol>
+        </li>
+    </ol>
+</aside>
+
+    <aside class="sidebar right-sidebar sticky">
+        
+            
+                
+    <section class="widget archives">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-list"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l11 0" /><path d="M9 12l11 0" /><path d="M9 18l11 0" /><path d="M5 6l0 .01" /><path d="M5 12l0 .01" /><path d="M5 18l0 .01" /></svg>
+        </div>
+        <h2 class="widget-title section-title">文章大纲</h2>
+        
+        <div class="widget--toc">
+            <nav class="toc-nav" id="TableOfContents">
+                
+  <ul>
+    <li><a href="#这东西到底解决了什么">这东西到底解决了什么？</a></li>
+    <li><a href="#124-张镜头卡它把电影感拆成了参数">124 张镜头卡：它把&quot;电影感&quot;拆成了参数</a></li>
+    <li><a href="#八阶段流水线方向性问题不进昂贵阶段">八阶段流水线：方向性问题不进昂贵阶段</a></li>
+    <li><a href="#卡拍误差怎么回测这部分最值得抄">卡拍误差怎么回测？这部分最值得抄</a></li>
+    <li><a href="#素材采集真实截图是硬门槛">素材采集：真实截图是硬门槛</a></li>
+    <li><a href="#linux-无头渲染的三个坑">Linux 无头渲染的三个坑</a></li>
+    <li><a href="#交付物清单与许可">交付物清单与许可</a></li>
+    <li><a href="#我建议你怎么用它">我建议你怎么用它</a></li>
+    <li><a href="#常见问题">常见问题</a></li>
+    <li><a href="#相关阅读">相关阅读</a></li>
+  </ul>
+
+            </nav>
+        </div>
+    </section>
+
+            
+        
+            
+                
+            
+        
+            
+                
+            
+        
+            
+                <section class="widget tagCloud">
+    <div class="widget-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-tag" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11 3L20 12a1.5 1.5 0 0 1 0 2L14 20a1.5 1.5 0 0 1 -2 0L3 11v-4a4 4 0 0 1 4 -4h4" />
+  <circle cx="9" cy="9" r="2" />
+</svg>
+
+
+
+    </div>
+    <h2 class="widget-title section-title">标签云</h2>
+
+    <div class="tagCloud-tags">
+        
+            <a href="/tags/ai-agent/">
+                AI-Agent
+            </a>
+        
+            <a href="/tags/claude-code/">
+                Claude-Code
+            </a>
+        
+            <a href="/tags/windows/">
+                Windows
+            </a>
+        
+            <a href="/tags/openclaw/">
+                OpenClaw
+            </a>
+        
+            <a href="/tags/%E5%BC%80%E6%BA%90/">
+                开源
+            </a>
+        
+            <a href="/tags/mcp/">
+                Mcp
+            </a>
+        
+            <a href="/tags/%E5%BC%80%E6%BA%90%E5%B7%A5%E5%85%B7/">
+                开源工具
+            </a>
+        
+            <a href="/tags/codex/">
+                Codex
+            </a>
+        
+            <a href="/tags/ai%E7%BC%96%E7%A8%8B/">
+                AI编程
+            </a>
+        
+            <a href="/tags/homelab/">
+                Homelab
+            </a>
+        
+    </div>
+</section>
+
+            
+        
+    </aside>
+
+
+            <main class="main full-width">
+    <article class="main-article">
+    <div class="article-details">
+    
+    <header class="article-category">
+        
+            
+            
+            
+            <a href="/categories/software/" style="background-color: hsl(37, 60%, 84%); color: hsl(37, 60%, 15%);">
+                软件推荐
+            </a>
+        
+    </header>
+    
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            <a href="/software/video-shotcraft-remotion-claude-code-product-promo/">截图变电影感宣传片：video-shotcraft 把 Claude Code 变成剪辑师</a>
+        </h2>
+        
+    </div>
+
+    
+    
+    
+    
+    <footer class="article-time" style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+        
+            <div style="display: flex; align-items: center; gap: 4px;">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                <time class="article-time--published" datetime='2026-12-26T00:00:00Z'>
+                    2026-12-26，星期六</time>
+            </div>
+        
+
+        <div style="display: flex; align-items: center; gap: 4px;">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+                <span>阅读时长：15分钟</span>
+            </div>
+        
+
+        <div class="twikoo-visitor-wrapper" 
+             style="display: none; align-items: center; gap: 4px;"
+             data-article-url="https://softon.top/software/video-shotcraft-remotion-claude-code-product-promo/">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+    <path d="M2 12s3 -7 10 -7s10 7 10 7s-3 7 -10 7s-10 -7 -10 -7" />
+    <circle cx="12" cy="12" r="2" />
+</svg>
+
+            <span>阅读人数：<span id="twikoo_visitors">0</span></span>
+        </div>
+    </footer>
+    
+
+    
+</div>
+
+
+    
+    <aside class="article-toc">
+        <details>
+            <summary>
+                <div class="article-toc-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-right"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg>
+                    <span>文章大纲</span>
+                </div>
+            </summary>
+            <nav class="toc-nav">
+                
+  <ul>
+    <li><a href="#这东西到底解决了什么">这东西到底解决了什么？</a></li>
+    <li><a href="#124-张镜头卡它把电影感拆成了参数">124 张镜头卡：它把&quot;电影感&quot;拆成了参数</a></li>
+    <li><a href="#八阶段流水线方向性问题不进昂贵阶段">八阶段流水线：方向性问题不进昂贵阶段</a></li>
+    <li><a href="#卡拍误差怎么回测这部分最值得抄">卡拍误差怎么回测？这部分最值得抄</a></li>
+    <li><a href="#素材采集真实截图是硬门槛">素材采集：真实截图是硬门槛</a></li>
+    <li><a href="#linux-无头渲染的三个坑">Linux 无头渲染的三个坑</a></li>
+    <li><a href="#交付物清单与许可">交付物清单与许可</a></li>
+    <li><a href="#我建议你怎么用它">我建议你怎么用它</a></li>
+    <li><a href="#常见问题">常见问题</a></li>
+    <li><a href="#相关阅读">相关阅读</a></li>
+  </ul>
+
+            </nav>
+        </details>
+    </aside>
+    
+
+    <section class="article-content">
+    
+    
+    <p>如果你做过产品宣传片，大概率经历过这个循环：写脚本 → 剪映里拖素材 → 甲方一句&quot;感觉不够高级&quot; → 全部重排。三天过去，你交出去的东西和第一天差不多。</p>
+<p>最近 GitHub 上有个项目想终结这个循环。它叫 <strong>video-shotcraft</strong>，是一个给 Claude Code 和 Codex 用的 Agent Skill：你对 agent 说一句&quot;给我的产品做个宣传片&quot;，它去截你的真实页面，从 124 张调好的镜头配方卡里选镜头，用 Remotion 逐帧把画面画出来，卡着 BGM 的拍子切，配上音效，最后交给你一个 1920×1080 的 MP4——以及一套你还能继续改的源码工程。</p>
+<p>它不是&quot;AI 视频生成器&quot;。官方 README 里有一句说得很直白：<strong>每一帧都是代码画出来的，素材是你自己的截图和文案</strong>。所以成片锐利、贴合品牌，而且完全可编辑。</p>
+<blockquote>
+<p><strong>TL;DR</strong></p>
+<ul>
+<li>video-shotcraft 是 Claude Code / Codex 的 Skill，不是独立软件：<code>npx skills add Vincentwei1021/video-shotcraft</code> 或软链到 <code>~/.claude/skills/</code> 即用。</li>
+<li>核心资产是 <strong>124 张镜头配方卡 / 150 个镜头</strong>，分 10 个功能类目，每张卡都带 Remotion 参考实现源码。</li>
+<li>交付物是 MP4 + 完整 Remotion 工程 + 剪映草稿（可选）+ 一个 CapCut 风格的浏览器编辑器 Motion Workbench。</li>
+<li>它把&quot;电影感&quot;拆成了可执行的工程参数：品牌→动效 tokens、卡拍误差回测、静帧逐镜头验收。</li>
+<li>Linux 无头渲染有三个已知坑：并发上限、Chrome 旧 headless 被移除、remotion.media 被墙。</li>
+</ul>
+</blockquote>
+<h2 id="这东西到底解决了什么">这东西到底解决了什么？
+</h2><p>先说清楚它不是什么。它不是 Sora，不是可灵，不是 Runway。你给它一段文字，它不会凭空生成画面——它生成的是<strong>代码</strong>，代码再去渲染画面。</p>
+<p>这个区别决定了三件事：</p>
+<ol>
+<li><strong>画面永远清晰</strong>。因为每一帧都是矢量/代码绘制，不存在模型生成的模糊和畸变。</li>
+<li><strong>结果可编辑</strong>。交付的不是黑盒 MP4，而是一整个 Remotion 工程，每个镜头是一个 React 组件。你或者 agent 都能改。</li>
+<li><strong>风格由你决定</strong>。它从你产品的设计系统里提取字体、色板、圆角、信息密度，再推导整支片子的动效参数，而不是套一个通用&quot;科技蓝&quot;模板。</li>
+</ol>
+<p>官方把这个理念写在 SKILL.md 的核心原则里：<strong>&ldquo;整支视频的视觉语言必须从产品自身生长，不能另造一套不相干的宣传片皮肤。&rdquo;</strong></p>
+<p>对独立开发者和小团队来说，痛点很实在：请不起剪辑师，自己剪又剪不出&quot;高级感&quot;，找模板又和产品气质不搭。video-shotcraft 的答案是——把高级感的判断标准写成 agent 能读懂的规则。</p>
+<h2 id="124-张镜头卡它把电影感拆成了参数">124 张镜头卡：它把&quot;电影感&quot;拆成了参数
+</h2><p>这是整个项目最值钱的部分。</p>
+<p>镜头卡不是&quot;素材&quot;，是<strong>调好的动效配方</strong>。每张卡写在 <code>references/shots/&lt;category&gt;/&lt;card&gt;.md</code>，附带 Remotion 实现源码在 <code>demos/&lt;category&gt;/&lt;card&gt;/</code>。卡片给的是语义和参数表，<strong>准确的 demo 源码才是调校过的参数真相</strong>——缓动曲线、时值配比、摘罩时机、已知坑的规避写法。</p>
+<p>150 个镜头分 10 类：</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>类目</th>
+					<th>镜头数</th>
+					<th>代表卡</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Opening &amp; Brand</td>
+					<td>11</td>
+					<td><code>text-as-mask</code>（产品从标题字里透出来）</td>
+			</tr>
+			<tr>
+					<td>Camera</td>
+					<td>13</td>
+					<td><code>exploded-view</code>（页面 3D 倾斜，部件飞散）</td>
+			</tr>
+			<tr>
+					<td>Transitions</td>
+					<td>19</td>
+					<td><code>card-flock-tumble</code>（一群卡片翻滚成头条）</td>
+			</tr>
+			<tr>
+					<td>Typography</td>
+					<td>25</td>
+					<td><code>flying-words</code>（文字隧道收束成 slogan）</td>
+			</tr>
+			<tr>
+					<td>UI Entrance</td>
+					<td>22</td>
+					<td><code>card-stack</code>（卡片扇形发牌落下）</td>
+			</tr>
+			<tr>
+					<td>Interaction</td>
+					<td>13</td>
+					<td><code>palette-theme-ripple</code>（换主题，涟漪扫过 UI）</td>
+			</tr>
+			<tr>
+					<td>Data</td>
+					<td>9</td>
+					<td><code>axis-rescale-shock</code>（曲线尖峰把坐标轴撑爆）</td>
+			</tr>
+			<tr>
+					<td>Light &amp; Emphasis</td>
+					<td>23</td>
+					<td><code>spotlight-sweep</code>（舞台追光找到标题）</td>
+			</tr>
+			<tr>
+					<td>Rhythm</td>
+					<td>8</td>
+					<td><code>paparazzi-flash</code>（三次闪光，三个裁切，一个数字）</td>
+			</tr>
+			<tr>
+					<td>Outro</td>
+					<td>7</td>
+					<td><code>input-morph-assemble</code>（输入框拼成 logo）</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>2026-10 官方做了一次镜头库刷新：把 216 个 demo 全部打磨复审，留下最好的版本，组成现在的 124 卡 / 150 镜头。</p>
+<p>这些卡片的配方从哪来？README 的致谢里列了一串名字：ClickUp、Perplexity、Slack、Notion、Figma、Framer、Bear、Raycast、Pitch、Miro、Superhuman、Loom。作者研究了这些产品官方宣传片的动效语言，把手法（时机、缓动、编排）<strong>重新实现</strong>了一遍，不含任何原始素材和品牌资产。</p>
+<h2 id="八阶段流水线方向性问题不进昂贵阶段">八阶段流水线：方向性问题不进昂贵阶段
+</h2><p>video-shotcraft 的 <code>references/pipeline.md</code> 写了一条八阶段流水线，从阶段 0 到阶段 7：</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>阶段</th>
+					<th>干什么</th>
+					<th>关键产物</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>0 产品理解</td>
+					<td>只读检查定位、功能、页面状态、视觉 tokens、数据风险</td>
+					<td>产品简报、需求决策表</td>
+			</tr>
+			<tr>
+					<td>1 视觉方向</td>
+					<td>写 HTML/CSS styleframe 静态帧定调，不渲染视频</td>
+					<td>色板/字体/光感 tokens + 动效性格 tokens</td>
+			</tr>
+			<tr>
+					<td>2 功能→镜头映射</td>
+					<td>每个要展示的功能选一种运动语法</td>
+					<td>映射表</td>
+			</tr>
+			<tr>
+					<td>3 分镜放行</td>
+					<td>排能量曲线，转帧级时间轴</td>
+					<td>分镜表 + 帧级时间轴</td>
+			</tr>
+			<tr>
+					<td>4 最终素材采集</td>
+					<td>起本地 dev server，截全页 2x 图 + 元素切片 + <code>layout.json</code></td>
+					<td>三件套素材</td>
+			</tr>
+			<tr>
+					<td>5 逐镜头实现</td>
+					<td>写 Remotion 组件</td>
+					<td>每镜 <code>npx remotion still</code> 静帧验收</td>
+			</tr>
+			<tr>
+					<td>6 声音设计</td>
+					<td>BGM 定骨架，SFX 逐拍钉帧</td>
+					<td>带声整片、SFX 钉帧表</td>
+			</tr>
+			<tr>
+					<td>7 独立终检</td>
+					<td>派干净上下文 subagent 第三方审查，再终渲</td>
+					<td>终检报告 + 交付</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>最值得注意的是<strong>阶段 1 的&quot;品牌→动效参数推导&quot;</strong>。它不让你凭手感挑 easing，而是先把品牌放到两根轴上：</p>
+<ul>
+<li><strong>能量轴</strong>：低（沉稳/premium/机构感）↔ 高（运动/startup/娱乐）——决定时长、过冲、squash 幅度</li>
+<li><strong>调性轴</strong>：严肃（金融/医疗/enterprise）↔ 活泼（消费/社交/儿童）——决定路径曲直、次级动作多寡</li>
+</ul>
+<p>然后落到具体预设：</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>预设（品类）</th>
+					<th>主时长@30fps</th>
+					<th>入场 easing</th>
+					<th>过冲</th>
+					<th>squash</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>专业信赖（fintech/B2B）</td>
+					<td>~21f</td>
+					<td>bezier(0,0,0.2,1)</td>
+					<td>1.0 不弹</td>
+					<td>0</td>
+			</tr>
+			<tr>
+					<td>精致高端（奢侈品/时尚）</td>
+					<td>~48f</td>
+					<td>bezier(0.4,0,0.6,1)</td>
+					<td>≤1.02</td>
+					<td>0</td>
+			</tr>
+			<tr>
+					<td>活力大胆（体育/游戏/startup）</td>
+					<td>~18f</td>
+					<td>bezier(0.16,1,0.3,1)</td>
+					<td>1.12</td>
+					<td>0.25</td>
+			</tr>
+			<tr>
+					<td>活泼愉悦（消费/社交）</td>
+					<td>~27f</td>
+					<td>bezier(0.34,1.56,0.64,1)</td>
+					<td>1.08</td>
+					<td>0.18</td>
+			</tr>
+			<tr>
+					<td>平静关怀（健康/教育）</td>
+					<td>~42f</td>
+					<td>ease-in-out 对称</td>
+					<td>1.0</td>
+					<td>≤0.04</td>
+			</tr>
+			<tr>
+					<td>亲和友好（小微/社区）</td>
+					<td>~26f</td>
+					<td>bezier(0.25,0.46,0.45,0.94)</td>
+					<td>1.04</td>
+					<td>0.08</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>这张表的价值在于：它把&quot;这个片子该什么感觉&quot;变成了可以写进设计 spec 的 tokens，而且一套 tokens 同时管入场、转场和 hold 节奏——<strong>一个品牌一种动效嗓音，混用两套读作拼盘</strong>。</p>
+<p>还有几条从实战复盘里长出来的硬规则：</p>
+<ul>
+<li><strong>每个镜头只讲一个动效</strong>。一种手法全片只当一次主角，重复镜头、重复 tagline 一律删。</li>
+<li><strong>关键信息落定后必须呼吸</strong>。品牌字标落定 hold ≥1s（30f），批量动效收尾留 0.5s 静止，开场主体动作给足 3s。历史反馈全部指向&quot;放慢/停留&quot;，从未有一次&quot;太慢了&quot;。</li>
+<li><strong>全片节拍冲击 ≤3 处</strong>。作用于整画面/相机层的节拍冲击视同大 slam，其余拍点只动元素层。</li>
+</ul>
+<h2 id="卡拍误差怎么回测这部分最值得抄">卡拍误差怎么回测？这部分最值得抄
+</h2><p>如果你做过卡点视频，应该被&quot;听起来对、看起来差&quot;折磨过。video-shotcraft 的 <code>references/music-beat-sync.md</code> 给了一套闭环方法，我觉得比它的镜头卡更通用。</p>
+<p><strong>第一步：别信 librosa 的 tempo 标量。</strong></p>
+<p>它用 <code>librosa.beat.beat_track</code> 拿 beat 时刻序列，但<strong>不直接用返回的 tempo 数值</strong>——实测某个案例里标量是 129.2，真值是 131.97，偏差 2%+。正确做法是对整条 beat 序列做最小二乘等距网格拟合，求真实 BPM 和相位：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>i <span style="color:#f92672">=</span> np<span style="color:#f92672">.</span>arange(len(beats))
+</span></span><span style="display:flex;"><span>A <span style="color:#f92672">=</span> np<span style="color:#f92672">.</span>vstack([i, np<span style="color:#f92672">.</span>ones_like(i)])<span style="color:#f92672">.</span>T
+</span></span><span style="display:flex;"><span>(T, t0), <span style="color:#f92672">*</span>_ <span style="color:#f92672">=</span> np<span style="color:#f92672">.</span>linalg<span style="color:#f92672">.</span>lstsq(A, beats, rcond<span style="color:#f92672">=</span><span style="color:#66d9ef">None</span>)
+</span></span><span style="display:flex;"><span>bpm <span style="color:#f92672">=</span> <span style="color:#ae81ff">60.0</span> <span style="color:#f92672">/</span> T
+</span></span><span style="display:flex;"><span>residual <span style="color:#f92672">=</span> beats <span style="color:#f92672">-</span> (t0 <span style="color:#f92672">+</span> i <span style="color:#f92672">*</span> T)
+</span></span><span style="display:flex;"><span>print(<span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;BPM=</span><span style="color:#e6db74">{</span>bpm<span style="color:#e6db74">:</span><span style="color:#e6db74">.2f</span><span style="color:#e6db74">}</span><span style="color:#e6db74">  t0=</span><span style="color:#e6db74">{</span>t0<span style="color:#e6db74">:</span><span style="color:#e6db74">.4f</span><span style="color:#e6db74">}</span><span style="color:#e6db74">s  残差±</span><span style="color:#e6db74">{</span>np<span style="color:#f92672">.</span>abs(residual)<span style="color:#f92672">.</span>max()<span style="color:#f92672">*</span><span style="color:#ae81ff">1000</span><span style="color:#e6db74">:</span><span style="color:#e6db74">.0f</span><span style="color:#e6db74">}</span><span style="color:#e6db74">ms&#34;</span>)
+</span></span></code></pre></div><p>验收门槛：残差 ≤ ±15ms（半帧内）说明曲子是机器鼓点、网格可信；残差大说明有变速段，得分段拟合。</p>
+<p><strong>第二步：渲完再回测，两种误差分开报。</strong></p>
+<ul>
+<li><strong>音频真值误差</strong>：设计切点秒值 vs 真实瞬态秒值，门槛平均 &lt;5ms、全部 ±33ms 内、90% 在 ±15ms 内</li>
+<li><strong>视觉量化误差</strong>：秒值换算到最近可渲染帧的取整误差，30fps 是 ±16.7ms、60fps ±8.3ms、120fps ±4.2ms</li>
+</ul>
+<p>判定表：≤3f 合格，≤1.5f 理想，&gt;3f 必修。</p>
+<p><strong>第三步：系统性同向偏移别逐点手改。</strong> 如果误差表上所有切点一致 +N 帧，根因几乎总是渲染输出链路的音轨偏移（AAC encoder priming 这类编码/封装环节，48kHz 典型 ≈1.28f）。正确做法是单设一个常量：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ts" data-lang="ts"><span style="display:flex;"><span><span style="color:#66d9ef">export</span> <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">SOURCE_BEAT0</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">0.2244</span>;         <span style="color:#75715e">// 源音乐分析真值，永不掺入渲染偏移
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">export</span> <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">OUTPUT_AUDIO_OFFSET_SEC</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">0.0427</span>; <span style="color:#75715e">// 按渲染管线实测
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">export</span> <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">beatT</span> <span style="color:#f92672">=</span> (<span style="color:#a6e22e">n</span>) <span style="color:#f92672">=&gt;</span> <span style="color:#a6e22e">SOURCE_BEAT0</span> <span style="color:#f92672">+</span> <span style="color:#a6e22e">OUTPUT_AUDIO_OFFSET_SEC</span> <span style="color:#f92672">+</span> <span style="color:#a6e22e">n</span> <span style="color:#f92672">*</span> <span style="color:#a6e22e">BEAT_INT</span>;
+</span></span></code></pre></div><p>这套&quot;源真值 / 输出偏移&quot;分开记账的做法，是无数人踩坑后才形成的纪律。它防止了换 codec 或重新分析时造成的二次补偿。</p>
+<h2 id="素材采集真实截图是硬门槛">素材采集：真实截图是硬门槛
+</h2><p>阶段 4 的采集流程写得很细：起产品本地 dev server，跑 <code>assets/scripts/capture-template.mjs</code>，一次产出三件套——</p>
+<ul>
+<li><strong>全页 2x 截图</strong>：viewport 1920×1080、<code>deviceScaleFactor: 2</code>；截图前等 <code>document.fonts.ready</code> + 600ms settle，实时同步页额外再等 1.5–2s</li>
+<li><strong>per-element cutout</strong>：按语义选择器逐元素截图，悬浮件用透明底，需要&quot;卡片飞入空板&quot;的镜头额外截空 backplate</li>
+<li><strong>layout.json</strong>：记录每个元素在整页坐标系下的 <code>{x,y,w,h}</code> bbox 和每页 <code>pageH</code></li>
+</ul>
+<p>为什么非要真实截图？SKILL.md 里的原话：<strong>&ldquo;复刻既有页面必须用真实截图；手搓 UI 限非复刻场景，且质量与表达明确性是硬门槛。&rdquo;</strong> 做 styleframe 时允许先用 HTML 快速定调，但逐镜头实现开始前，最终素材必须按已定案的分镜重新采集——素材方向错了才暴露，代价是整套场景报废。</p>
+<p>数据风险也有硬规则：公开演示数据要在产品简报里明确确认才保留；客户、个人、内部、密钥、实时数据一律先虚构、脱敏或冻结，<strong>在采集前冻结</strong>。</p>
+<h2 id="linux-无头渲染的三个坑">Linux 无头渲染的三个坑
+</h2><p>README 专门开了一节讲 headless Linux / CI。官方测试环境是 2 核、Node 22，撞墙三次：</p>
+<ol>
+<li><strong>并发上限</strong>。<code>remotion still/render</code> 在低核心机器上报 &ldquo;Maximum for &ndash;concurrency is 2&rdquo;。解法：传 <code>--concurrency=1</code>。</li>
+<li><strong>旧 headless 被移除</strong>。新版 Chrome/Chromium 砍掉了旧 headless 模式，把 Remotion 指向系统 Chromium 会启动失败。解法：改用 <code>chrome-headless-shell</code> 二进制。</li>
+<li><strong>CDN 被墙</strong>。remotion.media 不可达时自动下载 headless-shell 失败（中国大陆常见）。解法：传 <code>--browser-executable=&lt;本地 chrome-headless-shell 路径&gt;</code>。</li>
+</ol>
+<p>三个 flag 一起给，模板工程就能出帧。macOS 官方验证过，Windows 方面官方提到剪映导出在 JianYing Pro 11.2 for macOS 上验证过，Windows 未测。</p>
+<h2 id="交付物清单与许可">交付物清单与许可
+</h2><div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>交付物</th>
+					<th>说明</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Final film</td>
+					<td>MP4，1920×1080，30fps，h264，含音乐和音效</td>
+			</tr>
+			<tr>
+					<td>Remotion 工程</td>
+					<td>整支片子的源码，每个镜头是可改的 React 组件</td>
+			</tr>
+			<tr>
+					<td>Motion Workbench</td>
+					<td>交付后浏览器里打开的 CapCut 风格编辑器，轨道/检查器/调速/换镜头/导出</td>
+			</tr>
+			<tr>
+					<td>剪映草稿</td>
+					<td>可选，逐镜头片段 + 原生字幕轨 + 独立 SFX/BGM 轨</td>
+			</tr>
+			<tr>
+					<td>社交发布</td>
+					<td>可选，走 Upload-Post 发 TikTok/Instagram/YouTube/LinkedIn/X，先 dry-run</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>配了 BGM 的片子固定渲两版：带 BGM 版 + 无 BGM 版（保留 SFX），靠 <code>bgm</code> inputProp 从同一时间线出，方便后期自配音乐。</p>
+<p>许可方面要注意：代码和文档是 Apache-2.0；Remotion <strong>个人和小团队免费，公司可能需要付费许可</strong>；Freesound 音效按各自许可，CC BY 要求署名随交付提供，而且脚本下载的是 <strong>MP3 预览，不是无损原音</strong>。</p>
+<h2 id="我建议你怎么用它">我建议你怎么用它
+</h2><p>三种用法，按投入产出排：</p>
+<ol>
+<li><strong>单镜头抽卡</strong>。不想做整片，只想给现有视频加一个&quot;高级转场&quot;。去 Gallery 挑卡名，让 agent 读卡全文 + 定位 demo 源码，适配到你的素材。这是最便宜的上手方式。</li>
+<li><strong>Ink Press 模板路线</strong>。想要和官方模板片高度相似，直接替换截图、文案、logo。最快。</li>
+<li><strong>自主自由创作 / 共同创作</strong>。前者授权 agent 一路推到成片，中途不停；后者在产品简报、需求决策、视觉方向、镜头映射、最终分镜五个节点等你确认。</li>
+</ol>
+<p>有一个细节挺能说明作者的服务意识：用户没给项目也没选模式时，它<strong>不会</strong>默认推荐模板，而是先做一次最小只读产品检查，再给三种模式的适用性判断，然后明确问&quot;我推荐 ×× 模式，要按这个模式继续吗？&quot;。这比一上来就自动开干要稳。</p>
+<h2 id="常见问题">常见问题
+</h2><p><strong>Q1: 它和视频生成模型（Sora/可灵）有什么区别？</strong></p>
+<p>A: 完全不同的路径。它不生成画面，它生成渲染画面的代码，素材是你自己的真实截图。所以成片锐利、可编辑、无模型幻觉，代价是它做不了&quot;凭空想象&quot;的镜头，只能围绕你已有的页面做文章。</p>
+<p><strong>Q2: 装了它就能一键出片吗？</strong></p>
+<p>A: 不能。你的机器上还得有 Node.js/npm、ffmpeg/ffprobe，BGM 节拍分析需要 <code>uv</code>，页面采集需要 <code>puppeteer</code>（采集脚本按需自装）。它是能力库，不是开箱即用的 SaaS。</p>
+<p><strong>Q3: 124 张卡是素材还是代码？</strong></p>
+<p>A: 是配方 + 代码。卡片文档给语义和参数表，<code>demos/</code> 里是同名的 Remotion 参考实现源码。官方明确说：要调参得看 demo 源码，卡片上的&quot;已知坑/命门&quot;参数不得降档。</p>
+<p><strong>Q4: 剪映导出实用吗？</strong></p>
+<p>A: 对国内用户很实用。最终片子能变成可编辑的剪映工程，逐镜头片段、原生字幕轨、独立 SFX/BGM 轨都分好。官方在 JianYing Pro 11.2 for macOS 上验证过，Windows 端未测。</p>
+<p><strong>Q5: 为什么节奏反馈总是&quot;太慢&quot;而不是&quot;太快&quot;？</strong></p>
+<p>A: 官方复盘里的观察是单向的——历史反馈全部指向&quot;放慢/停留&quot;，从未有一次&quot;太慢了&quot;。所以它把 hold/rest 写成了硬预算：品牌字标 hold ≥1s、批量动效收尾 0.5s 静止、开场动作 ≥3s。</p>
+<p><strong>Q6: 我需要专业剪辑经验才能用吗？</strong></p>
+<p>A: 不需要。它把剪辑判断写成了规则（品牌→动效 tokens、卡拍误差门槛、单镜单动效、呼吸位预算），agent 按规则执行。但如果你要共同创作，还是得在产品简报和视觉方向上拍板。</p>
+<p><strong>Q7: 商业项目能用吗？</strong></p>
+<p>A: 代码和文档 Apache-2.0，可以。但要注意 Remotion 的公司许可条款，以及 Freesound 音效的 CC BY 署名义务——署名要随交付物保留，别只留在工程里。</p>
+<h2 id="相关阅读">相关阅读
+</h2><ul>
+<li><a class="link" href="/software/claude-code-skills-mcp-workflow-deconstruction/" >Claude Code Skills + MCP 工作流拆解：从需求到联动</a></li>
+<li><a class="link" href="/tutorials/dashi-ppt-skill-ai-agent-editable-pptx-full-guide/" >大史 PPT Skill：AI Agent 生成可编辑 PPTX 全指南</a></li>
+<li><a class="link" href="/ai/claude-video-ai-see-video-three-paths/" >Claude 看视频的三条路径</a></li>
+<li><a class="link" href="/tutorials/matt-pocock-skills-engineering-vibe-coding/" >Matt Pocock 的 Skills 工程化与 Vibe Coding</a></li>
+</ul>
+
+</section>
+
+
+    <footer class="article-footer">
+    
+    <section class="article-tags">
+        
+            <a href="/tags/claude-code/">Claude-Code</a>
+        
+            <a href="/tags/codex/">Codex</a>
+        
+            <a href="/tags/agent-skills/">Agent-Skills</a>
+        
+            <a href="/tags/remotion/">Remotion</a>
+        
+            <a href="/tags/video-production/">Video-Production</a>
+        
+            <a href="/tags/motion-design/">Motion-Design</a>
+        
+            <a href="/tags/product-video/">Product-Video</a>
+        
+    </section>
+
+
+    </footer>
+
+
+    
+</article>
+
+    
+
+    
+
+<aside class="related-content--wrapper">
+    <h2 class="section-title">相关文章</h2>
+    <div class="related-content">
+        <div class="flex article-list--tile">
+            
+                
+<article class="">
+    <a href="/ai/agents-md-poisoning-downloads-folder-ai-agent-attack/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">AGENTS.md 投毒：网页无声丢一个文本文件进下载夹，你的 AI 编程助手就替黑客干活了</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/software/effective-html-vs-dashi-ppt-ai-agent-html-or-pptx/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">AI Agent 交活到底该给 HTML 还是 PPTX：effective-html 2.7k 星 vs 大师 PPT skill 一周实测</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/tutorials/superpowers-plugin-makes-stronger-coding-agent-worse-randal-olson-test/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">装了最流行的 AI 编程插件，结果更强的模型反而更慢了：一份 42 个真实 issue 的对照实验</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/ai/okf-agent-memory-git-native-vs-mem0-letta/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">OKF Agent Memory 火上 HN 榜首：Agent 的记忆凭什么该住进 Git，而不是向量库？</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/ai/claude-video-ai-see-video-three-paths/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">AI 看懂一段视频，三条完全不同的路：claude-video 为什么绕开原生多模态</h2>
+        </div>
+    </a>
+</article>
+            
+        </div>
+    </div>
+</aside>
+
+     
+    
+        
+    <script src="//cdn.jsdelivr.net/npm/twikoo@1.6.44/dist/twikoo.all.min.js"></script>
+<div id="tcomment"></div>
+<style>
+    .twikoo {
+        background-color: var(--card-background);
+        border-radius: var(--card-border-radius);
+        box-shadow: var(--shadow-l1);
+        padding: var(--card-padding);
+    }
+    :root[data-scheme="dark"] {
+        --twikoo-body-text-color-main: rgba(255, 255, 255, 0.9);
+        --twikoo-body-text-color: rgba(255, 255, 255, 0.7);
+    }
+    .twikoo .el-input-group__prepend,
+    .twikoo .tk-action-icon,
+    .twikoo .tk-submit-action-icon,
+    .twikoo .tk-time,
+    .twikoo .tk-comments-no,
+    .twikoo .tk-comments-count {
+        color: var(--twikoo-body-text-color);
+    }
+    .twikoo .el-input__inner,
+    .twikoo .el-textarea__inner,
+    .twikoo .tk-preview-container,
+    .twikoo .tk-content,
+    .twikoo .tk-nick,
+    .twikoo .tk-send,
+    .twikoo .tk-comments-no,
+    .twikoo .el-input__count,
+    .twikoo .tk-submit-action-icon {
+        color: var(--twikoo-body-text-color-main)!important;
+    }
+    .twikoo .el-button{
+        color: var(--twikoo-body-text-color)!important;
+    }
+    .twikoo .el-input__count {
+        color: var(--twikoo-body-text-color) !important;
+    }
+    .OwO .OwO-body {
+        background-color: var(--body-background) !important;
+        color: var(--body-text-color) !important;
+    }
+</style><script>
+    document.addEventListener('DOMContentLoaded', function() {
+        
+        const pagePermalink = 'https:\/\/softon.top\/software\/video-shotcraft-remotion-claude-code-product-promo\/'; 
+        const pageTitle = '截图变电影感宣传片：video-shotcraft 把 Claude Code 变成剪辑师';
+
+        
+        twikoo.init({
+            envId: 'https:\/\/comment.softon.top',       
+            el: '#tcomment',lang: 'zh-CN',url: pagePermalink,          
+            title: pageTitle,
+            requiredFields: ['nick', 'mail']
+        });
+
+        
+        function initVisitorCount() {
+            
+            const visitorWrapper = document.querySelector('.twikoo-visitor-wrapper');
+            const countTag = visitorWrapper ? visitorWrapper.querySelector('#twikoo_visitors') : null;
+
+            
+            if (visitorWrapper && countTag) {
+                
+                visitorWrapper.style.display = 'flex';
+
+                
+                twikoo.getVisitorCount({ url: pagePermalink })
+                .then(count => {
+                    countTag.textContent = count || 0;
+                    
+                    twikoo.reportVisitor({ url: pagePermalink }).catch(err => {});
+                })
+                .catch(err => {
+                    console.log('Twikoo获取阅读数失败:', err);
+                    countTag.textContent = '0'; 
+                });
+            } else {
+                console.log('未匹配到阅读人数容器：');
+                console.log('文章URL:', pagePermalink);
+                console.log('页面中实际的data-article-url:', document.querySelector('.twikoo-visitor-wrapper')?.dataset.articleUrl);
+            }
+        }
+
+        
+        initVisitorCount();
+        setTimeout(initVisitorCount, 1000);
+    });
+</script>
+
+    
+
+    <footer class="site-footer">
+    <div class="container">
+        
+        <p>
+            © 2026 softon.top 
+        </p>
+
+        <p>
+            本站已稳定运行 365 天 10 小时 · 177 篇文章
+        </p>
+
+        
+        <p>
+            使用 <a href="https://gohugo.io/" target="_blank">Hugo</a> 构建  主题 <a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank">Stack</a> 由 Jimmy 设计 由 softon 魔改
+        </p>
+
+        
+        <p>
+            最近构建时间：2027-01-01 18:06:24 CST
+            <svg class="check-icon" width="16.8" height="16.8" viewBox="0 0 24 24" fill="none" stroke="#27ae60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 0.5rem; vertical-align: middle;">
+                <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+        </p>
+    </div>
+</footer>
+
+    
+
+
+
+<script type="module">
+    import gallery from '\/ts\/gallery.js';
+
+    const articleContent = document.querySelector('.article-content');
+    const shouldLoad = articleContent && (articleContent.querySelectorAll('figure').length > 0 || articleContent.querySelectorAll('img.gallery-image').length > 0);
+    
+    if (shouldLoad) {
+        gallery(articleContent);
+
+        const PhotoSwipeLightbox = (await import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe-lightbox.esm.min.js")).default;
+        const styleHref = "https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.css";
+
+        const styleTag = document.createElement('link');
+        styleTag.rel = 'stylesheet';
+        styleTag.href = styleHref;
+        document.head.appendChild(styleTag);
+
+        const lightbox = new PhotoSwipeLightbox({
+            gallerySelector: '.article-content',
+            childSelector: 'figure a.image-link',
+            pswpModule: () => import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.esm.min.js")
+        });
+        lightbox.init();
+    }
+</script>
+    
+
+            </main>
+        </div>
+        <script type="text/javascript" src="/ts/main.a9874b886ba5885c3b90eaadb84133e4536b0d9f0b3da4a2452850a81eb64f64.js" defer></script>
+<script>
+    (function () {
+        const customFont = document.createElement('link');
+        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
+
+        customFont.type = "text/css";
+        customFont.rel = "stylesheet";
+
+        document.head.appendChild(customFont);
+    }());
+</script>
+
+    </body>
+</html>

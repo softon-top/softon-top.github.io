@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Remotion on softon.top</title>
+		<link>https://softon.top/tags/remotion/</link>
+		<description>Recent content in Remotion on softon.top</description>
+		<generator>Hugo</generator>
+		<language>zh-CN</language>
+		
+		
+		
+		
+			<lastBuildDate>Sat, 26 Dec 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="https://softon.top/tags/remotion/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>截图变电影感宣传片：video-shotcraft 把 Claude Code 变成剪辑师</title>
+				<link>https://softon.top/software/video-shotcraft-remotion-claude-code-product-promo/</link>
+				<pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://softon.top/software/video-shotcraft-remotion-claude-code-product-promo/</guid>
+				<description>&lt;p&gt;如果你做过产品宣传片，大概率经历过这个循环：写脚本 → 剪映里拖素材 → 甲方一句&amp;quot;感觉不够高级&amp;quot; → 全部重排。三天过去，你交出去的东西和第一天差不多。&lt;/p&gt;&#xA;&lt;p&gt;最近 GitHub 上有个项目想终结这个循环。它叫 &lt;strong&gt;video-shotcraft&lt;/strong&gt;，是一个给 Claude Code 和 Codex 用的 Agent Skill：你对 agent 说一句&amp;quot;给我的产品做个宣传片&amp;quot;，它去截你的真实页面，从 124 张调好的镜头配方卡里选镜头，用 Remotion 逐帧把画面画出来，卡着 BGM 的拍子切，配上音效，最后交给你一个 1920×1080 的 MP4——以及一套你还能继续改的源码工程。&lt;/p&gt;&#xA;&lt;p&gt;它不是&amp;quot;AI 视频生成器&amp;quot;。官方 README 里有一句说得很直白：&lt;strong&gt;每一帧都是代码画出来的，素材是你自己的截图和文案&lt;/strong&gt;。所以成片锐利、贴合品牌，而且完全可编辑。&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;TL;DR&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;video-shotcraft 是 Claude Code / Codex 的 Skill，不是独立软件：&lt;code&gt;npx skills add Vincentwei1021/video-shotcraft&lt;/code&gt; 或软链到 &lt;code&gt;~/.claude/skills/&lt;/code&gt; 即用。&lt;/li&gt;&#xA;&lt;li&gt;核心资产是 &lt;strong&gt;124 张镜头配方卡 / 150 个镜头&lt;/strong&gt;，分 10 个功能类目，每张卡都带 Remotion 参考实现源码。&lt;/li&gt;&#xA;&lt;li&gt;交付物是 MP4 + 完整 Remotion 工程 + 剪映草稿（可选）+ 一个 CapCut 风格的浏览器编辑器 Motion Workbench。&lt;/li&gt;&#xA;&lt;li&gt;它把&amp;quot;电影感&amp;quot;拆成了可执行的工程参数：品牌→动效 tokens、卡拍误差回测、静帧逐镜头验收。&lt;/li&gt;&#xA;&lt;li&gt;Linux 无头渲染有三个已知坑：并发上限、Chrome 旧 headless 被移除、remotion.media 被墙。&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;h2 id=&#34;这东西到底解决了什么&#34;&gt;这东西到底解决了什么？&#xA;&lt;/h2&gt;&lt;p&gt;先说清楚它不是什么。它不是 Sora，不是可灵，不是 Runway。你给它一段文字，它不会凭空生成画面——它生成的是&lt;strong&gt;代码&lt;/strong&gt;，代码再去渲染画面。&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

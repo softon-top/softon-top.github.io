@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Email-Client on softon.top</title>
+		<link>https://softon.top/tags/email-client/</link>
+		<description>Recent content in Email-Client on softon.top</description>
+		<generator>Hugo</generator>
+		<language>zh-CN</language>
+		
+		
+		
+		
+			<lastBuildDate>Sat, 12 Dec 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="https://softon.top/tags/email-client/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Minimail：一个只在 Mac 上跑的多账号 Gmail 客户端，凭什么让 Claude Code 直接读你的收件箱？</title>
+				<link>https://softon.top/software/minimail-multi-gmail-client-local-ai-agents/</link>
+				<pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://softon.top/software/minimail-multi-gmail-client-local-ai-agents/</guid>
+				<description>&lt;p&gt;你手上有三个 Gmail 账号，一个是工作，一个是生活，一个是注册各种服务用的&amp;quot;垃圾桶&amp;quot;。早上打开邮箱，你要在三个标签页之间来回切，还要时刻提防把工作邮件回错到垃圾账号。更要命的是，你想让 AI 帮你处理邮件——总结、写回复、退订营销——但又怕它把你的私人信件吞进某个云端黑盒。&lt;/p&gt;&#xA;&lt;p&gt;Minimail 想同时解决这两件事。它是一个只在 Mac 上跑的 Gmail 客户端，一个键盘驱动的收件箱管你所有账号，并且把 Claude Code、Codex 这类 agent 作为&amp;quot;可选接线&amp;quot;而不是默认网关。关键点是：邮件留在你的 Mac 上，服务器只监听本机，没有 Minimail 账号，也没有分析埋点。&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;TL;DR&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Minimail 是 MIT 许可的 TypeScript 项目，2026-12-04 开源，一周冲到 GitHub 100+ star，HN Show HN 58 分。&lt;/li&gt;&#xA;&lt;li&gt;一个 inbox 管多个 Gmail，&lt;code&gt;⌘K&lt;/code&gt; 找命令、&lt;code&gt;x&lt;/code&gt; 批量归档、&lt;code&gt;z&lt;/code&gt; 连撤，发信后 10 秒内可撤回。&lt;/li&gt;&#xA;&lt;li&gt;Claude 做摘要/回复草稿/标签/语法修正，走本机 &lt;code&gt;claude -p&lt;/code&gt;，不需要 API key。&lt;/li&gt;&#xA;&lt;li&gt;Claude Code / Codex 等 MCP 客户端可搜索、读信、发信，但默认全关，由你逐项开启。&lt;/li&gt;&#xA;&lt;li&gt;只支持 Gmail（官方 API + 你自己的 Google Cloud OAuth），不支持 IMAP/SMTP——这是最大的争议点。&lt;/li&gt;&#xA;&lt;li&gt;纯文本打开邮件、图片不加载、链接与相似域名检查，发件人看不到你已读。&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;h2 id=&#34;为什么又有一个邮件客户端&#34;&gt;为什么又有一个邮件客户端？&#xA;&lt;/h2&gt;&lt;p&gt;邮件客户端这个赛道，挤满了本地客户端、Web 客户端、AI 原生新贵。Minimail 的作者 nick_wolf 在 HN 讨论里给出的理由很直接：&lt;strong&gt;Gmail 官方在收紧&amp;quot;用自己的域名发信&amp;quot;和第三方访问&lt;/strong&gt;，而市面上要么是订阅制（Marco 超过 2 个账号要付费），要么是只支持 IMAP 却绕开 Gmail 的标签体系。&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

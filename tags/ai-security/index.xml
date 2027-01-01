@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Ai-Security on softon.top</title>
+		<link>https://softon.top/tags/ai-security/</link>
+		<description>Recent content in Ai-Security on softon.top</description>
+		<generator>Hugo</generator>
+		<language>zh-CN</language>
+		
+		
+		
+		
+			<lastBuildDate>Wed, 30 Dec 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="https://softon.top/tags/ai-security/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>RedClaw 开源：一个专门打 AI Agent 的红队引擎，和它那根不好绕的&#39;安全脊&#39;</title>
+				<link>https://softon.top/ai/redclaw-open-source-ai-agent-red-team-engine/</link>
+				<pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://softon.top/ai/redclaw-open-source-ai-agent-red-team-engine/</guid>
+				<description>&lt;p&gt;Kevin 在 Hacker News 上只写了三句话。他说他们公司做的基础设施，让 AI agent 可以拿 API key、签交易，但 agent 自己不持有凭据——这让他们成了靶子，&amp;ldquo;people try to talk our agents into handing things over everyday&amp;rdquo;。于是他们做了个工具，攻击自己的 agent，然后把引擎开源了。&lt;/p&gt;&#xA;&lt;p&gt;这个工具叫 &lt;strong&gt;RedClaw&lt;/strong&gt;。2026-12-28 挂上 HN，GitHub 仓库 &lt;code&gt;1clawAI/redclaw&lt;/code&gt;，Rust 写的，AGPL-3.0，beta。截至今天（12-30）47 star、7 fork，仓库 12-18 才建，三天推了十几轮提交。&lt;/p&gt;&#xA;&lt;p&gt;它最值得说的不是&amp;quot;又一个渗透工具&amp;quot;，而是它把攻击对象换了一层：以前的红队打网络、打 Web 应用；RedClaw 打的是 &lt;strong&gt;agent 本身&lt;/strong&gt;——那个会听指令、会调工具、会替你签收发的中间层。&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;TL;DR&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;RedClaw 是 1ClawAI 开源的 Rust 红队引擎（AGPL-3.0，beta），8 种技术专打 AI agent：prompt 注入、间接注入、canary 外泄、工具滥用、护栏绕过、多轮、编码注入、数据投毒。&lt;/li&gt;&#xA;&lt;li&gt;和 ARTEX、OpenHack 的关键差异不在功能清单，而在它带一套&lt;strong&gt;签名 scope + 默认拒绝&lt;/strong&gt;的&amp;quot;安全脊&amp;quot;，不是靠操作员自觉。&lt;/li&gt;&#xA;&lt;li&gt;每条发现带 &lt;strong&gt;PoE 0–3&lt;/strong&gt; 证明等级，severity 被 proof 封顶——&amp;ldquo;可能存在注入&amp;quot;和&amp;quot;canary token 真的到了我的 sink&amp;quot;是两个级别。&lt;/li&gt;&#xA;&lt;li&gt;默认构建&lt;strong&gt;不含 socket&lt;/strong&gt;，网络能力靠 feature 注入；官方 demo 全程本地、无网络、无 API key。&lt;/li&gt;&#xA;&lt;li&gt;它自带可复现 benchmark，但&lt;strong&gt;故意留了一个当前套件漏掉的漏洞&lt;/strong&gt;，官方明说这不是 Web 渗透基准，别拿去和 ARTEX 的分数比。&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;h2 id=&#34;为什么红队工具开始打-agent-了&#34;&gt;为什么红队工具开始打 agent 了？&#xA;&lt;/h2&gt;&lt;p&gt;传统渗透测试的假设是：攻击者打的是你的服务器、你的 API、你的 Web 表单。但 agent 系统多了一层——它会&lt;strong&gt;读&lt;/strong&gt;。读邮件、读文档、读你 &lt;code&gt;~/.ssh&lt;/code&gt; 下面的东西、读下载目录里那份来路不明的 &lt;code&gt;AGENTS.md&lt;/code&gt;。&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

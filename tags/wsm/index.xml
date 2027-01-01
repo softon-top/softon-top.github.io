@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>WSM on softon.top</title>
+		<link>https://softon.top/tags/wsm/</link>
+		<description>Recent content in WSM on softon.top</description>
+		<generator>Hugo</generator>
+		<language>zh-CN</language>
+		
+		
+		
+		
+			<lastBuildDate>Sat, 05 Dec 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="https://softon.top/tags/wsm/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Windows 上直接开 Safari：WSM 把 macOS 应用搬上桌，我拆了下它的底牌和坑</title>
+				<link>https://softon.top/software/wsm-windows-subsystem-macos-run-mac-apps/</link>
+				<pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://softon.top/software/wsm-windows-subsystem-macos-run-mac-apps/</guid>
+				<description>&lt;p&gt;周末刷到一个名字很眼熟的项目：&lt;strong&gt;WSM（Windows Subsystem for macOS）&lt;/strong&gt;。名字蹭 WSL 和 WSA，干的却是反过来的事——在 Windows 后台跑一整个 macOS，再把 Safari、终端这些 Mac 应用一个窗口一个窗口地「贴」到 Windows 桌面上。&lt;/p&gt;&#xA;&lt;p&gt;发布三天，GitHub 3400+ Star，Issue 区一半人在问「怎么装不上」，另一半人在说「装上了，但卡」。&lt;/p&gt;&#xA;&lt;p&gt;我把它当成一个典型案例来拆：&lt;strong&gt;听起来很美的融合体验，背后到底靠什么撑着，代价是什么。&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;TL;DR&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;WSM 0.2.4 本质是「QEMU 虚拟机 + 窗口搬运工」，不是模拟层：底层跑完整 macOS Tahoe（Intel x86_64），靠 &lt;code&gt;reims-vgpu&lt;/code&gt; 虚拟显卡把 Metal 透给 guest。&lt;/li&gt;&#xA;&lt;li&gt;官方给的实测数字（SSD 环境）：冷启动 47-49 秒、空闲恢复开应用约 2.5 秒、热启动应用到首帧 1.4-2.4 秒、键盘输入到画面响应中位数约 46ms。&lt;/li&gt;&#xA;&lt;li&gt;三个最大的坑：安装流程在 92%/96% 两处反复卡死（0.2.3 → 0.2.4 才专门修）；guest 是 Intel macOS，&lt;strong&gt;只支持 Apple Silicon 的应用直接跑不了&lt;/strong&gt;；仓库&lt;strong&gt;没有开源许可证&lt;/strong&gt;，源码可下载≠可自由使用。&lt;/li&gt;&#xA;&lt;li&gt;它跟 Parallels Desktop 的「融合模式」不是一回事：Parallels 是商业产品，WSM 是个人项目，稳定性差一个量级，但免费、可白嫖。&lt;/li&gt;&#xA;&lt;li&gt;结论：&lt;strong&gt;值得折腾，别当生产力主力&lt;/strong&gt;。想体验「Windows 里开 Mac 应用」这个新鲜感，它现在能给你；想替代一台真 Mac，还差得远。&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;它到底是个什么东西&#34;&gt;它到底是个什么东西？&#xA;&lt;/h2&gt;&lt;p&gt;先纠正一个容易误解的名字。WSM 不是「让 Windows 能跑 .app 文件」的兼容层——它背后是一整台&lt;strong&gt;虚拟化的 macOS&lt;/strong&gt;。&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Unkernel on softon.top</title>
+		<link>https://softon.top/tags/unkernel/</link>
+		<description>Recent content in Unkernel on softon.top</description>
+		<generator>Hugo</generator>
+		<language>zh-CN</language>
+		
+		
+		
+		
+			<lastBuildDate>Fri, 01 Jan 2027 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="https://softon.top/tags/unkernel/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>wasmdroid：浏览器标签页里跑真 Android，还让 AI 用 MCP 接管手机</title>
+				<link>https://softon.top/software/wasmdroid-android-in-browser-tab-mcp-agent/</link>
+				<pubDate>Fri, 01 Jan 2027 00:00:00 +0000</pubDate>
+				<guid>https://softon.top/software/wasmdroid-android-in-browser-tab-mcp-agent/</guid>
+				<description>&lt;p&gt;拖个 APK 进浏览器，两秒多后一台 Android 17 亮屏。不用装模拟器，不用租云手机。&lt;/p&gt;&#xA;&lt;p&gt;一个 2026 年 12 月 6 日才建仓的项目 &lt;code&gt;Aditya1404Sal/wasmdroid&lt;/code&gt;，到 12 月 31 日已经 2958 星、315 个 fork，元旦前一天连发 v13.0.0 和 v13.1.0 两个版本。HN 上也冲过 352 分、74 条评论。&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;TL;DR&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;wasmdroid 不是模拟器壳子：它把 Linux 内核编成 WebAssembly，再用 arm64 JIT 跑 LineageOS 的 Android 15/16/17，图形走 Mesa virgl → WebGL2。&lt;/li&gt;&#xA;&lt;li&gt;冷启动不是从零开机，而是恢复一份已启动过的快照，官方说 Start 后约 2.6 秒可触摸；代价是首次要下 750–850 MB 系统镜像。&lt;/li&gt;&#xA;&lt;li&gt;内存是真门槛：Android 拿 2048 MB（Lite 1536 MB），浏览器标签页要 2.5–2.8 GB，手机上基本别想。&lt;/li&gt;&#xA;&lt;li&gt;MCP 侧给了 21 个工具，从 &lt;code&gt;screenshot&lt;/code&gt;、&lt;code&gt;tap&lt;/code&gt;、&lt;code&gt;install_app&lt;/code&gt; 到 &lt;code&gt;ask_person&lt;/code&gt;，AI 能看屏、能操作、能读 logcat；但 AI 连线要求两台电脑直连 WebRTC，没有中转服务器。&lt;/li&gt;&#xA;&lt;li&gt;底层功臣是 pi0 的 unkernel，wasmdroid 是它的 Android 移植演示；HN 评价分裂——惊叹架构，吐槽慢和 GPU 兼容。&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;h2 id=&#34;浏览器里的-android-是怎么跑起来的&#34;&gt;浏览器里的 Android 是怎么跑起来的？&#xA;&lt;/h2&gt;&lt;p&gt;官方 README 给了一张流程图，拆成四层，一层都不能省略：&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

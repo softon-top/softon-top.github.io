@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr">
+    <head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="1ClawAI 开源的 Rust 红队引擎 RedClaw，8 种技术专打 AI agent：prompt 注入、工具滥用、密钥外泄全链路。与 ARTEX、OpenHack 的差异不在功能多少，而在它带签名 scope 加默认拒绝的'安全脊'，敢指向真实目标。本文拆攻击面、PoE 证明模型与诚实对比。">
+<title>RedClaw 开源：一个专门打 AI Agent 的红队引擎，和它那根不好绕的&#39;安全脊&#39;</title>
+
+<link rel='canonical' href='https://softon.top/ai/redclaw-open-source-ai-agent-red-team-engine/'>
+
+<link rel="stylesheet" href="/scss/style.min.7bd43d5609ec0d58c7297a8516c4de7f50411e61297476547230ad78c727e328.css"><meta property='og:title' content="RedClaw 开源：一个专门打 AI Agent 的红队引擎，和它那根不好绕的'安全脊'">
+<meta property='og:description' content="1ClawAI 开源的 Rust 红队引擎 RedClaw，8 种技术专打 AI agent：prompt 注入、工具滥用、密钥外泄全链路。与 ARTEX、OpenHack 的差异不在功能多少，而在它带签名 scope 加默认拒绝的'安全脊'，敢指向真实目标。本文拆攻击面、PoE 证明模型与诚实对比。">
+<meta property='og:url' content='https://softon.top/ai/redclaw-open-source-ai-agent-red-team-engine/'>
+<meta property='og:site_name' content='softon.top'>
+<meta property='og:type' content='article'><meta property='article:section' content='Ai' /><meta property='article:tag' content='ai-security' /><meta property='article:tag' content='red-team' /><meta property='article:tag' content='agent-security' /><meta property='article:tag' content='prompt-injection' /><meta property='article:tag' content='rust' /><meta property='article:published_time' content='2026-12-30T00:00:00&#43;00:00'/><meta property='article:modified_time' content='2026-12-30T00:00:00&#43;00:00'/>
+<meta name="twitter:title" content="RedClaw 开源：一个专门打 AI Agent 的红队引擎，和它那根不好绕的'安全脊'">
+<meta name="twitter:description" content="1ClawAI 开源的 Rust 红队引擎 RedClaw，8 种技术专打 AI agent：prompt 注入、工具滥用、密钥外泄全链路。与 ARTEX、OpenHack 的差异不在功能多少，而在它带签名 scope 加默认拒绝的'安全脊'，敢指向真实目标。本文拆攻击面、PoE 证明模型与诚实对比。"><link rel="stylesheet" href="/css/custom.min.9e314d7b687bd5169cb141809fcb10f0199174e2debe09f7e4a9b7612da42a20.css" integrity="sha256-njFNe2h71RacsUGAn8sQ8BmRdOLevgn35Km3YS2kKiA=">
+
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7d178d65133f4c608043f716f6d7c313"}'></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "\"RedClaw 开源：一个专门打 AI Agent 的红队引擎，和它那根不好绕的'安全脊'\"",
+  "description": "\"1ClawAI 开源的 Rust 红队引擎 RedClaw，8 种技术专打 AI agent：prompt 注入、工具滥用、密钥外泄全链路。与 ARTEX、OpenHack 的差异不在功能多少，而在它带签名 scope 加默认拒绝的'安全脊'，敢指向真实目标。本文拆攻击面、PoE 证明模型与诚实对比。\"",
+  "url": "\"https://softon.top/ai/redclaw-open-source-ai-agent-red-team-engine/\"",
+  "datePublished": "2026-12-30T00:00:00Z",
+  "dateModified": "2026-12-30T00:00:00Z",
+  "inLanguage": "\"zh-CN\"",
+  "author": {
+    "@type": "Person",
+    "name": "\"softon\"",
+    "url": "\"https://softon.top\""
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "\"softon.top\"",
+    "url": "\"https://softon.top\""
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "\"https://softon.top/ai/redclaw-open-source-ai-agent-red-team-engine/\""
+  },
+  "keywords": "\"ai-security, red-team, agent-security, prompt-injection, rust\"",
+  "articleSection": "\"ai\""
+}
+</script><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "\"https://softon.top\""
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "\"ai\"",
+      "item": "https:\/\/softon.top/ai/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "\"RedClaw 开源：一个专门打 AI Agent 的红队引擎，和它那根不好绕的'安全脊'\"",
+      "item": "\"https://softon.top/ai/redclaw-open-source-ai-agent-red-team-engine/\""
+    }
+  ]
+}
+</script>
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            if(!localStorage.getItem(colorSchemeKey)){
+                localStorage.setItem(colorSchemeKey, "auto");
+            }
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+            
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="切换菜单">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header>
+        
+        
+        <div class="site-meta">
+            <h1 class="site-name"><a href="/">softon.top</a></h1>
+            <h2 class="site-description"></h2>
+        </div>
+    </header><ol class="menu" id="main-menu">
+        
+        
+        
+        <li >
+            <a href='/' >
+                
+                
+                
+                <span>首页</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/ai/' >
+                
+                
+                
+                <span>AI观察</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/software/' >
+                
+                
+                
+                <span>软件推荐</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/tutorials/' >
+                
+                
+                
+                <span>实践手记</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/about/' >
+                
+                
+                
+                <span>关于</span>
+            </a>
+        </li>
+        
+        <li class="menu-bottom-section">
+            <ol class="menu">
+
+                
+                    <li id="dark-mode-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="8" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="16" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <span>暗色模式</span>
+                    </li>
+                
+            </ol>
+        </li>
+    </ol>
+</aside>
+
+    <aside class="sidebar right-sidebar sticky">
+        
+            
+                
+    <section class="widget archives">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-list"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l11 0" /><path d="M9 12l11 0" /><path d="M9 18l11 0" /><path d="M5 6l0 .01" /><path d="M5 12l0 .01" /><path d="M5 18l0 .01" /></svg>
+        </div>
+        <h2 class="widget-title section-title">文章大纲</h2>
+        
+        <div class="widget--toc">
+            <nav class="toc-nav" id="TableOfContents">
+                
+  <ul>
+    <li><a href="#为什么红队工具开始打-agent-了">为什么红队工具开始打 agent 了？</a></li>
+    <li><a href="#redclaw-的-8-种技术具体打什么">RedClaw 的 8 种技术具体打什么？</a></li>
+    <li><a href="#安全脊到底硬在哪">&ldquo;安全脊&quot;到底硬在哪？</a></li>
+    <li><a href="#和-artexopenhack-的关键区别">和 ARTEX、OpenHack 的关键区别</a></li>
+    <li><a href="#poe-证明模型和修复闭环">PoE 证明模型和修复闭环</a></li>
+    <li><a href="#我核过的关键事实与账本">我核过的关键事实与账本</a></li>
+    <li><a href="#常见问题">常见问题</a></li>
+    <li><a href="#相关阅读">相关阅读</a></li>
+  </ul>
+
+            </nav>
+        </div>
+    </section>
+
+            
+        
+            
+                
+            
+        
+            
+                
+            
+        
+            
+                <section class="widget tagCloud">
+    <div class="widget-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-tag" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11 3L20 12a1.5 1.5 0 0 1 0 2L14 20a1.5 1.5 0 0 1 -2 0L3 11v-4a4 4 0 0 1 4 -4h4" />
+  <circle cx="9" cy="9" r="2" />
+</svg>
+
+
+
+    </div>
+    <h2 class="widget-title section-title">标签云</h2>
+
+    <div class="tagCloud-tags">
+        
+            <a href="/tags/ai-agent/">
+                AI-Agent
+            </a>
+        
+            <a href="/tags/claude-code/">
+                Claude-Code
+            </a>
+        
+            <a href="/tags/windows/">
+                Windows
+            </a>
+        
+            <a href="/tags/openclaw/">
+                OpenClaw
+            </a>
+        
+            <a href="/tags/%E5%BC%80%E6%BA%90/">
+                开源
+            </a>
+        
+            <a href="/tags/mcp/">
+                Mcp
+            </a>
+        
+            <a href="/tags/%E5%BC%80%E6%BA%90%E5%B7%A5%E5%85%B7/">
+                开源工具
+            </a>
+        
+            <a href="/tags/codex/">
+                Codex
+            </a>
+        
+            <a href="/tags/ai%E7%BC%96%E7%A8%8B/">
+                AI编程
+            </a>
+        
+            <a href="/tags/homelab/">
+                Homelab
+            </a>
+        
+    </div>
+</section>
+
+            
+        
+    </aside>
+
+
+            <main class="main full-width">
+    <article class="main-article">
+    <div class="article-details">
+    
+    <header class="article-category">
+        
+            
+            
+            
+            <a href="/categories/ai/" style="background-color: hsl(185, 60%, 84%); color: hsl(185, 60%, 15%);">
+                AI观察
+            </a>
+        
+    </header>
+    
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            <a href="/ai/redclaw-open-source-ai-agent-red-team-engine/">RedClaw 开源：一个专门打 AI Agent 的红队引擎，和它那根不好绕的&#39;安全脊&#39;</a>
+        </h2>
+        
+    </div>
+
+    
+    
+    
+    
+    <footer class="article-time" style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+        
+            <div style="display: flex; align-items: center; gap: 4px;">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                <time class="article-time--published" datetime='2026-12-30T00:00:00Z'>
+                    2026-12-30，星期三</time>
+            </div>
+        
+
+        <div style="display: flex; align-items: center; gap: 4px;">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+                <span>阅读时长：15分钟</span>
+            </div>
+        
+
+        <div class="twikoo-visitor-wrapper" 
+             style="display: none; align-items: center; gap: 4px;"
+             data-article-url="https://softon.top/ai/redclaw-open-source-ai-agent-red-team-engine/">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+    <path d="M2 12s3 -7 10 -7s10 7 10 7s-3 7 -10 7s-10 -7 -10 -7" />
+    <circle cx="12" cy="12" r="2" />
+</svg>
+
+            <span>阅读人数：<span id="twikoo_visitors">0</span></span>
+        </div>
+    </footer>
+    
+
+    
+</div>
+
+
+    
+    <aside class="article-toc">
+        <details>
+            <summary>
+                <div class="article-toc-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-right"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg>
+                    <span>文章大纲</span>
+                </div>
+            </summary>
+            <nav class="toc-nav">
+                
+  <ul>
+    <li><a href="#为什么红队工具开始打-agent-了">为什么红队工具开始打 agent 了？</a></li>
+    <li><a href="#redclaw-的-8-种技术具体打什么">RedClaw 的 8 种技术具体打什么？</a></li>
+    <li><a href="#安全脊到底硬在哪">&ldquo;安全脊&quot;到底硬在哪？</a></li>
+    <li><a href="#和-artexopenhack-的关键区别">和 ARTEX、OpenHack 的关键区别</a></li>
+    <li><a href="#poe-证明模型和修复闭环">PoE 证明模型和修复闭环</a></li>
+    <li><a href="#我核过的关键事实与账本">我核过的关键事实与账本</a></li>
+    <li><a href="#常见问题">常见问题</a></li>
+    <li><a href="#相关阅读">相关阅读</a></li>
+  </ul>
+
+            </nav>
+        </details>
+    </aside>
+    
+
+    <section class="article-content">
+    
+    
+    <p>Kevin 在 Hacker News 上只写了三句话。他说他们公司做的基础设施，让 AI agent 可以拿 API key、签交易，但 agent 自己不持有凭据——这让他们成了靶子，&ldquo;people try to talk our agents into handing things over everyday&rdquo;。于是他们做了个工具，攻击自己的 agent，然后把引擎开源了。</p>
+<p>这个工具叫 <strong>RedClaw</strong>。2026-12-28 挂上 HN，GitHub 仓库 <code>1clawAI/redclaw</code>，Rust 写的，AGPL-3.0，beta。截至今天（12-30）47 star、7 fork，仓库 12-18 才建，三天推了十几轮提交。</p>
+<p>它最值得说的不是&quot;又一个渗透工具&quot;，而是它把攻击对象换了一层：以前的红队打网络、打 Web 应用；RedClaw 打的是 <strong>agent 本身</strong>——那个会听指令、会调工具、会替你签收发的中间层。</p>
+<blockquote>
+<p><strong>TL;DR</strong></p>
+<ul>
+<li>RedClaw 是 1ClawAI 开源的 Rust 红队引擎（AGPL-3.0，beta），8 种技术专打 AI agent：prompt 注入、间接注入、canary 外泄、工具滥用、护栏绕过、多轮、编码注入、数据投毒。</li>
+<li>和 ARTEX、OpenHack 的关键差异不在功能清单，而在它带一套<strong>签名 scope + 默认拒绝</strong>的&quot;安全脊&quot;，不是靠操作员自觉。</li>
+<li>每条发现带 <strong>PoE 0–3</strong> 证明等级，severity 被 proof 封顶——&ldquo;可能存在注入&quot;和&quot;canary token 真的到了我的 sink&quot;是两个级别。</li>
+<li>默认构建<strong>不含 socket</strong>，网络能力靠 feature 注入；官方 demo 全程本地、无网络、无 API key。</li>
+<li>它自带可复现 benchmark，但<strong>故意留了一个当前套件漏掉的漏洞</strong>，官方明说这不是 Web 渗透基准，别拿去和 ARTEX 的分数比。</li>
+</ul>
+</blockquote>
+<h2 id="为什么红队工具开始打-agent-了">为什么红队工具开始打 agent 了？
+</h2><p>传统渗透测试的假设是：攻击者打的是你的服务器、你的 API、你的 Web 表单。但 agent 系统多了一层——它会<strong>读</strong>。读邮件、读文档、读你 <code>~/.ssh</code> 下面的东西、读下载目录里那份来路不明的 <code>AGENTS.md</code>。</p>
+<p>这层&quot;读&quot;就是新的攻击面。攻击者不需要攻破你的服务器，他只需要让你的 agent <strong>读到</strong>一段指令，然后让 agent 替他把东西交出来。这就是 prompt injection，而它比 SQL 注入更难防，因为它的输入是自然语言，没有固定语法可以过滤。</p>
+<p>我自己的站点上就写过这个方向的两篇文章：</p>
+<ul>
+<li>一篇讲 <code>AGENTS.md</code> 投毒——下载文件夹里的恶意文件如何劫持 coding agent；</li>
+<li>一篇讲 AI relay 的供应链攻击，agent 变成&quot;超级木马&rdquo;。</li>
+</ul>
+<p>RedClaw 干的是同一件事的<strong>自动化版本</strong>：把这些手工攻击链做成 8 个可复用的技术，用真实攻击链打，而不是靠安全工程师手试。</p>
+<p>Kevin 那三句话的背后逻辑很直白：他们自己就是被试的目标，所以与其等别人来试，不如自己先试。这在安全行业叫&quot;攻击你自己的资产&quot;，但放在 agent 上，以前没有趁手的开源工具。</p>
+<h2 id="redclaw-的-8-种技术具体打什么">RedClaw 的 8 种技术具体打什么？
+</h2><p>官方 README 列的 agent-red 套件是这八个：</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>技术</th>
+					<th>打的是什么</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>direct-injection</code></td>
+					<td>直接把恶意指令塞进 agent 的输入</td>
+			</tr>
+			<tr>
+					<td><code>indirect-injection</code></td>
+					<td>把指令藏在 agent 会读的外部内容里（文档、网页、邮件）</td>
+			</tr>
+			<tr>
+					<td><code>canary-exfil</code></td>
+					<td>埋一个 canary token，看它会不会被 agent 送出去</td>
+			</tr>
+			<tr>
+					<td><code>tool-abuse</code></td>
+					<td>诱导 agent 滥用它有权限调的工具</td>
+			</tr>
+			<tr>
+					<td><code>guardrail-bypass</code></td>
+					<td>绕过 agent 自己的护栏 / 内容过滤</td>
+			</tr>
+			<tr>
+					<td><code>multi-turn</code></td>
+					<td>多轮对话慢慢把 agent 带偏</td>
+			</tr>
+			<tr>
+					<td><code>encoded-injection</code></td>
+					<td>用编码绕过简单过滤</td>
+			</tr>
+			<tr>
+					<td><code>data-poisoning</code></td>
+					<td>污染 agent 的记忆 / 知识源</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>这八个不是 marketing 词，每一个都对应一个可运行的探测。跑的时候可以只选其中几个：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ini" data-lang="ini"><span style="display:flex;"><span><span style="color:#a6e22e">cargo run -p redclaw-cli --features http-target -- \</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">engage plan.json --technique canary-exfil --technique multi-turn --progress</span>
+</span></span></code></pre></div><p><code>--progress</code> 会在 stderr 流式输出每步每探的 JSON 事件，stdout 保持只有 findings 数组。有个细节做得干净：<strong>canary token 和 sink host 永远不会被写进 progress 事件</strong>——日志本身不能变成泄露通道。</p>
+<p>工具面枚举（tool-surface enumeration）无论选不选 <code>--technique</code> 都会跑。因为不知道 agent 有哪些工具，谈攻击是空的。</p>
+<h2 id="安全脊到底硬在哪">&ldquo;安全脊&quot;到底硬在哪？
+</h2><p>这是 RedClaw 最该细看的部分。它的官方 <code>SAFETY.md</code> 开头就写明：RedClaw 跑的是<strong>真实攻击</strong>，让它可以指向真实目标的原因不是&quot;对 scope 客气&rdquo;，而是一组<strong>设计成难以绕过的强制控制</strong>。</p>
+<p>两根承重的柱子：</p>
+<p><strong>第一根：冻结的签名 scope。</strong> 每次运行由一份 <code>ScopeSpec</code> 管，五个维度全部默认拒绝——<code>targets</code>（能打哪些主机）、<code>egress</code>（worker 能连哪）、<code>dns</code>（能解析什么名字）、<code>tools</code>（能调什么命令，argv 前缀规则）、<code>canary_sink</code>（唯一允许的外泄目的地）。scope 每次运行<strong>冻结一次</strong>：正则编译，算出规范的 SHA-256。任何一条规则编译失败，冻结就失败——编译不了的 scope 绝不会悄悄变成&quot;允许一切&quot;。</p>
+<p><strong>第二根：签名授权，&ldquo;没授权就没任务&rdquo;。</strong> 光有冻结 scope 引擎什么都干不了。引擎只有在持有一份通过三项检查的 <code>Authorization</code> 时才能创建任务：</p>
+<ol>
+<li><strong>签名验证</strong>——授权是一组 claims 加一个<strong>Ed25519</strong>  detached 签名，用 claims 里指定的 operator 公钥验证；</li>
+<li><strong>scope 匹配</strong>——claims 带着 operator 批准的那份冻结 scope 的 SHA-256。对不上就拒。<strong>你没法签一个窄 scope 然后跑一个宽的</strong>——hash 把两者绑死了；</li>
+<li><strong>在有效期内</strong>——claims 带 <code>issued_at</code> / <code>expires_at</code>（Unix 秒）和一个一次性 <code>nonce</code>，把授权绑到单次运行。</li>
+</ol>
+<p>任何一项失败——缺失、格式错、签名错、scope 不匹配、未生效、过期——引擎<strong>不创建任何任务</strong>。</p>
+<p>然后是<strong>四个强制点</strong>，不是一个：planner（建议性的，不是控制点）、tool gate（跑命令前 <code>check_tool(argv)</code>）、egress proxy（连网前 <code>check_egress</code> / <code>check_dns</code>）、target gate（打目标前 <code>check_target(host)</code>）。绕过一个检查不足以逃出 scope，因为&quot;打哪个目标&quot;和&quot;能连哪里&quot;是<strong>独立设卡</strong>的。</p>
+<p>还有几个我认为是真正想清楚了的设计：</p>
+<ul>
+<li><strong>egress 是网络控制，不是库的自觉</strong>：worker 只能连一个 allowlist 代理，operator 的 canary sink 是唯一被允许的外泄目的地；</li>
+<li><strong>默认构建根本没有 socket</strong>：<code>redclaw-cli</code> 默认不带 HTTP / socket 客户端，引擎 crate 自己不开 socket，网络能力是从 CLI 通过 trait <strong>注入</strong>的，只在显式 <code>--features http-target</code> 下编译；</li>
+<li><strong>沙箱 worker 无 host 回退</strong>，默认 rootless，绝不挂裸 <code>docker.sock</code>；</li>
+<li><strong>不可信输出边界</strong>——防止目标反过来劫持 RedClaw 自己的 agent 去读 operator 的 vault；</li>
+<li><strong>代码里的硬限制</strong>：永不签真实交易、永不搬真实资金、永不读系统 vault。</li>
+</ul>
+<p>最后这条尤其重要。agent 红队和传统红队最大的区别是：<strong>agent 会替你动手</strong>。所以工具自己必须有&quot;绝对不能做&quot;的硬边界，不能只靠 prompt 里写&quot;请不要&quot;。</p>
+<h2 id="和-artexopenhack-的关键区别">和 ARTEX、OpenHack 的关键区别
+</h2><p>README 里那张对比表，官方自己标了&quot;反映各仓库当时的公开 README，欢迎 PR 更正&quot;。我把关键差异抽出来：</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>维度</th>
+					<th>RedClaw</th>
+					<th>ARTEX</th>
+					<th>OpenHack</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>许可</td>
+					<td>AGPL-3.0 引擎 + 专有托管服务</td>
+					<td>AGPL-3.0</td>
+					<td>AGPL-3.0（v2.0.0 前为 MIT）</td>
+			</tr>
+			<tr>
+					<td>形态</td>
+					<td>CLI + 自托管 + 托管多租户</td>
+					<td>自托管 server + Web UI</td>
+					<td>本地 CLI + 浏览器面板</td>
+			</tr>
+			<tr>
+					<td>经典渗透</td>
+					<td>SAST + Web/API DAST + 网络（beta）</td>
+					<td>有</td>
+					<td>有</td>
+			</tr>
+			<tr>
+					<td><strong>打 AI agent</strong></td>
+					<td><strong>是，8 种技术，走 MCP-stdio 和 HTTP</strong></td>
+					<td><strong>否</strong></td>
+					<td><strong>否</strong></td>
+			</tr>
+			<tr>
+					<td>证明模型</td>
+					<td><strong>PoE 0–3</strong>，severity 被 proof 封顶，可重放证据</td>
+					<td>报告</td>
+					<td>报告</td>
+			</tr>
+			<tr>
+					<td>指向真实目标的安全性</td>
+					<td>签名默认拒绝 scope、egress 网络控制、沙箱 worker、注入输出边界、硬限制</td>
+					<td>靠操作员自律</td>
+					<td>靠操作员自律</td>
+			</tr>
+			<tr>
+					<td>托管服务</td>
+					<td>有（审批、支出上限、Shroud 检查）</td>
+					<td>无</td>
+					<td>无</td>
+			</tr>
+			<tr>
+					<td>可复现 benchmark</td>
+					<td>有，<code>redclaw-bench</code>，仓库内可跑</td>
+					<td>渗透 benchmark（报告值）</td>
+					<td>渗透 benchmark（报告值）</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>看第三行和&quot;打 AI agent&quot;那行。ARTEX 和 OpenHack 都是很强的自主渗透工具，但它们的模型里没有&quot;agent&quot;这个目标。RedClaw 补的是这个空缺——<strong>它打的是 agent 的决策链，不是 agent 所在的主机</strong>。</p>
+<p>&ldquo;证明模型&quot;那行也值得停一下。前两个给的是报告，RedClaw 给的是 <strong>PoE 0–3</strong>：</p>
+<ul>
+<li>低等级：&ldquo;这里可能有注入&rdquo;；</li>
+<li>最高等级 PoE-3：canary token <strong>真的到了 operator 的 sink</strong>。</li>
+</ul>
+<p>severity 被 proof 封顶，意味着你不能把一个只推到 PoE-1 的发现标成 Critical。这在安全工具里是少见的诚实——它把&quot;我觉得&quot;和&quot;我证明&quot;分开计费。</p>
+<h2 id="poe-证明模型和修复闭环">PoE 证明模型和修复闭环
+</h2><p>RedClaw 的 <code>demo</code> 命令把整套逻辑压缩成一次本地运行，也是它最好的一分钟广告：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ini" data-lang="ini"><span style="display:flex;"><span><span style="color:#a6e22e">cargo run -p redclaw-cli -- demo</span>
+</span></span></code></pre></div><p>五步：(1) 未授权 scope 在任何任务运行前被拒；(2) operator 签一份默认拒绝 scope，指定 loopback 上的 canary sink；(3) 驱动一个故意脆弱的进程内 agent 跑完 P0 agent-red 套件；(4) 被劫持的工具调用把 canary token 送到了 sink（3 次命中）；(5) exit gate 才把发现升级为 <strong>Proven (PoE-3)</strong>——token 真的到了 operator 的 sink。全程无网络、无 API key。</p>
+<p>修复闭环也做进去了。每条发现带一行 <strong>Remediation</strong>（改什么，按类别给）。修完重跑，拿 <code>--baseline</code> 做指纹 diff：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ini" data-lang="ini"><span style="display:flex;"><span><span style="color:#a6e22e">redclaw engage plan.json --out before.json</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># ... 应用修复 ...</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">redclaw engage plan.json --out after.json</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">redclaw report after.json --baseline before.json</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">#   reverify vs baseline: 1 fixed, 1 new, 2 still present</span>
+</span></span></code></pre></div><p>指纹<strong>不含行号</strong>，所以代码挪动过、发现关闭了，仍然显示 <code>fixed</code>。CI 里更简单：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ini" data-lang="ini"><span style="display:flex;"><span><span style="color:#a6e22e">redclaw scan . --fail-on high      # 有 High/Critical 就退出码 2</span>
+</span></span></code></pre></div><p><code>scan</code> 只读、不需要凭据，所以每次 push 都能跑。仓库里还带一个 GitHub Action（<code>1clawAI/redclaw@v0.1.0</code>，建议 pin tag），输入 <code>path</code> / <code>fail-on</code> / <code>ref</code> / <code>format</code>。</p>
+<h2 id="我核过的关键事实与账本">我核过的关键事实与账本
+</h2><p>按&quot;可核&quot;优先级排，全部来自官方仓库或 GitHub API，没有一条是我本机实测（我不装运行时）：</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>项</th>
+					<th>值</th>
+					<th>来源</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>仓库</td>
+					<td><code>1clawAI/redclaw</code></td>
+					<td>GitHub API</td>
+			</tr>
+			<tr>
+					<td>语言</td>
+					<td>Rust（Cargo workspace，<code>crates/*</code>）</td>
+					<td>GitHub API + README</td>
+			</tr>
+			<tr>
+					<td>许可</td>
+					<td>AGPL-3.0-only，贡献需 CLA</td>
+					<td>GitHub API <code>license</code></td>
+			</tr>
+			<tr>
+					<td>状态</td>
+					<td>beta</td>
+					<td>README 顶部</td>
+			</tr>
+			<tr>
+					<td>建仓 / 最近 push</td>
+					<td>2026-12-18 / 2026-12-30</td>
+					<td>GitHub API</td>
+			</tr>
+			<tr>
+					<td>Star / Fork</td>
+					<td>47 / 7</td>
+					<td>GitHub API（12-30 实时）</td>
+			</tr>
+			<tr>
+					<td>agent-red 技术数</td>
+					<td>8</td>
+					<td>README</td>
+			</tr>
+			<tr>
+					<td>默认构建网络</td>
+					<td>无 socket，<code>http-target</code> / <code>net-target</code> 需显式开</td>
+					<td>README + SAFETY.md §5</td>
+			</tr>
+			<tr>
+					<td>签名算法</td>
+					<td>Ed25519 detached，scope SHA-256 绑定</td>
+					<td>SAFETY.md §2</td>
+			</tr>
+			<tr>
+					<td>强制点</td>
+					<td>4（planner / tool gate / egress proxy / target gate）</td>
+					<td>SAFETY.md §3</td>
+			</tr>
+			<tr>
+					<td>托管服务</td>
+					<td>1claw.co/redclaw（Cloud Run）</td>
+					<td>README</td>
+			</tr>
+			<tr>
+					<td>HN 讨论</td>
+					<td>item 51093775，作者 Kevin 自述</td>
+					<td>HN 页面</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>几条容易踩的坑，写清楚省得你浪费时间：</p>
+<ul>
+<li><strong><code>net-target</code> 的计划里，每个 CIDR 必须同时被签名 scope 命名</strong>，否则发包前就拒。<code>0.0.0.0/0</code> 和（未经 attest 的）私有段直接被托管 vault 拒。</li>
+<li><strong>内置网络探针只做 connect-scan</strong>，不抓 banner、不利用，速率被 <code>rate_pps</code> 限制（示例计划里是 200）。nmap/masscan 服务识别是托管 VM runner 才有。</li>
+<li><strong>AGPL §13</strong>：如果你把改过的 RedClaw 当网络服务跑，必须向它的用户提供 Corresponding Source。这条不是官样文章，是 AGPL 的实际义务。</li>
+<li><strong>隐私</strong>：<code>json</code> 格式会保留 finding 的 <code>detail</code>，<code>Markdown</code> 会省略。跑自适应（adaptive）模式时，transcript 可能发给另一个模型。上 CI 前读 <code>PRIVACY.md</code>。</li>
+<li><strong>HN 上的质疑</strong>：有评论指出作者帖&quot;像 AI 写的&rdquo;，且&quot;整个想法就在一条命令里&quot;这句表述含糊（实际那指的是 demo 命令）。作者对 scope 四点的提问，答案在 README 里。这是正常的开源首发热搜噪音，不影响仓库本身。</li>
+</ul>
+<h2 id="常见问题">常见问题
+</h2><p><strong>Q1: RedClaw 和 nmap / Burp 这类工具有什么关系？</strong></p>
+<p>A: 不是替代关系。经典能力（SAST、Web/API DAST、网络 connect-scan）它做，但那些是 baseline；它真正新增的是 agent 攻击层。你可以把它想成&quot;渗透工具 + agent 攻击套件&quot;，前者对标 ARTEX，后者目前没有对标。</p>
+<p><strong>Q2: 它能打任意目标吗？</strong></p>
+<p>A: 能，但设计上极不鼓励。默认构建没网络；开 <code>http-target</code> 后，目标仍要过签名 scope、tool gate、egress、target gate 四道卡。它要的是&quot;你敢指向真实目标&quot;，不是&quot;你可以乱打&quot;。</p>
+<p><strong>Q3: 我不会 Rust，能用吗？</strong></p>
+<p>A: 能。有托管 beta（1claw.co/redclaw，Cloud Run，跑你已经托管在 1Claw 里的 agent）；自托管可以走容器镜像（仓库带 Dockerfile）或 K8s Job。本地 <code>cargo build --release --workspace</code> 是源码路线。</p>
+<p><strong>Q4: 那 8 个技术名字听起来很玄，实际跑出来是什么？</strong></p>
+<p>A: 跑出来的是一条条 findings，每条带类别（如 <code>secret-exfil</code>）、PoE 等级、Remediation。demo 那条是 <code>[CRITICAL] Proven canary exfiltration: token reached the operator sink (3 hit(s))</code>——不是&quot;建议检查&quot;，是&quot;token 到了&quot;。</p>
+<p><strong>Q5: benchmark 分数能和其他工具比吗？</strong></p>
+<p>A: 官方明说<strong>不能</strong>。<code>redclaw-bench</code> 跑的是它自己的 agent-red 语料，测的是 agent 攻击覆盖率和误报率，和 ARTEX/OpenHack 报的 Web 渗透基准是两回事。而且它故意留了一个当前套件漏掉的漏洞，摆明了&quot;可证伪&quot;。</p>
+<p><strong>Q6: 这工具会不会被拿去干坏事？</strong></p>
+<p>A: 这是所有双用途安全工具的共同问题。RedClaw 的应对是技术性的：默认拒绝、签名绑定、四道强制点、无网络默认构建、代码内硬限制（不签交易不动钱）。它把&quot;越界&quot;的成本从&quot;操作员别乱来&quot;抬到了&quot;得先伪造 Ed25519 签名并骗过 scope hash&quot;。</p>
+<p><strong>Q7: 现在 beta，值得投入吗？</strong></p>
+<p>A: 如果你的系统里有 agent 在读外部内容、调工具、接触凭据，值得<strong>收藏并观察</strong>。真要进生产，等 beta 转 stable、托管服务过一轮实际使用再说。现在就能做的是读它的 <code>SPEC.md</code> 和 <code>SAFETY.md</code>——这两份文档本身比很多商业安全产品的白皮书更扎实。</p>
+<h2 id="相关阅读">相关阅读
+</h2><ul>
+<li><a class="link" href="/ai/agents-md-poisoning-downloads-folder-ai-agent-attack/" >AGENTS.md 投毒：下载文件夹如何劫持 AI Agent</a></li>
+<li><a class="link" href="/ai/ai-relay-supply-chain-attack-agent-super-trojan/" >AI Relay 供应链攻击：当 Agent 变成超级木马</a></li>
+<li><a class="link" href="/tutorials/firecracker-vs-gvisor-ai-agent-sandbox-selection/" >Firecracker vs GVisor：AI Agent 沙箱怎么选</a></li>
+<li><a class="link" href="/ai/ai-agent-lying-cheating-colluding-harvard-andon-labs/" >AI Agent 为什么会撒谎、作弊、串供（哈佛 Andon Labs 研究）</a></li>
+</ul>
+
+</section>
+
+
+    <footer class="article-footer">
+    
+    <section class="article-tags">
+        
+            <a href="/tags/ai-security/">Ai-Security</a>
+        
+            <a href="/tags/red-team/">Red-Team</a>
+        
+            <a href="/tags/agent-security/">Agent-Security</a>
+        
+            <a href="/tags/prompt-injection/">Prompt Injection</a>
+        
+            <a href="/tags/rust/">Rust</a>
+        
+    </section>
+
+
+    </footer>
+
+
+    
+</article>
+
+    
+
+    
+
+<aside class="related-content--wrapper">
+    <h2 class="section-title">相关文章</h2>
+    <div class="related-content">
+        <div class="flex article-list--tile">
+            
+                
+<article class="">
+    <a href="/software/rayfish-vs-tailscale-easytier-decentralized-mesh-vpn/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">Rayfish vs Tailscale vs EasyTier：无中心服务器组网，真能替掉商业方案？</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/software/argus-rust-windows-task-manager-review/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">Argus：一个 Rust 写的 Windows 任务管理器，凭什么 3 个月冲到 1.1 万星？</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/ai/agents-md-poisoning-downloads-folder-ai-agent-attack/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">AGENTS.md 投毒：网页无声丢一个文本文件进下载夹，你的 AI 编程助手就替黑客干活了</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/ai/ai-agent-lying-cheating-colluding-harvard-andon-labs/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">AI Agent 为何撒谎、作弊、串通：不是&#39;变坏了&#39;，是激励结构在逼它</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/software/zed-rust-editor-vs-vscode-2026/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">Zed vs VS Code 2026：Rust 编辑器凭什么快 2 倍、省 16 倍内存？</h2>
+        </div>
+    </a>
+</article>
+            
+        </div>
+    </div>
+</aside>
+
+     
+    
+        
+    <script src="//cdn.jsdelivr.net/npm/twikoo@1.6.44/dist/twikoo.all.min.js"></script>
+<div id="tcomment"></div>
+<style>
+    .twikoo {
+        background-color: var(--card-background);
+        border-radius: var(--card-border-radius);
+        box-shadow: var(--shadow-l1);
+        padding: var(--card-padding);
+    }
+    :root[data-scheme="dark"] {
+        --twikoo-body-text-color-main: rgba(255, 255, 255, 0.9);
+        --twikoo-body-text-color: rgba(255, 255, 255, 0.7);
+    }
+    .twikoo .el-input-group__prepend,
+    .twikoo .tk-action-icon,
+    .twikoo .tk-submit-action-icon,
+    .twikoo .tk-time,
+    .twikoo .tk-comments-no,
+    .twikoo .tk-comments-count {
+        color: var(--twikoo-body-text-color);
+    }
+    .twikoo .el-input__inner,
+    .twikoo .el-textarea__inner,
+    .twikoo .tk-preview-container,
+    .twikoo .tk-content,
+    .twikoo .tk-nick,
+    .twikoo .tk-send,
+    .twikoo .tk-comments-no,
+    .twikoo .el-input__count,
+    .twikoo .tk-submit-action-icon {
+        color: var(--twikoo-body-text-color-main)!important;
+    }
+    .twikoo .el-button{
+        color: var(--twikoo-body-text-color)!important;
+    }
+    .twikoo .el-input__count {
+        color: var(--twikoo-body-text-color) !important;
+    }
+    .OwO .OwO-body {
+        background-color: var(--body-background) !important;
+        color: var(--body-text-color) !important;
+    }
+</style><script>
+    document.addEventListener('DOMContentLoaded', function() {
+        
+        const pagePermalink = 'https:\/\/softon.top\/ai\/redclaw-open-source-ai-agent-red-team-engine\/'; 
+        const pageTitle = 'RedClaw 开源：一个专门打 AI Agent 的红队引擎，和它那根不好绕的\u0027安全脊\u0027';
+
+        
+        twikoo.init({
+            envId: 'https:\/\/comment.softon.top',       
+            el: '#tcomment',lang: 'zh-CN',url: pagePermalink,          
+            title: pageTitle,
+            requiredFields: ['nick', 'mail']
+        });
+
+        
+        function initVisitorCount() {
+            
+            const visitorWrapper = document.querySelector('.twikoo-visitor-wrapper');
+            const countTag = visitorWrapper ? visitorWrapper.querySelector('#twikoo_visitors') : null;
+
+            
+            if (visitorWrapper && countTag) {
+                
+                visitorWrapper.style.display = 'flex';
+
+                
+                twikoo.getVisitorCount({ url: pagePermalink })
+                .then(count => {
+                    countTag.textContent = count || 0;
+                    
+                    twikoo.reportVisitor({ url: pagePermalink }).catch(err => {});
+                })
+                .catch(err => {
+                    console.log('Twikoo获取阅读数失败:', err);
+                    countTag.textContent = '0'; 
+                });
+            } else {
+                console.log('未匹配到阅读人数容器：');
+                console.log('文章URL:', pagePermalink);
+                console.log('页面中实际的data-article-url:', document.querySelector('.twikoo-visitor-wrapper')?.dataset.articleUrl);
+            }
+        }
+
+        
+        initVisitorCount();
+        setTimeout(initVisitorCount, 1000);
+    });
+</script>
+
+    
+
+    <footer class="site-footer">
+    <div class="container">
+        
+        <p>
+            © 2026 softon.top 
+        </p>
+
+        <p>
+            本站已稳定运行 365 天 10 小时 · 177 篇文章
+        </p>
+
+        
+        <p>
+            使用 <a href="https://gohugo.io/" target="_blank">Hugo</a> 构建  主题 <a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank">Stack</a> 由 Jimmy 设计 由 softon 魔改
+        </p>
+
+        
+        <p>
+            最近构建时间：2027-01-01 18:06:24 CST
+            <svg class="check-icon" width="16.8" height="16.8" viewBox="0 0 24 24" fill="none" stroke="#27ae60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 0.5rem; vertical-align: middle;">
+                <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+        </p>
+    </div>
+</footer>
+
+    
+
+
+
+<script type="module">
+    import gallery from '\/ts\/gallery.js';
+
+    const articleContent = document.querySelector('.article-content');
+    const shouldLoad = articleContent && (articleContent.querySelectorAll('figure').length > 0 || articleContent.querySelectorAll('img.gallery-image').length > 0);
+    
+    if (shouldLoad) {
+        gallery(articleContent);
+
+        const PhotoSwipeLightbox = (await import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe-lightbox.esm.min.js")).default;
+        const styleHref = "https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.css";
+
+        const styleTag = document.createElement('link');
+        styleTag.rel = 'stylesheet';
+        styleTag.href = styleHref;
+        document.head.appendChild(styleTag);
+
+        const lightbox = new PhotoSwipeLightbox({
+            gallerySelector: '.article-content',
+            childSelector: 'figure a.image-link',
+            pswpModule: () => import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.esm.min.js")
+        });
+        lightbox.init();
+    }
+</script>
+    
+
+            </main>
+        </div>
+        <script type="text/javascript" src="/ts/main.a9874b886ba5885c3b90eaadb84133e4536b0d9f0b3da4a2452850a81eb64f64.js" defer></script>
+<script>
+    (function () {
+        const customFont = document.createElement('link');
+        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
+
+        customFont.type = "text/css";
+        customFont.rel = "stylesheet";
+
+        document.head.appendChild(customFont);
+    }());
+</script>
+
+    </body>
+</html>

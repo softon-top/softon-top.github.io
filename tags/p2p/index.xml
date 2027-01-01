@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>P2p on softon.top</title>
+		<link>https://softon.top/tags/p2p/</link>
+		<description>Recent content in P2p on softon.top</description>
+		<generator>Hugo</generator>
+		<language>zh-CN</language>
+		
+		
+		
+		
+			<lastBuildDate>Wed, 23 Dec 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="https://softon.top/tags/p2p/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Rayfish vs Tailscale vs EasyTier：无中心服务器组网，真能替掉商业方案？</title>
+				<link>https://softon.top/software/rayfish-vs-tailscale-easytier-decentralized-mesh-vpn/</link>
+				<pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://softon.top/software/rayfish-vs-tailscale-easytier-decentralized-mesh-vpn/</guid>
+				<description>&lt;p&gt;你有没有过这种时刻：家里的 NAS、公司的电脑、云上的小鸡，明明都是你自己的设备，却像隔着太平洋——想传个文件要绕公网、想远程桌面要先求端口映射、想给朋友开个游戏服还得去买个中转机。于是 Tailscale 出现了，一键把设备拉进同一个虚拟局域网，爽了五年。但 Tailscale 有个前提：它得连自家的协调服务器。设备发现、身份验证、IP 分配，全靠那个中心。&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;TL;DR&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Rayfish 用 DHT 做设备发现、用加密身份生成固定 IPv6，彻底去掉中心协调服务器；这是它和 Tailscale 最本质的区别。&lt;/li&gt;&#xA;&lt;li&gt;三者都支持 NAT 穿透、都可用邀请码/无需账号加入，但 Tailscale 强在成熟度与生态，EasyTier 强在子网路由与 IPv4，Rayfish 强在无中心与密钥化 Mesh SSH。&lt;/li&gt;&#xA;&lt;li&gt;Rayfish 官方 README 自称 experimental、pre-1.0、未经独立安全审计，别拿它跑生产关键系统。&lt;/li&gt;&#xA;&lt;li&gt;真正值得迁移的场景只有两类：极度厌恶任何第三方基础设施、以及想在多台设备间用设备身份免分发公钥做 SSH。&lt;/li&gt;&#xA;&lt;li&gt;结论：尝鲜可以，主力网络仍建议 Tailscale；想完全去中心化，先跑一周再下决心。&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;h2 id=&#34;先说清楚一件事rayfish-不是又一个-tailscale-克隆&#34;&gt;先说清楚一件事：Rayfish 不是&amp;quot;又一个 Tailscale 克隆&amp;quot;&#xA;&lt;/h2&gt;&lt;p&gt;很多人看到&amp;quot;组网工具&amp;quot;三个字就自动归类。但 Rayfish 的底层技术选型和 Tailscale 根本不是一路。&lt;/p&gt;&#xA;&lt;p&gt;Tailscale 的底座是 WireGuard——一个极其精简的内核态加密隧道协议。它负责把数据包安全地送到对端，但&amp;quot;对端在哪&amp;quot;&amp;ldquo;它是谁&amp;quot;&amp;ldquo;给它分什么 IP&amp;quot;这些事，全交给 Tailscale 自己的协调服务器（coordination server）处理。你注册账号、登录、设备上线时跟控制面打个招呼，控制面再把对方的公钥和地址推给你。所以哪怕流量走的是 P2P 直连，&lt;strong&gt;控制面依然是中心化的&lt;/strong&gt;。&lt;/p&gt;&#xA;&lt;p&gt;Rayfish 换了个思路：它不用 WireGuard，底层用开源 P2P 网络通信库 &lt;a class=&#34;link&#34; href=&#34;https://iroh.computer&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;&#xA;    &gt;iroh&lt;/a&gt;，跑在 QUIC 协议上。设备发现靠&lt;strong&gt;分布式哈希表（DHT）&lt;/strong&gt;——你可以把它理解成一个没有中央目录的电话簿，每台设备都能在上面查到&amp;quot;这个网络里还有谁&amp;rdquo;。而 IP 地址呢？不需要谁分配，直接由每台设备的&lt;strong&gt;加密身份推导&lt;/strong&gt;出一个固定的 IPv6 地址。于是中心协调服务器这个环节被整个删掉了。&lt;/p&gt;&#xA;&lt;p&gt;官方 README 说得很直白：&lt;code&gt;without an account, control server, or infrastructure to host&lt;/code&gt;——不注册账号、不要控制服务器、没有任何需要你自己托管的基础设施。&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

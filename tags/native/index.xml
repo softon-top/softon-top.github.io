@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Native on softon.top</title>
+		<link>https://softon.top/tags/native/</link>
+		<description>Recent content in Native on softon.top</description>
+		<generator>Hugo</generator>
+		<language>zh-CN</language>
+		
+		
+		
+		
+			<lastBuildDate>Thu, 03 Dec 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="https://softon.top/tags/native/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>装了 5 个 SSH 客户端后，我留下了一个 20MB 的 Go 原生怪咖：Motty 上手记</title>
+				<link>https://softon.top/software/motty-go-native-ssh-client-viva-no-electron/</link>
+				<pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://softon.top/software/motty-go-native-ssh-client-viva-no-electron/</guid>
+				<description>&lt;p&gt;你有没有过这种时刻：只是想连上服务器看一眼日志，结果先等终端启动三秒，再看着任务管理器里那个 400MB 的 Electron 进程叹气。&lt;/p&gt;&#xA;&lt;p&gt;我最近把手上 5 个 SSH 客户端轮着用了一遍，最后留在 Dock 上的，是一个安装包只有 20MB 的 Go 原生项目 &lt;strong&gt;Motty&lt;/strong&gt;。它没有 Electron，没有内嵌浏览器，没有 JavaScript 层。用作者自己的话说：&lt;strong&gt;SSH 客户端已经很多了，我还是又写了一个。&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;TL;DR&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Motty 用 Go + 自研 Viva 桌面框架，直连 Metal/Direct3D/Vulkan，彻底绕开 Electron；最新 v0.4.57 的 macOS arm64 安装包 19.6MB、Windows 安装程序 16.9MB、Linux deb 21.5MB。&lt;/li&gt;&#xA;&lt;li&gt;作者公布的 M2 Pro 自测数据：启动到可用 80-103ms，空闲 CPU 低于 0.01%，终端无变化时单帧绘制 40.5µs、零分配。&lt;/li&gt;&#xA;&lt;li&gt;终端、SFTP 面板、端口转发、VNC/RDP 远程桌面、AI 助手共用一个窗口，会话不再需要第二个 App 或一个浏览器标签页。&lt;/li&gt;&#xA;&lt;li&gt;AI 分 Ask / Agent 两种模式，Agent 可代跑命令但过风险审批门；终端内容默认脱敏后才进模型；另有默认关闭、仅回环的 MCP 服务。&lt;/li&gt;&#xA;&lt;li&gt;短板同样直白：2026-10 才建仓、单人维护、无移动端、无云同步保险库、Linux 包未签名，AUR/AppImage 缺席。&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;h2 id=&#34;为什么一个-go-客户端值得你试&#34;&gt;为什么一个 Go 客户端值得你试？&#xA;&lt;/h2&gt;&lt;p&gt;先说最扎心的对比。你机器上那个能连 SSH、能分屏、能SFTP 的客户端，大概率是 Electron。它的代价不是&amp;quot;多一点内存&amp;quot;这么温和——Electron 应用动辄三四百兆起步，某些版本直接奔着 1G 去，空闲时渲染循环还在跑，风扇时不时无故起飞。&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

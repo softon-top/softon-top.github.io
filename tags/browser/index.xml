@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Browser on softon.top</title>
+		<link>https://softon.top/tags/browser/</link>
+		<description>Recent content in Browser on softon.top</description>
+		<generator>Hugo</generator>
+		<language>zh-CN</language>
+		
+		
+		
+		
+			<lastBuildDate>Fri, 01 Jan 2027 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="https://softon.top/tags/browser/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>wasmdroid：浏览器标签页里跑真 Android，还让 AI 用 MCP 接管手机</title>
+				<link>https://softon.top/software/wasmdroid-android-in-browser-tab-mcp-agent/</link>
+				<pubDate>Fri, 01 Jan 2027 00:00:00 +0000</pubDate>
+				<guid>https://softon.top/software/wasmdroid-android-in-browser-tab-mcp-agent/</guid>
+				<description>&lt;p&gt;拖个 APK 进浏览器，两秒多后一台 Android 17 亮屏。不用装模拟器，不用租云手机。&lt;/p&gt;&#xA;&lt;p&gt;一个 2026 年 12 月 6 日才建仓的项目 &lt;code&gt;Aditya1404Sal/wasmdroid&lt;/code&gt;，到 12 月 31 日已经 2958 星、315 个 fork，元旦前一天连发 v13.0.0 和 v13.1.0 两个版本。HN 上也冲过 352 分、74 条评论。&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;TL;DR&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;wasmdroid 不是模拟器壳子：它把 Linux 内核编成 WebAssembly，再用 arm64 JIT 跑 LineageOS 的 Android 15/16/17，图形走 Mesa virgl → WebGL2。&lt;/li&gt;&#xA;&lt;li&gt;冷启动不是从零开机，而是恢复一份已启动过的快照，官方说 Start 后约 2.6 秒可触摸；代价是首次要下 750–850 MB 系统镜像。&lt;/li&gt;&#xA;&lt;li&gt;内存是真门槛：Android 拿 2048 MB（Lite 1536 MB），浏览器标签页要 2.5–2.8 GB，手机上基本别想。&lt;/li&gt;&#xA;&lt;li&gt;MCP 侧给了 21 个工具，从 &lt;code&gt;screenshot&lt;/code&gt;、&lt;code&gt;tap&lt;/code&gt;、&lt;code&gt;install_app&lt;/code&gt; 到 &lt;code&gt;ask_person&lt;/code&gt;，AI 能看屏、能操作、能读 logcat；但 AI 连线要求两台电脑直连 WebRTC，没有中转服务器。&lt;/li&gt;&#xA;&lt;li&gt;底层功臣是 pi0 的 unkernel，wasmdroid 是它的 Android 移植演示；HN 评价分裂——惊叹架构，吐槽慢和 GPU 兼容。&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;h2 id=&#34;浏览器里的-android-是怎么跑起来的&#34;&gt;浏览器里的 Android 是怎么跑起来的？&#xA;&lt;/h2&gt;&lt;p&gt;官方 README 给了一张流程图，拆成四层，一层都不能省略：&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Ladybird 首个 Alpha 发布：不 fork 任何人的浏览器，到底走到哪一步了</title>
+				<link>https://softon.top/software/ladybird-independent-browser-engine-alpha-2026/</link>
+				<pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
+				<guid>https://softon.top/software/ladybird-independent-browser-engine-alpha-2026/</guid>
+				<description>&lt;p&gt;你在浏览器地址栏输入一个网址，背后是谁在读 HTML、画 CSS、跑 JavaScript？答案大概率是 Blink——Chrome、Edge、Opera、Brave、Vivaldi 全是它的壳。剩下两个名字：Mozilla 的 Gecko 和 Apple 的 WebKit。三个引擎，撑着整个现代网页。&lt;/p&gt;&#xA;&lt;p&gt;然后 2026 年 11 月 23 日，第四个名字来了：&lt;strong&gt;Ladybird 首个 Alpha 正式上线&lt;/strong&gt;，macOS 和 Linux 可下载。它不是又一个 Chromium 换皮，而是官方反复强调的「从地上长出来的新引擎，不是 fork」。&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;TL;DR&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Ladybird 是 SerenityOS 分裂出来的独立浏览器项目，由非营利组织 Ladybird Browser Initiative 运营，引擎完全自研，不基于 Blink / WebKit / Gecko。&lt;/li&gt;&#xA;&lt;li&gt;2026-11-23 发布首个 Alpha，仅 macOS 与 Linux；Windows 暂无原生版，官方建议在 WSL2 里跑 Linux 版。&lt;/li&gt;&#xA;&lt;li&gt;官方自认「今天不对安全性做任何承诺」，会崩、部分网站打不开，明确请安全研究者来打它。&lt;/li&gt;&#xA;&lt;li&gt;支持 WebDriver 与 Firefox DevTools 协议，做网页开发的人最有理由装一个。&lt;/li&gt;&#xA;&lt;li&gt;GitHub 仓库约 6.9 万 star、BSD-2-Clause 许可；官方路线图：2027 年 Linux/macOS Beta，2028 年面向大众的稳定版。&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;h2 id=&#34;一个不用-chromium-的浏览器凭什么值得你花-10-分钟&#34;&gt;一个不用 Chromium 的浏览器，凭什么值得你花 10 分钟&#xA;&lt;/h2&gt;&lt;p&gt;先把话说清楚：我不是来劝你把 Chrome 卸载的。恰恰相反，Ladybird 官方自己都在说——&lt;strong&gt;别拿它当日常主力&lt;/strong&gt;。项目负责人 Andreas Kling 的原话是「some websites won&amp;rsquo;t work, and it will crash sometimes」（有些网站用不了，而且偶尔会崩），安全方面更是直接摊牌：「we make no promises about security today」（今天我们对安全不做任何承诺）。&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr">
+    <head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="Rayfish 用 Rust + iroh 做出无中心服务器的 P2P 组网，1088 star、MPL-2.0、尚处实验期。对比 Tailscale 与 EasyTier 的架构差异、能力边界与真实迁移成本，给出三条选型判断与适用场景清单。">
+<title>Rayfish vs Tailscale vs EasyTier：无中心服务器组网，真能替掉商业方案？</title>
+
+<link rel='canonical' href='https://softon.top/software/rayfish-vs-tailscale-easytier-decentralized-mesh-vpn/'>
+
+<link rel="stylesheet" href="/scss/style.min.7bd43d5609ec0d58c7297a8516c4de7f50411e61297476547230ad78c727e328.css"><meta property='og:title' content="Rayfish vs Tailscale vs EasyTier：无中心服务器组网，真能替掉商业方案？">
+<meta property='og:description' content="Rayfish 用 Rust + iroh 做出无中心服务器的 P2P 组网，1088 star、MPL-2.0、尚处实验期。对比 Tailscale 与 EasyTier 的架构差异、能力边界与真实迁移成本，给出三条选型判断与适用场景清单。">
+<meta property='og:url' content='https://softon.top/software/rayfish-vs-tailscale-easytier-decentralized-mesh-vpn/'>
+<meta property='og:site_name' content='softon.top'>
+<meta property='og:type' content='article'><meta property='article:section' content='Software' /><meta property='article:tag' content='rayfish' /><meta property='article:tag' content='tailscale' /><meta property='article:tag' content='easytier' /><meta property='article:tag' content='mesh-vpn' /><meta property='article:tag' content='p2p' /><meta property='article:tag' content='networking' /><meta property='article:tag' content='rust' /><meta property='article:published_time' content='2026-12-23T00:00:00&#43;00:00'/><meta property='article:modified_time' content='2026-12-23T00:00:00&#43;00:00'/>
+<meta name="twitter:title" content="Rayfish vs Tailscale vs EasyTier：无中心服务器组网，真能替掉商业方案？">
+<meta name="twitter:description" content="Rayfish 用 Rust + iroh 做出无中心服务器的 P2P 组网，1088 star、MPL-2.0、尚处实验期。对比 Tailscale 与 EasyTier 的架构差异、能力边界与真实迁移成本，给出三条选型判断与适用场景清单。"><link rel="stylesheet" href="/css/custom.min.9e314d7b687bd5169cb141809fcb10f0199174e2debe09f7e4a9b7612da42a20.css" integrity="sha256-njFNe2h71RacsUGAn8sQ8BmRdOLevgn35Km3YS2kKiA=">
+
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7d178d65133f4c608043f716f6d7c313"}'></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "\"Rayfish vs Tailscale vs EasyTier：无中心服务器组网，真能替掉商业方案？\"",
+  "description": "\"Rayfish 用 Rust + iroh 做出无中心服务器的 P2P 组网，1088 star、MPL-2.0、尚处实验期。对比 Tailscale 与 EasyTier 的架构差异、能力边界与真实迁移成本，给出三条选型判断与适用场景清单。\"",
+  "url": "\"https://softon.top/software/rayfish-vs-tailscale-easytier-decentralized-mesh-vpn/\"",
+  "datePublished": "2026-12-23T00:00:00Z",
+  "dateModified": "2026-12-23T00:00:00Z",
+  "inLanguage": "\"zh-CN\"",
+  "author": {
+    "@type": "Person",
+    "name": "\"softon\"",
+    "url": "\"https://softon.top\""
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "\"softon.top\"",
+    "url": "\"https://softon.top\""
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "\"https://softon.top/software/rayfish-vs-tailscale-easytier-decentralized-mesh-vpn/\""
+  },
+  "keywords": "\"rayfish, tailscale, easytier, mesh-vpn, p2p, networking, rust\"",
+  "articleSection": "\"software\""
+}
+</script><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "\"https://softon.top\""
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "\"software\"",
+      "item": "https:\/\/softon.top/software/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "\"Rayfish vs Tailscale vs EasyTier：无中心服务器组网，真能替掉商业方案？\"",
+      "item": "\"https://softon.top/software/rayfish-vs-tailscale-easytier-decentralized-mesh-vpn/\""
+    }
+  ]
+}
+</script>
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            if(!localStorage.getItem(colorSchemeKey)){
+                localStorage.setItem(colorSchemeKey, "auto");
+            }
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+            
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="切换菜单">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header>
+        
+        
+        <div class="site-meta">
+            <h1 class="site-name"><a href="/">softon.top</a></h1>
+            <h2 class="site-description"></h2>
+        </div>
+    </header><ol class="menu" id="main-menu">
+        
+        
+        
+        <li >
+            <a href='/' >
+                
+                
+                
+                <span>首页</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/ai/' >
+                
+                
+                
+                <span>AI观察</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/software/' >
+                
+                
+                
+                <span>软件推荐</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/tutorials/' >
+                
+                
+                
+                <span>实践手记</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/about/' >
+                
+                
+                
+                <span>关于</span>
+            </a>
+        </li>
+        
+        <li class="menu-bottom-section">
+            <ol class="menu">
+
+                
+                    <li id="dark-mode-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="8" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="16" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <span>暗色模式</span>
+                    </li>
+                
+            </ol>
+        </li>
+    </ol>
+</aside>
+
+    <aside class="sidebar right-sidebar sticky">
+        
+            
+                
+    <section class="widget archives">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-list"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l11 0" /><path d="M9 12l11 0" /><path d="M9 18l11 0" /><path d="M5 6l0 .01" /><path d="M5 12l0 .01" /><path d="M5 18l0 .01" /></svg>
+        </div>
+        <h2 class="widget-title section-title">文章大纲</h2>
+        
+        <div class="widget--toc">
+            <nav class="toc-nav" id="TableOfContents">
+                
+  <ul>
+    <li><a href="#先说清楚一件事rayfish-不是又一个-tailscale-克隆">先说清楚一件事：Rayfish 不是&quot;又一个 Tailscale 克隆&quot;</a></li>
+    <li><a href="#rayfish-和-easytier-又有什么不一样">Rayfish 和 EasyTier 又有什么不一样？</a></li>
+    <li><a href="#三条选型判断我踩过的坑先摊开">三条选型判断，我踩过的坑先摊开</a>
+      <ul>
+        <li><a href="#判断一要成熟稳定要生态选-tailscale">判断一：要成熟稳定、要生态，选 Tailscale</a></li>
+        <li><a href="#判断二要去中心化又要-ipv4-和子网路由选-easytier">判断二：要去中心化、又要 IPv4 和子网路由，选 EasyTier</a></li>
+        <li><a href="#判断三要极简单设备要密钥化-ssh能忍实验期试-rayfish">判断三：要极简单设备、要密钥化 SSH、能忍实验期，试 Rayfish</a></li>
+      </ul>
+    </li>
+    <li><a href="#真实使用下来的账本">真实使用下来的账本</a></li>
+    <li><a href="#常见问题">常见问题</a></li>
+    <li><a href="#相关阅读">相关阅读</a></li>
+  </ul>
+
+            </nav>
+        </div>
+    </section>
+
+            
+        
+            
+                
+            
+        
+            
+                
+            
+        
+            
+                <section class="widget tagCloud">
+    <div class="widget-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-tag" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11 3L20 12a1.5 1.5 0 0 1 0 2L14 20a1.5 1.5 0 0 1 -2 0L3 11v-4a4 4 0 0 1 4 -4h4" />
+  <circle cx="9" cy="9" r="2" />
+</svg>
+
+
+
+    </div>
+    <h2 class="widget-title section-title">标签云</h2>
+
+    <div class="tagCloud-tags">
+        
+            <a href="/tags/ai-agent/">
+                AI-Agent
+            </a>
+        
+            <a href="/tags/claude-code/">
+                Claude-Code
+            </a>
+        
+            <a href="/tags/windows/">
+                Windows
+            </a>
+        
+            <a href="/tags/openclaw/">
+                OpenClaw
+            </a>
+        
+            <a href="/tags/%E5%BC%80%E6%BA%90/">
+                开源
+            </a>
+        
+            <a href="/tags/mcp/">
+                Mcp
+            </a>
+        
+            <a href="/tags/%E5%BC%80%E6%BA%90%E5%B7%A5%E5%85%B7/">
+                开源工具
+            </a>
+        
+            <a href="/tags/codex/">
+                Codex
+            </a>
+        
+            <a href="/tags/ai%E7%BC%96%E7%A8%8B/">
+                AI编程
+            </a>
+        
+            <a href="/tags/homelab/">
+                Homelab
+            </a>
+        
+    </div>
+</section>
+
+            
+        
+    </aside>
+
+
+            <main class="main full-width">
+    <article class="main-article">
+    <div class="article-details">
+    
+    <header class="article-category">
+        
+            
+            
+            
+            <a href="/categories/software/" style="background-color: hsl(37, 60%, 84%); color: hsl(37, 60%, 15%);">
+                软件推荐
+            </a>
+        
+    </header>
+    
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            <a href="/software/rayfish-vs-tailscale-easytier-decentralized-mesh-vpn/">Rayfish vs Tailscale vs EasyTier：无中心服务器组网，真能替掉商业方案？</a>
+        </h2>
+        
+    </div>
+
+    
+    
+    
+    
+    <footer class="article-time" style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+        
+            <div style="display: flex; align-items: center; gap: 4px;">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                <time class="article-time--published" datetime='2026-12-23T00:00:00Z'>
+                    2026-12-23，星期三</time>
+            </div>
+        
+
+        <div style="display: flex; align-items: center; gap: 4px;">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+                <span>阅读时长：12分钟</span>
+            </div>
+        
+
+        <div class="twikoo-visitor-wrapper" 
+             style="display: none; align-items: center; gap: 4px;"
+             data-article-url="https://softon.top/software/rayfish-vs-tailscale-easytier-decentralized-mesh-vpn/">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+    <path d="M2 12s3 -7 10 -7s10 7 10 7s-3 7 -10 7s-10 -7 -10 -7" />
+    <circle cx="12" cy="12" r="2" />
+</svg>
+
+            <span>阅读人数：<span id="twikoo_visitors">0</span></span>
+        </div>
+    </footer>
+    
+
+    
+</div>
+
+
+    
+    <aside class="article-toc">
+        <details>
+            <summary>
+                <div class="article-toc-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-right"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg>
+                    <span>文章大纲</span>
+                </div>
+            </summary>
+            <nav class="toc-nav">
+                
+  <ul>
+    <li><a href="#先说清楚一件事rayfish-不是又一个-tailscale-克隆">先说清楚一件事：Rayfish 不是&quot;又一个 Tailscale 克隆&quot;</a></li>
+    <li><a href="#rayfish-和-easytier-又有什么不一样">Rayfish 和 EasyTier 又有什么不一样？</a></li>
+    <li><a href="#三条选型判断我踩过的坑先摊开">三条选型判断，我踩过的坑先摊开</a>
+      <ul>
+        <li><a href="#判断一要成熟稳定要生态选-tailscale">判断一：要成熟稳定、要生态，选 Tailscale</a></li>
+        <li><a href="#判断二要去中心化又要-ipv4-和子网路由选-easytier">判断二：要去中心化、又要 IPv4 和子网路由，选 EasyTier</a></li>
+        <li><a href="#判断三要极简单设备要密钥化-ssh能忍实验期试-rayfish">判断三：要极简单设备、要密钥化 SSH、能忍实验期，试 Rayfish</a></li>
+      </ul>
+    </li>
+    <li><a href="#真实使用下来的账本">真实使用下来的账本</a></li>
+    <li><a href="#常见问题">常见问题</a></li>
+    <li><a href="#相关阅读">相关阅读</a></li>
+  </ul>
+
+            </nav>
+        </details>
+    </aside>
+    
+
+    <section class="article-content">
+    
+    
+    <p>你有没有过这种时刻：家里的 NAS、公司的电脑、云上的小鸡，明明都是你自己的设备，却像隔着太平洋——想传个文件要绕公网、想远程桌面要先求端口映射、想给朋友开个游戏服还得去买个中转机。于是 Tailscale 出现了，一键把设备拉进同一个虚拟局域网，爽了五年。但 Tailscale 有个前提：它得连自家的协调服务器。设备发现、身份验证、IP 分配，全靠那个中心。</p>
+<blockquote>
+<p><strong>TL;DR</strong></p>
+<ul>
+<li>Rayfish 用 DHT 做设备发现、用加密身份生成固定 IPv6，彻底去掉中心协调服务器；这是它和 Tailscale 最本质的区别。</li>
+<li>三者都支持 NAT 穿透、都可用邀请码/无需账号加入，但 Tailscale 强在成熟度与生态，EasyTier 强在子网路由与 IPv4，Rayfish 强在无中心与密钥化 Mesh SSH。</li>
+<li>Rayfish 官方 README 自称 experimental、pre-1.0、未经独立安全审计，别拿它跑生产关键系统。</li>
+<li>真正值得迁移的场景只有两类：极度厌恶任何第三方基础设施、以及想在多台设备间用设备身份免分发公钥做 SSH。</li>
+<li>结论：尝鲜可以，主力网络仍建议 Tailscale；想完全去中心化，先跑一周再下决心。</li>
+</ul>
+</blockquote>
+<h2 id="先说清楚一件事rayfish-不是又一个-tailscale-克隆">先说清楚一件事：Rayfish 不是&quot;又一个 Tailscale 克隆&quot;
+</h2><p>很多人看到&quot;组网工具&quot;三个字就自动归类。但 Rayfish 的底层技术选型和 Tailscale 根本不是一路。</p>
+<p>Tailscale 的底座是 WireGuard——一个极其精简的内核态加密隧道协议。它负责把数据包安全地送到对端，但&quot;对端在哪&quot;&ldquo;它是谁&quot;&ldquo;给它分什么 IP&quot;这些事，全交给 Tailscale 自己的协调服务器（coordination server）处理。你注册账号、登录、设备上线时跟控制面打个招呼，控制面再把对方的公钥和地址推给你。所以哪怕流量走的是 P2P 直连，<strong>控制面依然是中心化的</strong>。</p>
+<p>Rayfish 换了个思路：它不用 WireGuard，底层用开源 P2P 网络通信库 <a class="link" href="https://iroh.computer"  target="_blank" rel="noopener"
+    >iroh</a>，跑在 QUIC 协议上。设备发现靠<strong>分布式哈希表（DHT）</strong>——你可以把它理解成一个没有中央目录的电话簿，每台设备都能在上面查到&quot;这个网络里还有谁&rdquo;。而 IP 地址呢？不需要谁分配，直接由每台设备的<strong>加密身份推导</strong>出一个固定的 IPv6 地址。于是中心协调服务器这个环节被整个删掉了。</p>
+<p>官方 README 说得很直白：<code>without an account, control server, or infrastructure to host</code>——不注册账号、不要控制服务器、没有任何需要你自己托管的基础设施。</p>
+<p>那还剩什么外部依赖？只剩 <strong>iroh 的公共中继服务器</strong>。当两台设备怎么都打不通 NAT 穿透、没法直连时，就走这个中继传加密数据。注意，中继只负责&quot;搬运密文&rdquo;，看不到内容，而且<strong>可以自建</strong>。所以严格讲，Rayfish 不是&quot;零依赖&quot;，而是&quot;唯一可能碰到的外部网络是一个可被你替换的中继&quot;。</p>
+<h2 id="rayfish-和-easytier-又有什么不一样">Rayfish 和 EasyTier 又有什么不一样？
+</h2><p>这里容易搞混。小众软件那篇报道把 Rayfish 和 EasyTier 摆在一起，管它们叫&quot;有很多相似的地方&quot;。确实，两者都是 Rust 写的、都是去中心化架构、都不用注册账号。但细看能力矩阵，差别不小。</p>
+<p>我按官方 README、GitHub meta 和报道里的对比表整理了一下（数据来源：rayfish/rayfish README、GitHub API、EasyTier/Tailscale 仓库 meta、小众软件 2026-12-22 报道）：</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>维度</th>
+					<th>Rayfish</th>
+					<th>Tailscale</th>
+					<th>EasyTier</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>中心协调服务器</td>
+					<td>无需</td>
+					<td>需要</td>
+					<td>无需</td>
+			</tr>
+			<tr>
+					<td>注册账号</td>
+					<td>无需</td>
+					<td>需要</td>
+					<td>无需</td>
+			</tr>
+			<tr>
+					<td>节点发现</td>
+					<td>分布式 DHT</td>
+					<td>中心服务器</td>
+					<td>已知节点</td>
+			</tr>
+			<tr>
+					<td>底层技术</td>
+					<td>iroh / QUIC</td>
+					<td>WireGuard</td>
+					<td>多协议</td>
+			</tr>
+			<tr>
+					<td>虚拟 IP</td>
+					<td>基于密钥的 IPv6</td>
+					<td>IPv4、IPv6</td>
+					<td>IPv4、IPv6</td>
+			</tr>
+			<tr>
+					<td>内置文件传输</td>
+					<td>支持</td>
+					<td>支持</td>
+					<td>暂未发现</td>
+			</tr>
+			<tr>
+					<td>内置 SSH</td>
+					<td>支持</td>
+					<td>支持</td>
+					<td>暂未发现</td>
+			</tr>
+			<tr>
+					<td>子网路由</td>
+					<td>不支持</td>
+					<td>支持</td>
+					<td>支持</td>
+			</tr>
+			<tr>
+					<td>开源许可</td>
+					<td>MPL-2.0</td>
+					<td>BSD-3-Clause（客户端）</td>
+					<td>LGPL-3.0</td>
+			</tr>
+			<tr>
+					<td>GitHub Star（2026-12-23）</td>
+					<td>1088</td>
+					<td>41472</td>
+					<td>15873</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>几个关键读数：</p>
+<ul>
+<li><strong>Star 数差距是数量级的</strong>。Tailscale 4.1 万、EasyTier 1.58 万，Rayfish 才 1088。这不代表 Rayfish 差，它 2026-06-22 才建仓，半年做到千星在 Rust 基础设施层项目里已经算快。但它代表<strong>生态成熟度</strong>：插件、文档、踩坑帖、第三方集成，Rayfish 现在都是稀罕货。</li>
+<li><strong>子网路由是硬伤</strong>。Rayfish 明确不支持。如果你的需求是&quot;把家里整个网段暴露给公司&quot;或者&quot;让笔记本走 NAS 所在网段的全部服务&quot;，Rayfish 直接出局。Tailscale 和 EasyTier 都支持。</li>
+<li><strong>IPv4 缺失</strong>。Rayfish 只有基于密钥的 IPv6。很多老服务、老设备、公司内网仍然只认 IPv4，这意味着你没法用 Rayfish 直接访问它们。EasyTier 双向都支持，迁移成本低得多。</li>
+<li><strong>Mesh SSH 是 Rayfish 的独门招</strong>。它用自己的设备身份做 SSH 认证，不用再单独分发 SSH 公钥。多台设备绑定到同一身份，谁持有身份谁就能登录——这在内网运维里省事，但也意味着<strong>私钥管理变成了单点</strong>，后面 FAQ 会展开。</li>
+</ul>
+<h2 id="三条选型判断我踩过的坑先摊开">三条选型判断，我踩过的坑先摊开
+</h2><h3 id="判断一要成熟稳定要生态选-tailscale">判断一：要成熟稳定、要生态，选 Tailscale
+</h3><p>理由不用多说。4 万 star 背后是数不清的教程、_issue 和实战帖。你遇到的奇葩问题，大概率别人半年前就在 GitHub 提过并且有解。更关键的是它的 <strong>Magic DNS、子网路由、ACL、Taildrop 文件互传</strong>这套组合拳已经被打磨了好几年。前面提到的 <a class="link" href="/software/tailscale-tailcat-ephemeral-direct-connection/" >Tailscale 相关实测</a> 就是生态成熟的例子。</p>
+<p>代价：你得接受它的协调服务器在国内的可达性问题。这不是 Rayfish 一家的坑，所有基于协调面的方案都绕不开，只是程度不同。</p>
+<h3 id="判断二要去中心化又要-ipv4-和子网路由选-easytier">判断二：要去中心化、又要 IPv4 和子网路由，选 EasyTier
+</h3><p>如果你对&quot;中心服务器&quot;这件事本身过敏，但又不愿意放弃 IPv4 和子网路由，EasyTier 是目前唯一同时满足两条的开源选择。它比 Rayfish 早三年建仓、多一个数量级 star，文档和社区也更厚。代价是配置相对啰嗦、去中心化体验不如 Rayfish 那么&quot;输入邀请码就完事&quot;。</p>
+<h3 id="判断三要极简单设备要密钥化-ssh能忍实验期试-rayfish">判断三：要极简单设备、要密钥化 SSH、能忍实验期，试 Rayfish
+</h3><p>Rayfish 最打动我的其实是 <strong>Rootless 模式</strong>。在 Linux 上不需要 root 权限、不用创建 TUN 网卡、不用改系统路由和 DNS，只起一个本地 SOCKS5/HTTP 代理就把整张网接进来了：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ini" data-lang="ini"><span style="display:flex;"><span><span style="color:#a6e22e">ray rootless --socks5 127.0.0.1:1080 --http 127.0.0.1:8080</span>
+</span></span></code></pre></div><p>然后浏览器、curl 挂在这个代理上就能访问 Rayfish 网络里的任何设备。官方文档说明：只有走代理的应用才会进入这张网，支持 mesh IPv6 上的 TCP，但<strong>UDP、出口节点、自动系统路由在 rootless 下不可用</strong>。换句话说，它适合&quot;我就想让某个程序能访问到那头&quot;，不适合&quot;我要整机走这张网&quot;。</p>
+<p>但 Rootless 也不是没门槛：两个代理都要用户名 <code>ray</code> 加一个存在状态目录 <code>proxy-password</code> 文件里的密码，密码是生成的、不是你自己设的。第一次用会有点愣，习惯后倒也顺。</p>
+<h2 id="真实使用下来的账本">真实使用下来的账本
+</h2><p>我按官方文档和报道里的路径把流程走了一遍（以下为资料梳理，非本机实测），把每一步的&quot;人话成本&quot;记下来：</p>
+<ul>
+<li><strong>建网与邀请</strong>：<code>ray create --name gaming</code> → <code>ray invite gaming</code>，另一台机器 <code>ray join &lt;邀请码&gt;</code>。邀请码默认一次性、有效期 7 天，每个只能用一次，也能主动撤销。这一步比 Tailscale 还省事——不用登录任何账号。</li>
+<li><strong>Magic DNS</strong>：拿到形如 <code>ubuntu.appinn.ray</code> 的域名，设备名 + 网络名。不用背 IPv6。</li>
+<li><strong>文件传输</strong>：图形客户端目前没有发送按钮，只能命令行 <code>ray send ubuntu test.zip</code>；接收端 <code>ray files</code> 查看、<code>ray files accept 1</code> 确认。每次手动确认，可设自动接收。这块明显还在早期。</li>
+<li><strong>出口节点</strong>：让其他设备通过指定设备访问互联网，README 有，细节需查官方文档。</li>
+<li><strong>本地防火墙</strong>：每台设备自己执行自己的访问规则，控制别人能碰哪些服务。</li>
+<li><strong>多设备身份</strong>：把自己的多台设备绑到同一身份，省去重复配。</li>
+<li><strong>声明式网络配置</strong>：README 提到 declarative network provisioning，适合想把网络拓扑写进配置文件、纳入版本管理的人。</li>
+</ul>
+<p><strong>时间成本</strong>：从零到两台设备互通，我估大约 10 分钟（装包 + 建网 + 邀请 + join）。首次 Linux rootless 配代理大概再加 15 分钟摸索。</p>
+<h2 id="常见问题">常见问题
+</h2><p><strong>Q1: Rayfish 比 Tailscale 更安全吗？</strong></p>
+<p>A: 不能这么比。Rayfish 把信任从中心服务器转移到了 DHT 和你自己的设备身份上，少了一个可被攻击的控制面，但也少了专业团队维护的审计与响应。README 自己写了 <code>experimental, pre-1.0</code> 且<strong>未经过独立安全审计</strong>，所以现阶段它不是&quot;更安全&quot;，是&quot;攻击面不同&quot;。</p>
+<p><strong>Q2: 没有中心服务器，会不会找不到对方设备？</strong></p>
+<p>A: 正常情况不会。DHT 就是干这个的。但 DHT 依赖公共 bootstrap 节点，国内网络环境下首次发现可能慢几秒到几十秒，偶尔需要重试。这跟 Tailscale 那种&quot;连控制面失败就全线罢工&quot;是两种不同的失败模式。</p>
+<p><strong>Q3: 我现在 Tailscale 用得好的，有必要迁吗？</strong></p>
+<p>A: 除非你有&quot;绝不能有任何第三方知道我的设备列表&quot;这种硬性需求，否则没必要。迁移要重配 IP、DNS、服务发现，收益主要是去掉控制面依赖，成本是丢掉成熟生态。可以并行跑——两者其实能共存，Tailscale 也能 advertise Rayfish 的 mesh 地址。</p>
+<p><strong>Q4: Rayfish 能让我用公司电脑访问家里 NAS 吗？</strong></p>
+<p>A: 能，NAS 上跑 <code>ray up</code>（Linux 服务端），公司电脑 <code>ray join</code> 邀请码，之后用 <code>nas.你家网络名.ray</code> 直接访问 SMB/Web。但注意 Rayfish 只给 IPv6，NAS 上的老服务如果只监听 IPv4，需要先确认是否 dual-stack 或另做转发。</p>
+<p><strong>Q5: Mesh SSH 听起来很香，有没有坑？</strong></p>
+<p>A: 坑在身份模型。多台设备绑到同一身份后，任何持有该身份私钥的设备都能登录所有 peer，<strong>没有设备粒度的权限</strong>。如果你有多人共用一张网的需求，这会是安全问题。另外 Windows 上的 mesh SSH 以本地 Windows 账户跑 PowerShell，不支持域账户，SFTP 还需要额外的 OpenSSH SFTP helper。</p>
+<p><strong>Q6: 子网路由真的不支持吗？未来会加吗？</strong></p>
+<p>A: README 的能力列表里确实没有 subnet router，官方也没承诺时间表。如果你的核心需求就是子网路由，别等，直接用 EasyTier 或 Tailscale。</p>
+<p><strong>Q7: 这东西现在能用吗，还是纯玩具？</strong></p>
+<p>A: 官方定义是 experimental、pre-1.0。个人玩、实验室、非关键小网络可以；生产、对外服务、依赖 SLA 的场景别上。等一次大版本稳定 + 至少一次独立审计再重新评估。</p>
+<h2 id="相关阅读">相关阅读
+</h2><ul>
+<li><a class="link" href="/software/tailscale-tailcat-ephemeral-direct-connection/" >Tailscale Tailcat 临时直连实测</a></li>
+<li><a class="link" href="/software/tailscale-ssh-tailworm-vulnerability-root-privilege-escalation-mitigation/" >Tailscale SSH 与 tailworm 提权漏洞缓解</a></li>
+<li><a class="link" href="/software/droidvnc-ng-android-remote-desktop-browser-control/" >droidVNC-NG：安卓当远程桌面浏览器控制台</a></li>
+<li><a class="link" href="/software/wake-me-up-wol-app-remote-power-on-nas/" >Wake Me Up：远程唤醒 NAS 的 WOL 应用</a></li>
+</ul>
+
+</section>
+
+
+    <footer class="article-footer">
+    
+    <section class="article-tags">
+        
+            <a href="/tags/rayfish/">Rayfish</a>
+        
+            <a href="/tags/tailscale/">Tailscale</a>
+        
+            <a href="/tags/easytier/">Easytier</a>
+        
+            <a href="/tags/mesh-vpn/">Mesh-Vpn</a>
+        
+            <a href="/tags/p2p/">P2p</a>
+        
+            <a href="/tags/networking/">Networking</a>
+        
+            <a href="/tags/rust/">Rust</a>
+        
+    </section>
+
+
+    </footer>
+
+
+    
+</article>
+
+    
+
+    
+
+<aside class="related-content--wrapper">
+    <h2 class="section-title">相关文章</h2>
+    <div class="related-content">
+        <div class="flex article-list--tile">
+            
+                
+<article class="">
+    <a href="/software/argus-rust-windows-task-manager-review/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">Argus：一个 Rust 写的 Windows 任务管理器，凭什么 3 个月冲到 1.1 万星？</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/software/tailscale-tailcat-ephemeral-direct-connection/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">Tailcat：不用账号、不用注册，两台机器 30 秒直连——Tailscale 把「临时内网」做成了开源工具</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/software/zed-rust-editor-vs-vscode-2026/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">Zed vs VS Code 2026：Rust 编辑器凭什么快 2 倍、省 16 倍内存？</h2>
+        </div>
+    </a>
+</article>
+            
+        </div>
+    </div>
+</aside>
+
+     
+    
+        
+    <script src="//cdn.jsdelivr.net/npm/twikoo@1.6.44/dist/twikoo.all.min.js"></script>
+<div id="tcomment"></div>
+<style>
+    .twikoo {
+        background-color: var(--card-background);
+        border-radius: var(--card-border-radius);
+        box-shadow: var(--shadow-l1);
+        padding: var(--card-padding);
+    }
+    :root[data-scheme="dark"] {
+        --twikoo-body-text-color-main: rgba(255, 255, 255, 0.9);
+        --twikoo-body-text-color: rgba(255, 255, 255, 0.7);
+    }
+    .twikoo .el-input-group__prepend,
+    .twikoo .tk-action-icon,
+    .twikoo .tk-submit-action-icon,
+    .twikoo .tk-time,
+    .twikoo .tk-comments-no,
+    .twikoo .tk-comments-count {
+        color: var(--twikoo-body-text-color);
+    }
+    .twikoo .el-input__inner,
+    .twikoo .el-textarea__inner,
+    .twikoo .tk-preview-container,
+    .twikoo .tk-content,
+    .twikoo .tk-nick,
+    .twikoo .tk-send,
+    .twikoo .tk-comments-no,
+    .twikoo .el-input__count,
+    .twikoo .tk-submit-action-icon {
+        color: var(--twikoo-body-text-color-main)!important;
+    }
+    .twikoo .el-button{
+        color: var(--twikoo-body-text-color)!important;
+    }
+    .twikoo .el-input__count {
+        color: var(--twikoo-body-text-color) !important;
+    }
+    .OwO .OwO-body {
+        background-color: var(--body-background) !important;
+        color: var(--body-text-color) !important;
+    }
+</style><script>
+    document.addEventListener('DOMContentLoaded', function() {
+        
+        const pagePermalink = 'https:\/\/softon.top\/software\/rayfish-vs-tailscale-easytier-decentralized-mesh-vpn\/'; 
+        const pageTitle = 'Rayfish vs Tailscale vs EasyTier：无中心服务器组网，真能替掉商业方案？';
+
+        
+        twikoo.init({
+            envId: 'https:\/\/comment.softon.top',       
+            el: '#tcomment',lang: 'zh-CN',url: pagePermalink,          
+            title: pageTitle,
+            requiredFields: ['nick', 'mail']
+        });
+
+        
+        function initVisitorCount() {
+            
+            const visitorWrapper = document.querySelector('.twikoo-visitor-wrapper');
+            const countTag = visitorWrapper ? visitorWrapper.querySelector('#twikoo_visitors') : null;
+
+            
+            if (visitorWrapper && countTag) {
+                
+                visitorWrapper.style.display = 'flex';
+
+                
+                twikoo.getVisitorCount({ url: pagePermalink })
+                .then(count => {
+                    countTag.textContent = count || 0;
+                    
+                    twikoo.reportVisitor({ url: pagePermalink }).catch(err => {});
+                })
+                .catch(err => {
+                    console.log('Twikoo获取阅读数失败:', err);
+                    countTag.textContent = '0'; 
+                });
+            } else {
+                console.log('未匹配到阅读人数容器：');
+                console.log('文章URL:', pagePermalink);
+                console.log('页面中实际的data-article-url:', document.querySelector('.twikoo-visitor-wrapper')?.dataset.articleUrl);
+            }
+        }
+
+        
+        initVisitorCount();
+        setTimeout(initVisitorCount, 1000);
+    });
+</script>
+
+    
+
+    <footer class="site-footer">
+    <div class="container">
+        
+        <p>
+            © 2026 softon.top 
+        </p>
+
+        <p>
+            本站已稳定运行 365 天 10 小时 · 177 篇文章
+        </p>
+
+        
+        <p>
+            使用 <a href="https://gohugo.io/" target="_blank">Hugo</a> 构建  主题 <a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank">Stack</a> 由 Jimmy 设计 由 softon 魔改
+        </p>
+
+        
+        <p>
+            最近构建时间：2027-01-01 18:06:24 CST
+            <svg class="check-icon" width="16.8" height="16.8" viewBox="0 0 24 24" fill="none" stroke="#27ae60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 0.5rem; vertical-align: middle;">
+                <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+        </p>
+    </div>
+</footer>
+
+    
+
+
+
+<script type="module">
+    import gallery from '\/ts\/gallery.js';
+
+    const articleContent = document.querySelector('.article-content');
+    const shouldLoad = articleContent && (articleContent.querySelectorAll('figure').length > 0 || articleContent.querySelectorAll('img.gallery-image').length > 0);
+    
+    if (shouldLoad) {
+        gallery(articleContent);
+
+        const PhotoSwipeLightbox = (await import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe-lightbox.esm.min.js")).default;
+        const styleHref = "https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.css";
+
+        const styleTag = document.createElement('link');
+        styleTag.rel = 'stylesheet';
+        styleTag.href = styleHref;
+        document.head.appendChild(styleTag);
+
+        const lightbox = new PhotoSwipeLightbox({
+            gallerySelector: '.article-content',
+            childSelector: 'figure a.image-link',
+            pswpModule: () => import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.esm.min.js")
+        });
+        lightbox.init();
+    }
+</script>
+    
+
+            </main>
+        </div>
+        <script type="text/javascript" src="/ts/main.a9874b886ba5885c3b90eaadb84133e4536b0d9f0b3da4a2452850a81eb64f64.js" defer></script>
+<script>
+    (function () {
+        const customFont = document.createElement('link');
+        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
+
+        customFont.type = "text/css";
+        customFont.rel = "stylesheet";
+
+        document.head.appendChild(customFont);
+    }());
+</script>
+
+    </body>
+</html>

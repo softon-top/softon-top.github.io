@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Superpowers on softon.top</title>
+		<link>https://softon.top/tags/superpowers/</link>
+		<description>Recent content in Superpowers on softon.top</description>
+		<generator>Hugo</generator>
+		<language>zh-CN</language>
+		
+		
+		
+		
+			<lastBuildDate>Wed, 16 Dec 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="https://softon.top/tags/superpowers/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>装了最流行的 AI 编程插件，结果更强的模型反而更慢了：一份 42 个真实 issue 的对照实验</title>
+				<link>https://softon.top/tutorials/superpowers-plugin-makes-stronger-coding-agent-worse-randal-olson-test/</link>
+				<pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://softon.top/tutorials/superpowers-plugin-makes-stronger-coding-agent-worse-randal-olson-test/</guid>
+				<description>&lt;blockquote&gt;&#xA;&lt;p&gt;你可能装了它，还觉得它让 agent「更专业」。一份对照实验说：&lt;strong&gt;它可能正在让你的前沿模型退化&lt;/strong&gt;。&lt;/p&gt;&#xA;&lt;p&gt;更扎心的是——这恰好是「装得越多越好」的反面。&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;h2 id=&#34;tldr&#34;&gt;TL;DR&#xA;&lt;/h2&gt;&lt;ul&gt;&#xA;&lt;li&gt;Superpowers 强制 agent 先写规格/计划、测试驱动、逐任务评审。设计初衷是好的，但它把「&lt;strong&gt;怎么做&lt;/strong&gt;」写死了。&lt;/li&gt;&#xA;&lt;li&gt;42 个真实 issue 对照：Sol 解题率 &lt;strong&gt;65.5% → 54.8%&lt;/strong&gt;，Terra &lt;strong&gt;56.0% → 53.6%&lt;/strong&gt;，只有最弱的 Luna &lt;strong&gt;27.4% → 34.5%&lt;/strong&gt; 反而更好。&lt;/li&gt;&#xA;&lt;li&gt;三个模型单题耗时中位数&lt;strong&gt;全部上升&lt;/strong&gt;；Sol 单题中位 token 成本 &lt;strong&gt;$0.75 → $2.19&lt;/strong&gt;，接近三倍。&lt;/li&gt;&#xA;&lt;li&gt;作者结论：&lt;strong&gt;强模型已经能自己决定怎么做事，多余流程是税&lt;/strong&gt;。预算够上 Sol 级模型，就别装。&lt;/li&gt;&#xA;&lt;li&gt;可操作的判断：指令要写「&lt;strong&gt;要什么、怎样算好&lt;/strong&gt;」，别写死「&lt;strong&gt;分几步、先干哪步&lt;/strong&gt;」。模型换代时，重测你的 AGENTS.md 和 skills。&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;hr&gt;&#xA;&lt;h2 id=&#34;一先说清楚-superpowers-是什么&#34;&gt;一、先说清楚 Superpowers 是什么&#xA;&lt;/h2&gt;&lt;p&gt;它不是 Anthropic 出的东西。&lt;/p&gt;&#xA;&lt;p&gt;Superpowers 是 &lt;strong&gt;Jesse Vincent 和 Prime Radiant 团队&lt;/strong&gt;维护的第三方 skills 库，MIT 协议，托管在 &lt;code&gt;obra/superpowers&lt;/code&gt;。它进了 Anthropic 官方 Claude Code 插件市场（marketplace），带「Anthropic verified」标记——但&lt;strong&gt;源头仍是第三方&lt;/strong&gt;，不是 Claude 内置功能。2026 年 11 月的版本号是 &lt;code&gt;v7.0.2&lt;/code&gt;，安装量 13 万+。&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

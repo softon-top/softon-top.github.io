@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Tags on softon.top</title>
+		<link>https://softon.top/tags/</link>
+		<description>Recent content in Tags on softon.top</description>
+		<generator>Hugo</generator>
+		<language>zh-CN</language>
+		
+		
+		
+		
+			<lastBuildDate>Fri, 01 Jan 2027 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="https://softon.top/tags/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>AI-Agent</title>
+				<link>https://softon.top/tags/ai-agent/</link>
+				<pubDate>Fri, 01 Jan 2027 00:00:00 +0000</pubDate>
+				<guid>https://softon.top/tags/ai-agent/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Android</title>
+				<link>https://softon.top/tags/android/</link>
+				<pubDate>Fri, 01 Jan 2027 00:00:00 +0000</pubDate>
+				<guid>https://softon.top/tags/android/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Browser</title>
+				<link>https://softon.top/tags/browser/</link>
+				<pubDate>Fri, 01 Jan 2027 00:00:00 +0000</pubDate>
+				<guid>https://softon.top/tags/browser/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Mcp</title>
+				<link>https://softon.top/tags/mcp/</link>
+				<pubDate>Fri, 01 Jan 2027 00:00:00 +0000</pubDate>
+				<guid>https://softon.top/tags/mcp/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Unkernel</title>
+				<link>https://softon.top/tags/unkernel/</link>
+				<pubDate>Fri, 01 Jan 2027 00:00:00 +0000</pubDate>
+				<guid>https://softon.top/tags/unkernel/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Wasmdroid</title>
+				<link>https://softon.top/tags/wasmdroid/</link>
+				<pubDate>Fri, 01 Jan 2027 00:00:00 +0000</pubDate>
+				<guid>https://softon.top/tags/wasmdroid/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Webassembly</title>
+				<link>https://softon.top/tags/webassembly/</link>
+				<pubDate>Fri, 01 Jan 2027 00:00:00 +0000</pubDate>
+				<guid>https://softon.top/tags/webassembly/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Agent-Security</title>
+				<link>https://softon.top/tags/agent-security/</link>
+				<pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://softon.top/tags/agent-security/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Ai-Security</title>
+				<link>https://softon.top/tags/ai-security/</link>
+				<pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://softon.top/tags/ai-security/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Prompt Injection</title>
+				<link>https://softon.top/tags/prompt-injection/</link>
+				<pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://softon.top/tags/prompt-injection/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Red-Team</title>
+				<link>https://softon.top/tags/red-team/</link>
+				<pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://softon.top/tags/red-team/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Rust</title>
+				<link>https://softon.top/tags/rust/</link>
+				<pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://softon.top/tags/rust/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Firecracker</title>
+				<link>https://softon.top/tags/firecracker/</link>
+				<pubDate>Mon, 28 Dec 2026 17:40:00 +0800</pubDate>
+				<guid>https://softon.top/tags/firecracker/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>GVisor</title>
+				<link>https://softon.top/tags/gvisor/</link>
+				<pubDate>Mon, 28 Dec 2026 17:40:00 +0800</pubDate>
+				<guid>https://softon.top/tags/gvisor/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>KVM</title>
+				<link>https://softon.top/tags/kvm/</link>
+				<pubDate>Mon, 28 Dec 2026 17:40:00 +0800</pubDate>
+				<guid>https://softon.top/tags/kvm/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>MicroVM</title>
+				<link>https://softon.top/tags/microvm/</link>
+				<pubDate>Mon, 28 Dec 2026 17:40:00 +0800</pubDate>
+				<guid>https://softon.top/tags/microvm/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Sandbox</title>
+				<link>https://softon.top/tags/sandbox/</link>
+				<pubDate>Mon, 28 Dec 2026 17:40:00 +0800</pubDate>
+				<guid>https://softon.top/tags/sandbox/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Security</title>
+				<link>https://softon.top/tags/security/</link>
+				<pubDate>Mon, 28 Dec 2026 17:40:00 +0800</pubDate>
+				<guid>https://softon.top/tags/security/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Agent-Skills</title>
+				<link>https://softon.top/tags/agent-skills/</link>
+				<pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://softon.top/tags/agent-skills/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Claude-Code</title>
+				<link>https://softon.top/tags/claude-code/</link>
+				<pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://softon.top/tags/claude-code/</guid>
+				<description></description>
+			</item>
+	</channel>
+</rss>
